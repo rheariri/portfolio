@@ -227,14 +227,14 @@ These are site structure, not your copy. Rename or approve them:
 - Blending effects:
   - The luminosity-blended icons (Contextual inquiry, Exercise outcomes) use CSS `mix-blend-mode: luminosity`.
   - COLOR_BURN layers, masks, shadows and blurs are inside the flattened 2× exports.
-- Diagram labels set in SF Pro are part of their images, not live text.
+- Diagram labels set in SF Pro are part of their images, not live text. The cross-platform mockups use still exports; the Figma prototype's embedded video controls are not part of the static page.
 - Following Figma, the page ends with a "Next" link only. There is no "Previous" link.
 - The Spark images and icons from before the Figma build stay in `assets/img` and `assets/icons` because the Redesign's Spark page still uses them. `build.py` lists them as unused because it only checks the Original.
 
 ## Home: exact Figma build
 
 - The home page is built 1:1 from `riri-page` frame `101:2613`. Its body is hand-written in `templates/index.html`, and `build_index()` wraps it in the same header and footer as the Spark page. Project titles, years and one-line descriptions on the home page come from the template, not from `content.py`.
-- Each image is a 2× export of its Figma image node in `assets/img/home/`. Crops, rounded corners and the white rectangles covering parts of the Previewer screens are part of the exports.
+- Images in `assets/img/home/` are 2× Figma exports. Composite media is exported as a group to keep layer effects and relative positions intact.
 - Following Figma, the old hover-preview index list and the About placeholder were removed. The "About" link goes to the intro statement and portrait.
-- Two line breaks were added to match Figma's wrapping: before "Gen Z" (Spark), and a break after the dash in "dots –and" (Borrowed Light).
+- The line break before "Gen Z" on the Spark card follows Figma.
 - `cover-portrait.png`, `spark-app.png` and `spark-extension.png` are no longer used on the site.

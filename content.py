@@ -746,6 +746,7 @@ PROJECTS = [
     # ------------------------------------------------------------------ 06
     {
         "slug": "shower-debate",
+        "demo_url": "https://shower-portfolio.vercel.app/",
         "title": "Shower debate",
         "full_title": "Shower debate",
         "year": "2026",
@@ -832,6 +833,8 @@ PROJECTS = [
     # ------------------------------------------------------------------ 07
     {
         "slug": "text-tone-tax",
+        "demo_url": "https://rheariri.github.io/text-tone-tax/",
+        "demo_clipboard": True,
         "title": "Text tone tax",
         "full_title": "Text tone tax",
         "year": "2026",

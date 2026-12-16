@@ -618,6 +618,18 @@ def build_project(i, p):
     facts = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in p["meta"])
     chapters = [chapter(ci, ch, prefix, p["full_title"]) for ci, ch in enumerate(p["chapters"], 1)]
 
+    demo = ""
+    if p.get("demo_url"):
+        demo_url = e(p["demo_url"])
+        demo_title = e(f"{p['full_title']} live demo")
+        allow = "autoplay; fullscreen" + ("; clipboard-write" if p.get("demo_clipboard") else "")
+        demo = f"""
+    <figure class="project-demo">
+      <iframe src="{demo_url}" title="{demo_title}" loading="lazy"
+              allow="{allow}"></iframe>
+      <figcaption><a href="{demo_url}" target="_blank" rel="noopener">Open demo in a new tab</a></figcaption>
+    </figure>"""
+
     gallery = ""
     if p.get("layout") == "gallery":
         note = f'<p class="note">{e(p["footnote"])}</p>' if p.get("footnote") else ""
@@ -631,7 +643,7 @@ def build_project(i, p):
   <header class="p-head">
     <h1 data-k="title">{e(p['full_title'])}</h1>
     <p class="p-lede" data-k="lede">{e(p['lede'])}</p>
-    {'<dl class="facts" data-k="facts">' + facts + '</dl>' if facts else ''}
+    {'<dl class="facts" data-k="facts">' + facts + '</dl>' if facts else ''}{demo}
   </header>
   {gallery}
   {''.join(chapters)}

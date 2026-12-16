@@ -225,6 +225,7 @@ These are site structure, not your copy. Rename or approve them:
 - Copilot Review uses `templates/copilot-review.html` for `riri-page` frame `101:3807`. The grouped 2× exports in `assets/img/copilot-review/` retain Figma’s shadows, masks, and annotation placement. The product mockups are zoomable stills, not an interactive prototype.
 - Text Tone Tax uses `templates/text-tone-tax.html` for `riri-page` frame `101:4104`. It keeps the live demo below the project details; the case-study artwork in `assets/img/text-tone-tax/` is exported at 2× and opens in the shared lightbox.
 - Shower Debate uses `templates/shower-debate.html` for `riri-page` frame `101:4257`. The existing live demo stays below the project details; the grouped 2× exports in `assets/img/shower-debate/` retain the Figma layer effects and open in the shared lightbox.
+- Both embedded websites have an “Open demo in a new tab” link above the top-right corner of the embed.
 - Borrowed Light uses `templates/borrowed-light.html` for `riri-page` frame `101:4417`. The grouped, annotated part photo and lamp-form detail preserve the intended “Making” pairing; the ring-light frame embeds the Vimeo film with its original caption, and the remaining stills open in the shared lightbox.
 - Images are 2× node exports in `assets/img/spark/`, and icons are in `assets/icons/spark/`. `build.py` checks that each raster is at least 2× its slot and has the same aspect ratio.
 - Blending effects:

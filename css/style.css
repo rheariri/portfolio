@@ -124,7 +124,8 @@ figcaption.split b { color: var(--ink); }
 .facts dd { text-wrap: pretty; }
 .project-demo { grid-column: 1 / -1; min-width: 0; }
 .project-demo iframe { display: block; width: 100%; height: clamp(32rem, 80svh, 52rem); border: 0; }
-.project-demo figcaption { margin-top: 12px; }
+.project-demo figcaption:last-child { margin-top: 12px; }
+.project-demo figcaption:first-child { margin-bottom: 12px; text-align: right; }
 .project-demo a { text-decoration: underline; text-underline-offset: 3px; }
 .calder-mobiles .project-demo iframe { height: auto; aspect-ratio: 16 / 9; }
 
@@ -562,7 +563,6 @@ figcaption.split b { color: var(--ink); }
 .tt-main .case-intro { padding-bottom: 72px; }
 .tt-main .case-intro .t-lead { max-width: 550px; margin-bottom: 23px; }
 .tt-main .project-demo { margin-top: 40px; }
-.tt-main .project-demo figcaption { margin-top: 12px; }
 .tt-main > section:not(.case-intro) { padding-bottom: 88px; }
 .tt-copy { margin-top: 16px; }
 .tt-copy p + p { margin-top: 12.75px; }
@@ -600,7 +600,6 @@ figcaption.split b { color: var(--ink); }
 .sd-main .case-intro .t-lead { line-height: 32px; margin-bottom: 24px; }
 .shower-debate.sp-page .sp-foot .t-cap, .sd-main .case-meta, .sd-main .sd-wiring-figure figcaption { line-height: 20px; }
 .sd-main .project-demo { margin-top: 40px; }
-.sd-main .project-demo figcaption { margin-top: 12px; }
 .sd-main > section:not(.case-intro) { padding-bottom: 88px; }
 .sd-split, .sd-pair, .sd-comebacks { display: grid; align-items: start; }
 .sd-split, .sd-pair { gap: 20px; }

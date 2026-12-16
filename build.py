@@ -581,11 +581,14 @@ def project_demo(p):
     demo_url = e(p["demo_url"])
     demo_title = e(f"{p['full_title']} live demo")
     allow = "autoplay; fullscreen" + ("; clipboard-write" if p.get("demo_clipboard") else "")
+    player = f"""<iframe src="{demo_url}" title="{demo_title}" loading="lazy"
+              allow="{allow}"></iframe>"""
+    link = f'<figcaption><a href="{demo_url}" target="_blank" rel="noopener">Open demo in a new tab</a></figcaption>'
+    first, second = (link, player) if p.get("demo_link_above") else (player, link)
     return f"""
     <figure class="project-demo">
-      <iframe src="{demo_url}" title="{demo_title}" loading="lazy"
-              allow="{allow}"></iframe>
-      <figcaption><a href="{demo_url}" target="_blank" rel="noopener">Open demo in a new tab</a></figcaption>
+      {first}
+      {second}
     </figure>"""
 
 

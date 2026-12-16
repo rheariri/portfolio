@@ -49,15 +49,14 @@ b { font-weight: 500; }
   clip-path: inset(0 -100vmax);
 }
 .site-footer-links {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(max-content, 1fr) repeat(6, minmax(0, 1fr));
-  column-gap: var(--gut);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px var(--gut);
   font-size: 18px;
   line-height: 1.5;
 }
-.footer-home { grid-column: 1 / span 2; }
-.footer-email { grid-column: 6; }
-.footer-linkedin { grid-column: 7 / span 2; }
+.footer-home { margin-inline-end: auto; }
 
 /* ---------- action links ---------- */
 .cta { display: inline-block; border: 1px solid var(--ink-2); border-radius: 3px; padding: 8px 12px; font-size: var(--s); line-height: 1.4; letter-spacing: 0; white-space: nowrap; }
@@ -842,6 +841,4 @@ figcaption.split b { color: var(--ink); }
   .hm-projects { gap: 64px; padding-top: 48px; }
   .hm-projects > h2 { margin-bottom: -32px; }
   .hm-media { flex-direction: column; }
-  .site-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
-  .footer-home, .footer-email, .footer-linkedin { grid-column: auto; }
 }

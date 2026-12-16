@@ -158,15 +158,14 @@ del.ed .ch {
 }
 .home .site-footer { margin-top: 160px; }
 .site-footer-links {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(max-content, 1fr) repeat(6, minmax(0, 1fr));
-  column-gap: var(--gut);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px var(--gut);
   font-size: 18px;
   line-height: 1.5;
 }
-.footer-home { grid-column: 1 / span 2; }
-.footer-email { grid-column: 6; }
-.footer-linkedin { grid-column: 7 / span 2; }
+.footer-home { margin-inline-end: auto; }
 
 /* ---------- project: bar and head ---------- */
 .bar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; padding-top: 40px; }
@@ -342,9 +341,4 @@ figcaption.split { display: grid; grid-template-columns: repeat(var(--n), minmax
   .pn { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
   .pn .prev, .pn .next { grid-column: 1; justify-self: stretch; }
   .pn .next { justify-content: flex-end; }
-}
-
-@media (max-width: 760px) {
-  .site-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
-  .footer-home, .footer-email, .footer-linkedin { grid-column: auto; }
 }

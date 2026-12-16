@@ -746,6 +746,7 @@ PROJECTS = [
     # ------------------------------------------------------------------ 06
     {
         "slug": "shower-debate",
+        "template": "shower-debate.html",
         "demo_url": "https://shower-portfolio.vercel.app/",
         "title": "Shower debate",
         "full_title": "Shower debate",

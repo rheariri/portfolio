@@ -414,14 +414,14 @@ figcaption.split b { color: var(--ink); }
 /* Shared case-study chrome and introduction. */
 :is(.previewer, .copilot-review).sp-page .sp-head { min-height: 74px; }
 :is(.previewer, .copilot-review).sp-page :is(.sp-head, .sp-foot) > :nth-child(2) > .w { width: 265px; max-width: 100%; }
-:is(.previewer, .copilot-review, .text-tone-tax).sp-page .sp-foot { margin-top: 0; min-height: 87px; }
+:is(.previewer, .copilot-review, .text-tone-tax, .shower-debate).sp-page .sp-foot { margin-top: 0; min-height: 87px; }
 .case-intro { padding: 72px 0 70.25px; }
 .case-intro h1 { max-width: 835px; }
 .case-intro .t-lead { max-width: 645px; margin: 30px 0 22.25px; }
 .case-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 170fr)) repeat(2, minmax(0, 265fr)); gap: 20px; }
-:is(.previewer, .copilot-review, .text-tone-tax).sp-page .pn { justify-content: space-between; gap: 20px; }
-:is(.previewer, .copilot-review, .text-tone-tax).sp-page .pn .prev { text-align: left; }
-:is(.previewer, .copilot-review, .text-tone-tax) main [data-zoom]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:is(.previewer, .copilot-review, .text-tone-tax, .shower-debate).sp-page .pn { justify-content: space-between; gap: 20px; }
+:is(.previewer, .copilot-review, .text-tone-tax, .shower-debate).sp-page .pn .prev { text-align: left; }
+:is(.previewer, .copilot-review, .text-tone-tax, .shower-debate) main [data-zoom]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* Previewer — Figma 101:3395. */
 .previewer .pv-main { line-height: 1.5; }
@@ -592,6 +592,36 @@ figcaption.split b { color: var(--ink); }
 .tt-sharing { max-width: 259px; align-self: center; }
 .tt-final .tt-copy p + p { margin-top: 22.5px; }
 
+/* Shower Debate — Figma 101:4257, with the original live demo. */
+.shower-debate .sd-main { line-height: 23px; }
+.sd-main .t-h2 { line-height: 37px; }
+.sd-main .case-intro { padding-bottom: 72px; }
+.sd-main .case-intro .t-lead { line-height: 32px; margin-bottom: 24px; }
+.shower-debate.sp-page .sp-foot .t-cap, .sd-main .case-meta, .sd-main .sd-wiring-figure figcaption { line-height: 20px; }
+.sd-main .project-demo { margin-top: 40px; }
+.sd-main .project-demo figcaption { margin-top: 12px; }
+.sd-main > section:not(.case-intro) { padding-bottom: 88px; }
+.sd-split, .sd-pair, .sd-comebacks { display: grid; align-items: start; }
+.sd-split, .sd-pair { gap: 20px; }
+.sd-split { grid-template-columns: minmax(0, 455fr) minmax(0, 645fr); }
+.sd-split .sd-copy { margin-top: 40px; }
+.sd-copy > * + * { margin-top: 12.75px; }
+.sd-survey .sd-copy p:last-child { max-width: 360px; margin-top: 25.2px; }
+.sd-reflections .sd-copy p:first-child { max-width: 360px; }
+.sd-wiring .sd-copy, .sd-room .sd-copy { max-width: 645px; margin-top: 16px; }
+.sd-room .sd-copy p:nth-child(2) { max-width: 455px; }
+.sd-main .sd-wiring-figure, .sd-room-iterations { margin-top: 24px; }
+.sd-diagrams { max-width: 1025px; grid-template-columns: minmax(0, 360fr) minmax(0, 645fr); }
+.sd-main .sd-wiring-figure figcaption { max-width: 265px; margin-top: 10px; }
+.sd-main .sd-media-center { margin-top: 40px; }
+.sd-media-center img { margin-inline: auto; }
+.sd-room-iterations { grid-template-columns: repeat(2, minmax(0, 1fr)); background: #f4f4f4; }
+.sd-comebacks { gap: 40px; }
+.sd-delight-list { display: grid; gap: 6.75px; }
+.sd-delight-list li { position: relative; padding-left: 14px; }
+.sd-delight-list li::before { content: "\2013" / ""; position: absolute; left: 0; }
+.shower-debate.sp-page .pn a { line-height: 32px; }
+
 @media (min-width: 1168px) {
   .tt-context .tt-copy { min-height: 127.75px; }
   .tt-pipeline-grid p { align-self: start; padding-top: 128px; }
@@ -608,12 +638,13 @@ figcaption.split b { color: var(--ink); }
   .pv-problem-copy { padding-top: 0; }
   .pv-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   .pv-insights > .t-lead { align-self: center; margin-top: 0; }
-  :is(.previewer, .copilot-review, .text-tone-tax).sp-page .pn a { font-size: 18px; }
+  :is(.previewer, .copilot-review, .text-tone-tax, .shower-debate).sp-page .pn a { font-size: 18px; }
+  .shower-debate.sp-page .pn a { line-height: 1.35; }
   .tt-pivots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .tt-pivots-grid > :is(.tt-copy, figure, .tt-controls) { padding-right: 0; }
 }
 @media (max-width: 760px) {
-  .case-intro, .cr-main .case-intro, .tt-main .case-intro { padding: 48px 0; }
+  .case-intro, .cr-main .case-intro, .tt-main .case-intro, .sd-main .case-intro { padding: 48px 0; }
   .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pv-split, .pv-findings, .pv-audit-grid, .pv-insights, .pv-final-canvas, .pv-scope > div,
   .cr-mvp-grid, .cr-prompt, .cr-control, .cr-thirds, .cr-compact, .cr-examples, .cr-features-grid, .cr-scaling-grid { grid-template-columns: 1fr; gap: 24px; }
@@ -625,8 +656,8 @@ figcaption.split b { color: var(--ink); }
   .pv-main .pv-headers { margin-top: 24px; }
   .pv-final-canvas figure, .pv-main .pv-final-accessibility { margin-left: 0; }
   .pv-final-canvas p, .pv-reflections .pv-split, .pv-insights, .pv-before .pv-legend { min-height: auto; }
-  :is(.previewer, .copilot-review, .text-tone-tax).sp-page .pn { flex-direction: column; padding-bottom: 16px; }
-  :is(.previewer, .copilot-review, .text-tone-tax).sp-page .pn .next { text-align: left; }
+  :is(.previewer, .copilot-review, .text-tone-tax, .shower-debate).sp-page .pn { flex-direction: column; padding-bottom: 16px; }
+  :is(.previewer, .copilot-review, .text-tone-tax, .shower-debate).sp-page .pn .next { text-align: left; }
   .cr-main > section:not(.case-intro) { padding-bottom: 56px; }
   .cr-mvp-grid dl, .cr-compact p { padding-top: 0; }
   .cr-main .cr-prompt figure { grid-area: auto; }
@@ -635,10 +666,14 @@ figcaption.split b { color: var(--ink); }
   .cr-main :is(.cr-opt-in, .cr-original, .cr-review-flow) { margin: 24px 0 0; }
   .cr-main .cr-open-chat { margin-top: 0; }
   .cr-main .cr-scaling-grid figure:nth-child(2) { width: auto; margin: 0; }
-  .tt-main > section:not(.case-intro) { padding-bottom: 56px; }
+  .tt-main > section:not(.case-intro), .sd-main > section:not(.case-intro) { padding-bottom: 56px; }
   .tt-planning-grid, .tt-experiments, .tt-pipeline-grid, .tt-readable, .tt-pivots-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .tt-pipeline-grid > :is(p, figure) { grid-area: auto; }
   .tt-experiments figcaption { margin-bottom: 0; }
+  .sd-split, .sd-pair, .sd-comebacks { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .sd-split .sd-copy { margin-top: 24px; }
+  .sd-main .sd-media-center { margin-top: 24px; }
+  .sd-main .case-intro .t-lead { line-height: 1.35; }
 }
 
 /* Home — exact build of Figma "Index" (101:2613); shares the Spark page chrome and type tokens. */

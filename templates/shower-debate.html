@@ -1,0 +1,104 @@
+<main class="sd-main t-body">
+  <section class="case-intro" aria-labelledby="sd-title">
+    <h1 class="t-h1" id="sd-title">Shower debate</h1>
+    <div class="t-lead">
+      <p><b>{{lede}}</b></p>
+      <p>AI-mediated scoring of in-person debate arguments.</p>
+    </div>
+    <dl class="case-meta t-cap">
+      <div><dt>Duration</dt><dd>1 Week in May’26</dd></div>
+      <div><dt>Type</dt><dd>Personal (Solo)</dd></div>
+      <div><dt>Sector</dt><dd>Entertainment</dd></div>
+    </dl>{{project_demo}}
+  </section>
+
+  <section class="sd-split" aria-labelledby="sd-context">
+    <div>
+      <h2 class="t-h2" id="sd-context">Context</h2>
+      <div class="sd-copy">
+        <p>It all started with a healing nose piercing and a dilemma about how to wash my hair without getting the piercing infected.</p>
+        <p>When I brought it up to my flatmate, we found the solution quickly but realised we don’t face the same way showering. Quickly, we started bantering about who showered correctly.</p>
+      </div>
+    </div>
+    <figure><img src="{{prefix}}assets/img/shower-debate/context.png" width="645" height="377" alt="Sketch of two people facing opposite directions under a showerhead." data-zoom loading="lazy"></figure>
+  </section>
+
+  <section class="sd-split sd-survey" aria-labelledby="sd-survey">
+    <div>
+      <h2 class="t-h2" id="sd-survey">Surveying with Friends</h2>
+      <div class="sd-copy">
+        <p>We were too biased to settle it ourselves, so we asked friends over lunch and coffee: who faces the wall, who faces the water, who’s the majority, who’s the weirdo?</p>
+        <p>It was a harmless debate with everyone defending their opinion with honor. Adults rarely debated something so inconsequential with such heart. I wanted to see how far I could stretch it.</p>
+        <p>The vision</p>
+        <p>To have <b>an impartial judge</b> and use the output to encourage friendly debate between people in a room, say at a party.</p>
+      </div>
+    </div>
+    <figure><img src="{{prefix}}assets/img/shower-debate/sketches.png" width="645" height="565" alt="Notebook sketches of different poses for a character standing under a shower." data-zoom loading="lazy"></figure>
+  </section>
+
+  <section class="sd-wiring" aria-labelledby="sd-wiring">
+    <h2 class="t-h2" id="sd-wiring">The wiring</h2>
+    <div class="sd-copy">
+      <p>I played around with HTML and ASCII art based on some samples I saw, using Copilot on Visual Studio Code.</p>
+      <p>I also used an AI model to judge without bias – by withholding the chosen side from it, and refraining from influencing its metrics with my own biases.</p>
+    </div>
+    <figure class="sd-wiring-figure">
+      <div class="sd-pair sd-diagrams">
+        <img src="{{prefix}}assets/img/shower-debate/early-character.png" width="360" height="258" alt="Early sketch of the shower character with position labels." data-zoom loading="lazy">
+        <img src="{{prefix}}assets/img/shower-debate/pendulum.png" width="645" height="403" alt="Side-view character beneath a pendulum diagram labeled Facing and Away." data-zoom loading="lazy">
+      </div>
+      <figcaption>the character looking sideways helped show facing and away as two ends of the shower pendulum</figcaption>
+    </figure>
+    <figure class="sd-media-center"><img src="{{prefix}}assets/img/shower-debate/ascii.png" width="740" height="444" alt="An early browser experiment drawing the shower character with ASCII art." data-zoom loading="lazy"></figure>
+  </section>
+
+  <section class="sd-room" aria-labelledby="sd-room">
+    <h2 class="t-h2" id="sd-room">Building for the room</h2>
+    <div class="sd-copy">
+      <p>2 sides of the debate were used to visually swing the showerhead in favor of the winning point so the character was either facing the shower or away from it at any time.</p>
+      <p>Early iterations showed <b>too much text upfront</b> and was not direct in conveying who’s winning. Argument receipts and AI comments on each with points left a lot to read on the screen.</p>
+      <p>The goal was to get people riled up, take a side and get creative with their arguments about why they were right about which way to face in the shower.</p>
+      <p>I designed for how people interact with each other, with the screen as a supporting actor. This meant subtracting elements so it barely took a glance to figure out who’s in the lead.</p>
+    </div>
+    <div class="sd-pair sd-room-iterations">
+      <figure><img src="{{prefix}}assets/img/shower-debate/dark-interface.png" width="550" height="294" alt="Early dark interface with a shower character and several on-screen argument cards." data-zoom loading="lazy"></figure>
+      <figure><img src="{{prefix}}assets/img/shower-debate/argument-receipts.png" width="550" height="319" alt="Light interface with a list of scored arguments next to the shower character." data-zoom loading="lazy"></figure>
+    </div>
+    <figure class="sd-media-center"><img src="{{prefix}}assets/img/shower-debate/simplified-interface.png" width="740" height="283" alt="Simplified opening screen asks which way you face in the shower and presents two choices." data-zoom loading="lazy"></figure>
+  </section>
+
+  <section class="sd-split" aria-labelledby="sd-delight">
+    <div>
+      <h2 class="t-h2" id="sd-delight">Designing for delight</h2>
+      <div class="sd-copy">
+        <ul class="sd-delight-list" role="list">
+          <li>Minimalist, bathroom-tiles inspired design</li>
+          <li>Handwritten typography to take the pressure off</li>
+          <li>Less to read, so people play more in the room.</li>
+        </ul>
+        <p>As soon as players scrolled, a looping ambient track with falling shower water starts playing.</p>
+        <p>A squeaky tap sound plays during a 3-5 sec delay when the verdict is fetched from the AI model. This creates a drumroll-like suspense and gets players even more hooked.</p>
+      </div>
+    </div>
+    <figure><img src="{{prefix}}assets/img/shower-debate/final.png" width="645" height="602" alt="Final design with a tiled background, handwritten prompts, and an illustrated scoreboard." data-zoom loading="lazy"></figure>
+  </section>
+
+  <section class="sd-split sd-reflections" aria-labelledby="sd-reflections">
+    <div>
+      <h2 class="t-h2" id="sd-reflections">Reflections</h2>
+      <div class="sd-copy">
+        <p>I learnt to explore emerging technology by watching how it changes interactions between people. The AI judge gave players <b>something new to debate, not just a verdict</b>.</p>
+        <p>I also learnt to design for mischief. Players wanted to outsmart the AI, so I gave it witty comebacks that made those attempts part of the fun.</p>
+      </div>
+    </div>
+    <div class="sd-comebacks">
+      <figure><img src="{{prefix}}assets/img/shower-debate/comeback-1.png" width="645" height="114" alt="Example of a playful reply when a player tries to trick the AI judge." data-zoom loading="lazy"></figure>
+      <figure><img src="{{prefix}}assets/img/shower-debate/comeback-2.png" width="645" height="60" alt="Another example of the AI judge responding to a player’s mischief." data-zoom loading="lazy"></figure>
+    </div>
+  </section>
+
+  <nav class="pn" aria-label="Project navigation">
+    <a class="prev" href="scripts.html">Previous: Scripts</a>
+    <a class="next" href="{{next_href}}">Next: {{next_title}}</a>
+  </nav>
+</main>

@@ -4,6 +4,7 @@
 @font-face { font-family: "Switzer"; src: local("Switzer Italic"), local("Switzer-Italic"), url("../assets/fonts/Switzer-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Switzer"; src: local("Switzer Medium"), local("Switzer-Medium"), url("../assets/fonts/Switzer-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Switzer"; src: local("Switzer Semibold"), local("Switzer-Semibold"), url("../assets/fonts/Switzer-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Switzer"; src: local("Switzer Bold"), local("Switzer-Bold"), url("../assets/fonts/Switzer-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 :root {
   --ink: #111;
   --ink-2: #686868;
@@ -236,6 +237,97 @@ figcaption.split b { color: var(--ink); }
 .lb-count { position: absolute; top: 18px; left: var(--mar); font-size: var(--s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* ---------- Spark: exact build of the Figma frame "Spark" (riri-page 101:2890) ----------
+   1440 frame, 1120 content column, Figma type tokens, auto-layout widths/gaps 1:1. */
+.sp-page { background: #fff; color: #292929; font-feature-settings: normal; }
+.sp-page b { font-weight: 700; }
+.sp-sheet { width: min(1120px, 100% - 48px); margin: 0 auto; }
+.sp-page .w { width: var(--sw); max-width: 100%; flex: none; }
+.sp-page .sp-ovf { max-width: none; }
+.sp-head { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; background: #fff; position: sticky; top: 0; z-index: 20; }
+.sp-head a:hover, .sp-page .pn a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.sp-head > .w > .w { display: block; }
+.sp-foot { display: flex; gap: 20px; align-items: flex-start; margin-top: 48px; padding: 24px 0 23px; background: #f8f8f7; }
+.sp-foot > .w > .w { display: block; }
+.sp-main { display: flex; flex-direction: column; gap: 84px; padding-top: 72px; }
+
+.t-h1 { font-size: 64px; line-height: 1.02; letter-spacing: -2.24px; font-weight: 400; }
+.t-h2 { font-size: 32px; line-height: 1.15; letter-spacing: -0.704px; font-weight: 400; }
+.t-h3 { font-size: 20px; line-height: 1.4; font-weight: 600; }
+.t-lead { font-size: 24px; line-height: 1.35; letter-spacing: -0.288px; }
+.t-body { font-size: 18px; line-height: 1.6; }
+.t-cap { font-size: 14px; line-height: 1.45; }
+.t-ui { font-size: 14px; line-height: 1.2; letter-spacing: 0.14px; font-weight: 500; }
+.t-disp { font-size: 48px; line-height: 1; letter-spacing: -1.44px; font-weight: 300; white-space: nowrap; }
+.sp-page .t-body p, .sp-page .t-lead, .sp-page .t-body, .sp-page .t-cap { text-wrap: wrap; }
+.sp-blank { margin-top: 1.6em; }
+.sp-mb16 { margin-bottom: 16px; }
+.sp-nowrap { white-space: nowrap; }
+.sp-tc { text-align: center; }
+
+.sp-row { display: flex; align-items: flex-start; }
+.sp-col { display: flex; flex-direction: column; align-items: flex-start; }
+.sp-center { align-items: center; }
+.sp-end { align-items: flex-end; }
+.sp-items-center { align-items: center; }
+.sp-items-end { align-items: flex-end; }
+.sp-justify-center { justify-content: center; }
+.sp-justify-end { justify-content: flex-end; }
+.sp-g8 { gap: 8px; } .sp-g10 { gap: 10px; } .sp-g12 { gap: 12px; } .sp-g14 { gap: 14px; } .sp-g18 { gap: 18px; }
+.sp-g20 { gap: 20px; } .sp-g24 { gap: 24px; } .sp-g28 { gap: 28px; } .sp-g31 { gap: 31px; } .sp-g32 { gap: 32px; }
+.sp-g36 { gap: 36px; } .sp-g38 { gap: 38px; } .sp-g40 { gap: 40px; } .sp-g44 { gap: 44px; } .sp-g48 { gap: 48px; }
+.sp-g64 { gap: 64px; } .sp-g72 { gap: 72px; } .sp-g84 { gap: 84px; }
+.sp-main > *, .sp-main section > * { max-width: 100%; }
+
+/* images: CSS size = Figma slot, files are 2x exports, so they only ever scale down */
+.sp-page figure { margin: 0; min-width: 0; }
+.sp-fig { display: flex; flex-direction: column; flex: none; max-width: 100%; }
+.sp-page main img { display: block; max-width: 100%; height: auto; cursor: zoom-in; }
+.sp-r8 { border-radius: 8px; }
+.sp-page figcaption { margin: 0; max-width: none; color: inherit; font-size: 14px; line-height: 1.45; text-wrap: wrap; }
+.sp-context { justify-content: space-between; height: 287px; }
+.sp-page .sp-context-img { margin-top: 34px; }
+.sp-laptop { width: 1130px; }
+.sp-page .sp-laptop img { max-width: none; }
+.sp-collage { width: 1120px; max-width: 100%; }
+.sp-page .sp-collage img { width: 1160.5px; max-width: none; margin-left: -20.69px; }
+
+/* icons: Figma clip box + inset vector; LUMINOSITY blend on the icon frames is kept as mix-blend-mode */
+.sp-ic { position: relative; flex: none; width: 44px; display: flex; flex-direction: column; align-items: flex-start; }
+.sp-ic40 { position: relative; flex: none; width: 40px; display: flex; flex-direction: column; align-items: flex-start; }
+.sp-ic32 { position: relative; flex: none; width: 32px; display: flex; flex-direction: column; align-items: flex-start; }
+.sp-ic-box { position: absolute; left: 0; overflow: hidden; display: block; }
+.sp-ic-box.sp-static { position: relative; flex: none; }
+.sp-ic-box > span { position: absolute; display: block; }
+.sp-page .sp-ic-box img { width: 100%; height: 100%; max-width: none; cursor: default; }
+.sp-lum { mix-blend-mode: luminosity; }
+.sp-badge { display: flex; align-items: center; justify-content: center; flex: none; width: 19.546px; height: 19.546px; border-radius: 9.773px; background: #6191d5; color: #fff; font: 700 11.583px/normal "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.sp-themes dd { padding-left: 40px; }
+.sp-themes dd { width: 550px; max-width: 100%; }
+.sp-page .pn { margin-top: 0; display: flex; }
+.sp-page .pn a { display: block; text-align: right; font-size: 24px; line-height: 1.35; letter-spacing: -0.288px; overflow-wrap: normal; }
+
+@media (max-width: 1167px) {
+  .sp-page .sp-row:not(.sp-head nav) { flex-wrap: wrap; }
+  .sp-context { height: auto; }
+  .sp-page .sp-context-img { margin-top: 0; }
+  .sp-collage { overflow: hidden; }
+  .sp-laptop { max-width: 100%; }
+  .sp-page .sp-laptop img { max-width: 100%; }
+  .sp-page .sp-collage img { width: calc(100% * 1160.5 / 1120); margin-left: calc(-100% * 20.69 / 1120); }
+  .sp-page .sp-nowrap { white-space: normal; }
+  .sp-page main :is(figure, .sp-row, .sp-col, p, .sp-ovf) { max-width: 100%; min-width: 0; }
+  .sp-head > .w, .sp-foot > .w { flex: 0 1 var(--sw); min-width: 0; }
+}
+@media (max-width: 760px) {
+  .t-h1 { font-size: 44px; letter-spacing: -1.5px; }
+  .sp-head { flex-wrap: wrap; gap: 8px 20px; }
+  .sp-foot { flex-wrap: wrap; gap: 8px 20px; }
+  .sp-main { gap: 64px; padding-top: 48px; }
+  .sp-g72, .sp-g84 { gap: 48px; }
+  .sp-themes dd { padding-left: 0; }
+}
 
 @media (max-width: 1100px) {
   .cell { grid-column: span 6; }

@@ -13,7 +13,7 @@ The copy is taken verbatim from the Figma deck (`riri – creative compute`, pag
 
 The 19 icons that sit beside copy in the deck are in `assets/icons/` as SVG. They're attached in `content.py` (as the first item of a list entry, the third item of a `cards` entry, or the third item of a `lead`). Each one is shown at its native size, in its Figma colour.
 
-- **Spark**: Contextual inquiry (3), Exercise + interview outcomes (3), Focus Group Discussions (6), Cross-platform solution (4).
+- **Spark**: its icons now live in `assets/icons/spark/` (see "Spark: exact Figma build" below).
 - **Copilot review**: the three key-insight cards.
 - Most of them are SF Symbols set as glyphs in the deck. They were exported from Figma as outlined SVG paths, and only the slide/card background rects in each export were removed. The quote icon is rotated 180° in Figma, so the site rotates it too.
 - Icons inside product mockups (chevrons, app logos, Fluent/Material UI icons) are already part of the exported screenshots, so they weren't extracted.
@@ -130,18 +130,26 @@ These are site structure, not your copy. Rename or approve them:
 - `layout` on a chapter selects `split` (supporting media beside the narrative), `wide` (a short introduction followed by full-width plates), or `gallery` (a compact introduction beside a larger image grid). Without an explicit layout, chapters with media use `split`; text-only chapters use `wide`.
 - `mods` still names cells on the 12-column grid. A `media` cell can contain proportional rows or `cols` of stacked images. The `insights` modifier gives groups of three, four or six findings the full width instead of nesting them into the text column.
 - Research plates, interface comparisons, material studies and photography now use different compositions. On smaller screens the modules reflow in document order, and insight groups reduce from three/four columns to two and then one.
-- Spark's learning-loop diagram (`1028:46998`) and semi-structured-learning comparison (`1028:47116`) were restored directly from the Figma source. Its thirteen individual app screen assets are now shown once each on the project page instead of repeating them inside an all-in-one collage; that collage remains a compact home-page preview.
 
 **Retired images**
 - Images that are no longer used were moved to `assets/_retired/`. Nothing was deleted.
 
 **Font**
-- Switzer (Fontshare, free licence that allows web use) is bundled as woff2 in `assets/fonts/`, in Light, Regular, Italic, Medium and Semibold. The Google Fonts link was removed.
+- Switzer (Fontshare, free licence that allows web use) is bundled as woff2 in `assets/fonts/`, in Light, Regular, Italic, Medium, Semibold and Bold (Bold is used only by the Spark page). The Google Fonts link was removed.
 
 **Still to check**
 - Copilot: the "Allow Editing / Chat Only" mode-picker image is not exported.
 - Copilot: the project's one-line summary on the home page and the "How might we…" line in chapter 3 are the same sentence.
-- Spark: the home-page preview retains the source collage; the project page uses the separate assets so their captions remain readable.
 - Text tone tax: the pipeline's tool list now appears only as labels inside the image.
 - Borrowed Light: the 4 part callouts now live in `lamp-parts.png`. Check that the photo pairing in "Making" is right.
 - "What I'd explore next" is still a placeholder on every project.
+
+## Spark: exact Figma build
+
+- The Spark page is built 1:1 from `riri-page` frame `101:2890`. It doesn't use the chapter generator. Its body is hand-written in `templates/spark.html`, and the Spark entry in `content.py` points to it with `"template": "spark.html"`. Title, lede, meta and thumbnail in `content.py` still feed the home page.
+- Images are 2× node exports in `assets/img/spark/`, and icons are in `assets/icons/spark/`. `build.py` checks that each raster is at least 2× its slot and has the same aspect ratio.
+- Blending effects:
+  - The luminosity-blended icons (Contextual inquiry, Exercise outcomes) use CSS `mix-blend-mode: luminosity`.
+  - COLOR_BURN layers, masks, shadows and blurs are inside the flattened 2× exports.
+- Diagram labels set in SF Pro are part of their images, not live text.
+- Following Figma, the page ends with a "Next" link only. There is no "Previous" link.

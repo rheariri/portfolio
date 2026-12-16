@@ -60,12 +60,12 @@
   addEventListener('resize', pin); addEventListener('load', pin); pin();
 
   // ---- keyboard prev / next between projects ----
-  const pn = document.querySelectorAll('.pn a');
-  if (pn.length === 2) {
+  const prevA = document.querySelector('.pn a.prev'), nextA = document.querySelector('.pn a.next');
+  if (prevA || nextA) {
     addEventListener('keydown', (ev) => {
       if (ev.target.closest('input, textarea') || (lb && !lb.hidden)) return;
-      if (ev.key === '[') location.href = pn[0].href;
-      if (ev.key === ']') location.href = pn[1].href;
+      if (ev.key === '[' && prevA) location.href = prevA.href;
+      if (ev.key === ']' && nextA) location.href = nextA.href;
     });
   }
 })();

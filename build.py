@@ -314,7 +314,54 @@ def build_index():
     open(os.path.join(ROOT, "index.html"), "w").write(page)
 
 
+TEMPLATE_DIR = os.path.join(ROOT, "templates")
+
+
+def check_template_assets(name, body):
+    # every image in an exact-build template must exist and be a 2x export of its CSS slot (never upscaled)
+    for src, w, h in re.findall(r'<img[^>]*?src="\.\./(assets/img/[^"]+)"[^>]*?width="(\d+)" height="(\d+)"', body):
+        f = src[len("assets/img/"):]
+        nw, nh = dims(f)
+        if nw < 2 * int(w) or abs(nw / nh - int(w) / int(h)) > 0.01:
+            raise ValueError(f"{name}: {f} is {nw}x{nh}, slot {w}x{h} needs a 2x export")
+    for src in re.findall(r'src="\.\./(assets/icons/[^"]+)"', body):
+        if not os.path.exists(os.path.join(ROOT, src)):
+            raise ValueError(f"{name}: missing {src}")
+
+
+def build_template_project(i, p):
+    # pages with a "template" are built exactly to a Figma frame; only the shared chrome comes from here
+    prefix = "../"
+    next_p = PROJECTS[i % len(PROJECTS)]
+    with open(os.path.join(TEMPLATE_DIR, p["template"])) as fh:
+        body = fh.read()
+    body = (body.replace("{{prefix}}", prefix).replace("{{next_href}}", f"{next_p['slug']}.html")
+            .replace("{{next_title}}", e(next_p["full_title"])))
+    check_template_assets(p["template"], body)
+    title = e(p["full_title"])
+    page = head(f"{p['full_title']} — {SITE['name']}", prefix, p["lede"]) + f"""<body class="project {e(p['slug'])} sp-page">
+<div class="sp-sheet">
+<header class="sp-head">
+  <a class="t-ui w" style="--sw:265px" href="{prefix}index.html">{e(SITE['name'])}</a>
+  <span class="t-ui w" style="--sw:455px"><span class="w" style="--sw:170px">{title}</span></span>
+  <nav class="sp-row sp-justify-end sp-g20 w" style="--sw:360px"><a class="t-ui" href="{prefix}index.html#index">Index</a><a class="t-ui" href="{prefix}index.html#about">About</a></nav>
+</header>
+{body}
+<footer class="sp-foot">
+  <span class="t-cap w" style="--sw:265px"><span class="w" style="--sw:170px">{e(SITE['name'])} — {e(SITE['title'])}</span></span>
+  <span class="t-cap w" style="--sw:455px"><span class="w" style="--sw:170px">{title}</span></span>
+</footer>
+</div>
+<div class="lightbox" hidden><button class="lb-close" aria-label="Close">Close</button><figure><img alt=""><figcaption></figcaption></figure><span class="lb-count"></span></div>
+<script src="../js/main.js"></script>
+</body></html>"""
+    os.makedirs(os.path.join(ROOT, "projects"), exist_ok=True)
+    open(os.path.join(ROOT, "projects", f"{p['slug']}.html"), "w").write(page)
+
+
 def build_project(i, p):
+    if p.get("template"):
+        return build_template_project(i, p)
     prefix = "../"
     SCALE[0] = p.get("scale", 1.0)
     n = len(PROJECTS)

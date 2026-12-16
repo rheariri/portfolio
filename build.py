@@ -522,7 +522,7 @@ def runhead(prefix, mid):
     return f"""<header class="run">
   <a class="r1" href="{prefix}index.html">{e(SITE['name'])}</a>
   <span class="r2">{mid}</span>
-  <nav class="r4"><a href="{prefix}index.html#index">Index</a><a href="{prefix}index.html#about">About</a></nav>
+  <nav class="r4"><a href="{prefix}index.html#index">Projects</a></nav>
 </header>"""
 
 
@@ -591,7 +591,7 @@ def build_template_project(i, p):
 <header class="sp-head">
   <a class="t-ui w" style="--sw:265px" href="{prefix}index.html">{e(SITE['name'])}</a>
   <span class="t-ui w" style="--sw:455px"><span class="w" style="--sw:170px">{title}</span></span>
-  <nav class="sp-row sp-justify-end sp-g20 w" style="--sw:360px"><a class="t-ui" href="{prefix}index.html#index">Index</a><a class="t-ui" href="{prefix}index.html#about">About</a></nav>
+  <nav class="sp-row sp-justify-end w" style="--sw:360px"><a class="t-ui" href="{prefix}index.html#index">Projects</a></nav>
 </header>
 {body}
 <footer class="sp-foot">

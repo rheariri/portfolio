@@ -287,8 +287,8 @@ def edits_btn():
 
 def tools(home):
     h = "" if home else "../index.html"
-    return (f'<div class="tools"><nav class="nav" aria-label="Sections"><a href="{h}#work">Work</a>'
-            f'<a href="{h}#about">About</a><a href="{h}#contact">Contact</a></nav>{edits_btn()}</div>')
+    return (f'<div class="tools"><nav class="nav" aria-label="Sections"><a href="{h}#work">Projects</a>'
+            f'<a href="{h}#contact">Contact</a></nav>{edits_btn()}</div>')
 
 
 def head(title, desc, a, css):

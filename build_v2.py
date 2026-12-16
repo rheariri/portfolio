@@ -310,8 +310,31 @@ def head(title, desc, a, css):
 """
 
 
-def foot():
-    return f'<footer class="foot grid"><p>{esc(SITE["name"])} — {esc(SITE["title"])}</p></footer>'
+def foot(home_href):
+    email = f'<a class="footer-email" href="mailto:{esc(SITE["email"])}">Email</a>' if SITE.get("email") else '<span class="footer-email">Email</span>'
+    linkedin = f'<a class="footer-linkedin" href="{esc(SITE["linkedin_url"])}">LinkedIn</a>' if SITE.get("linkedin_url") else '<span class="footer-linkedin">LinkedIn</span>'
+    resume = f'<a class="footer-resume" href="{esc(SITE["resume_url"])}">Résumé</a>' if SITE.get("resume_url") else '<span class="footer-resume">Résumé</span>'
+    return f"""<footer class="site-footer">
+  <nav class="site-footer-links" aria-label="Footer links">
+    <a class="footer-home" href="{home_href}">Home</a>
+    {email}
+    {linkedin}
+    {resume}
+  </nav>
+</footer>"""
+
+
+def project_navigation(previous, following):
+    return f"""<nav class="pn grid" aria-label="Project navigation">
+  <a class="prev" rel="prev" href="{esc(previous['slug'])}.html" aria-keyshortcuts="[">
+    <span class="pn-arrow" aria-hidden="true">←</span>
+    <span class="pn-copy"><span class="pn-label">Previous project</span><span class="pn-title">{r(previous['full_title'])}</span></span>
+  </a>
+  <a class="next" rel="next" href="{esc(following['slug'])}.html" aria-keyshortcuts="]">
+    <span class="pn-copy"><span class="pn-label">Next project</span><span class="pn-title">{r(following['full_title'])}</span></span>
+    <span class="pn-arrow" aria-hidden="true">→</span>
+  </a>
+</nav>"""
 
 
 LIGHTBOX = """<div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
@@ -368,7 +391,7 @@ def build_index():
   <p class="ph">Email, CV, LinkedIn, Are.na, GitHub to be added.</p>
 </section>
 </main>
-{foot()}
+{foot("index.html")}
 </div>
 <script src="js/main.js"></script>
 </body>
@@ -437,12 +460,9 @@ def build_project(i, p):
 <section class="chapter wide-ch explore" id="next">
   <div class="ch-main"><div class="ch-text"><h2>What I’d explore next</h2><div class="ch-body flow"><p class="lead">{draft(p["explore"])}</p></div></div></div>
 </section>
-<nav class="pn grid" aria-label="More projects">
-  <a class="prev" rel="prev" href="{prev_p["slug"]}.html" aria-keyshortcuts="["><span class="lbl">Previous project</span><span class="ttl">{r(prev_p["full_title"])}</span></a>
-  <a class="next" rel="next" href="{next_p["slug"]}.html" aria-keyshortcuts="]"><span class="lbl">Next project</span><span class="ttl">{r(next_p["full_title"])}</span></a>
-</nav>
+{project_navigation(prev_p, next_p)}
 </main>
-{foot()}
+{foot("../index.html")}
 </div>
 {LIGHTBOX}
 <script src="../js/main.js"></script>

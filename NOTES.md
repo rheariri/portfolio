@@ -225,8 +225,9 @@ These are site structure, not your copy. Rename or approve them:
 - Copilot Review uses `templates/copilot-review.html` for `riri-page` frame `101:3807`. The grouped 2× exports in `assets/img/copilot-review/` retain Figma’s shadows, masks, and annotation placement. The product mockups are zoomable stills, not an interactive prototype.
 - Text Tone Tax uses `templates/text-tone-tax.html` for `riri-page` frame `101:4104`. It keeps the live demo below the project details; the case-study artwork in `assets/img/text-tone-tax/` is exported at 2× and opens in the shared lightbox.
 - Shower Debate uses `templates/shower-debate.html` for `riri-page` frame `101:4257`. The existing live demo stays below the project details; the grouped 2× exports in `assets/img/shower-debate/` retain the Figma layer effects and open in the shared lightbox.
-- Both embedded websites have an “Open demo in a new tab” link above the top-right corner of the embed.
-- Borrowed Light uses `templates/borrowed-light.html` for `riri-page` frame `101:4417`. The grouped, annotated part photo and lamp-form detail preserve the intended “Making” pairing; the ring-light frame embeds the Vimeo film with its original caption, and the remaining stills open in the shared lightbox.
+- The Shower debate and Text tone tax embedded websites use an “Open site in a new tab” link above the top-right corner of the embed.
+- Borrowed Light uses `templates/borrowed-light.html` for `riri-page` frame `101:4417`. Its finished-lamp section follows frame `101:4531`, using three 2× exports in the large-left/two-right composition; the ring-light frame embeds the Vimeo film with its original caption, and the remaining stills open in the shared lightbox.
+- Project navigation and footers share the reference layout across both site versions. Email, LinkedIn and Résumé remain text labels until their destinations are provided; `PRODUCT.md` says contact details must not be fabricated.
 - Images are 2× node exports in `assets/img/spark/`, and icons are in `assets/icons/spark/`. `build.py` checks that each raster is at least 2× its slot and has the same aspect ratio.
 - Blending effects:
   - The luminosity-blended icons (Contextual inquiry, Exercise outcomes) use CSS `mix-blend-mode: luminosity`.

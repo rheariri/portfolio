@@ -18,7 +18,7 @@
 <!-- Spark — built 1:1 from Figma "riri-page" frame "Spark" (node 101:2890).
      Widths, gaps and type tokens are the Figma auto-layout values. Raster/diagram groups are 2x node exports
      (assets/img/spark), so their inner blend modes, masks, shadows and SF Pro labels stay exactly as in Figma.
-     Placeholders: ../ previewer.html Simplifying Collaboration in Mobile Presentations -->
+     Asset paths are prefixed by the page generator. -->
 <main class="sp-main">
 
   <section class="sp-row sp-g20 sp-introduction" aria-label="Project introduction">
@@ -360,14 +360,25 @@
     </div>
   </section>
 
-  <nav class="sp-row sp-justify-end pn" aria-label="Project navigation">
-    <a class="next t-lead w" style="--sw:645px" href="previewer.html">Next: <br>Simplifying Collaboration in Mobile Presentations</a>
-  </nav>
+  <nav class="pn" aria-label="Project navigation">
+  <a class="prev" rel="prev" href="photography.html">
+    <span class="pn-arrow" aria-hidden="true">←</span>
+    <span class="pn-copy"><span class="pn-label">Previous project</span><span class="pn-title">Photography</span></span>
+  </a>
+  <a class="next" rel="next" href="previewer.html">
+    <span class="pn-copy"><span class="pn-label">Next project</span><span class="pn-title">Simplifying Collaboration in Mobile Presentations</span></span>
+    <span class="pn-arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
 </main>
 
-<footer class="sp-foot">
-  <span class="t-cap w" style="--sw:265px"><span class="w" style="--sw:170px">Rhea Gupta — Creative Portfolio 2026</span></span>
-  <span class="t-cap w" style="--sw:455px"><span class="w" style="--sw:170px">Spark - language learning system</span></span>
+<footer class="site-footer">
+  <nav class="site-footer-links" aria-label="Footer links">
+    <a class="footer-home" href="../index.html">Home</a>
+    <span class="footer-email">Email</span>
+    <span class="footer-linkedin">LinkedIn</span>
+    <span class="footer-resume">Résumé</span>
+  </nav>
 </footer>
 </div>
 <div class="lightbox" hidden><button class="lb-close" aria-label="Close">Close</button><figure><img alt=""><figcaption></figcaption></figure><span class="lb-count"></span></div>

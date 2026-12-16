@@ -1,0 +1,81 @@
+{
+  "spark": {
+    "b:clip-selection-i-chose-a-french": {
+      "col": "1 / 8",
+      "mt": -16
+    },
+    "b:desk-research-showed-subtitling-is-arguably": {
+      "mt": -8
+    },
+    "b:eye-tracking-setup-i-defined-areas": {
+      "col": "1 / 6",
+      "mt": -48
+    },
+    "b:growing-up-with-the-internet-has": {
+      "col": "7 / 13",
+      "mt": -8
+    },
+    "b:web-series-balanced-enjoyment-with-learnability": {
+      "col": "7 / 12",
+      "mt": -16
+    },
+    "facts": {
+      "col": "1 / 6",
+      "mt": -16
+    },
+    "h:context": {
+      "col": "1 / 4"
+    },
+    "h:the-learning-ecosystem": {
+      "mt": -64
+    },
+    "i:spark-learning-loop.png": {
+      "col": "7 / 13",
+      "mt": -24,
+      "role": "beside"
+    },
+    "i:spark-parasite.png": {
+      "role": "beside"
+    },
+    "i:spark-subtitle-stats.png": {
+      "col": "7 / 13",
+      "mt": -24,
+      "role": "beside"
+    },
+    "i:spark-worksheets.png": {
+      "col": "1 / 8",
+      "join": true
+    },
+    "lede": {
+      "mt": -16
+    },
+    "t:19-22-participants-achieved-a-perfect": {
+      "col": "7 / 13",
+      "join": true
+    },
+    "t:clip-selection-i-chose-a-french": {
+      "col": "9 / 13",
+      "mt": 16
+    },
+    "t:curious-about-the-motivations-behind-this": {
+      "mt": -32
+    },
+    "t:eye-tracking-setup-i-defined-areas": {
+      "col": "9 / 13"
+    },
+    "t:growing-up-with-the-internet-has": {
+      "col": "1 / 5"
+    },
+    "t:test-exercises-interview-to-keep-the": {
+      "col": "9 / 13",
+      "mt": 24
+    },
+    "t:web-series-balanced-enjoyment-with-learnability": {
+      "col": "7 / 13",
+      "join": true
+    },
+    "title": {
+      "col": "1 / 9"
+    }
+  }
+}

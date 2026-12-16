@@ -2,12 +2,88 @@
 
 The copy is taken verbatim from the Figma deck (`riri – creative compute`, page "fins"). I chose which passages to include but didn't rewrite any of them. These are the things you should look at.
 
+## Two versions: Original and Redesign
+
+The site now has two versions side by side. A small switch in the bottom-right corner of every page ("Original | Redesign") opens the same page in the other version, so you can compare them and go back to the old one at any time.
+
+- **Original** is the site's own look (Switzer, black on white): `index.html`, `projects/`, `css/style.css` and `js/main.js`, built by `build.py`. Its home page keeps its layout, now on the same 160px margins as the project pages. Its project pages keep the same look, wording and images, but their layout was rebuilt for readability (see "Project page layout (Original)" below). Blocks on any of its pages can be moved and resized in the browser (see "Moving and resizing blocks (grid editor)").
+- **Redesign** lives in `v2/` and is built by `build_v2.py`. It's designed for desktop widths (1280px and up). Mobile and tablet haven't been designed yet.
+- `python3 build.py` rebuilds both versions. `python3 build_v2.py` rebuilds only the Redesign.
+- Both versions read the same `content.py`. Proposed copy edits are written there in CriticMarkup: `{++added++}`, `{--removed--}` and `{~~old~>new~~}`. The Original always shows the deck's wording.
+- New drafted copy is also in `content.py`: the statement under your name (`SITE["statement"]`), the theme tags (`THEMES` and each project's `"tags"`) and each project's "What I'd explore next" (`"explore"`).
+- The Redesign shows every edit and draft in orange so you can review them. The **Edits** button (top right) hides the marks, and your browser remembers the choice. When you're happy, run `python3 build.py --final`: every edit is accepted, and the marks and the button disappear.
+- The theme tags on the home page filter the project cards. A filtered view has its own link, such as `v2/index.html?theme=light-shadow`.
+- The small letters drifting off your name are taken from the project titles and ledes. They gather into place once on load (about a second) and stay still for visitors who have reduced motion turned on. The code is in `v2/js/main.js`.
+- The display type uses Switzer Bold, Extrabold and Black, added to `assets/fonts/`.
+- About and Contact are still placeholders in both versions.
+- Design notes for the Redesign: `PRODUCT.md` (who the site is for), `.impeccable/surfaces/v2-index-html.md` (the direction), and `DESIGN.md` with `.impeccable/design.json` (the type, colour and layout system).
+- **Publishing:** pushing to `main` publishes both versions and the switch on GitHub Pages. To drop the Redesign later, delete `v2/` and `build_v2.py`, remove the `vswitch` lines and the last two lines (the `build_v2` import and call) from `build.py`, and remove the version-switch block at the end of `css/style.css`.
+
+## Project page layout (Original)
+
+- 160px margins on both sides (80px below 1200px wide), on the home page as well, and one 12-column grid with 20px gutters. The grid has two axes: text runs from column 1 to column 6 (about 62 characters a line), and companion images, the facts and the second of two side-by-side columns start at column 8.
+- Every heading sits directly above the text it introduces.
+- One type ramp, each step 4:3 of the one below, from an 18px body:
+  - 13.5: captions, facts;
+  - 18: body;
+  - 24: lede, lead lines, numbered steps, previous/next titles;
+  - 32: chapter headings;
+  - 42.7: key figures such as "19/22";
+  - 56.9: title.
+
+  The running header and footer, the small "Previous"/"Next" labels and the lightbox's Close keep the site's 12px meta size.
+- Header: title, then the lede in columns 1–6 beside the facts in columns 8–12.
+- Images are placed by what they are:
+  - **Companions** are illustrative images tied to one passage, such as show stills, research photos, sketches and small diagrams. They sit beside their text in columns 8–12, or 7–12 when there are three or more. The list is `COMPANION` in `build.py`.
+  - **Work** is the project itself: screens, flows, artefacts, process shots and finished pieces. It sits under its text on its own span, and the spans vary so the page doesn't repeat one size.
+  - `AT` in `build.py` sets the span for particular images. Examples: the Spark subtitle chart on columns 4–12, the Previewer header on 3–12, the Copilot MVP close-up on 1–8.
+  - Without an `AT` entry: legends take columns 1–8, portrait images 1–7, very wide images (over 2.25:1) the full width, and other single images 1–10. Rows and column sets take the full width.
+  - The Borrowed Light artist references have long captions, so they sit under their text (columns 1–9) instead of beside it.
+- Spark's six focus-group findings run in two columns on the same two axes (columns 1–6 and 8–12).
+- Photography: rows of two or three photographs, each row on its own span (`PHOTO_ROWS` in `build.py`), so the sizes change down the page.
+- Image rows keep every image whole at one shared height of at most 560px, or 700px in the photography rows. A row of very wide strips stacks them one under another instead of shrinking them side by side. No image is shown larger than its native size.
+- Spacing:
+  - 168px between chapters;
+  - 72px between parts;
+  - 48px from text to its work and between stacked work;
+  - 40px between two text parts;
+  - 28px under a heading.
+- Only desktop widths are designed and checked. Below 900px everything stacks into one column.
+- The layout lives in `build.py` (`COMPANION`, `AT`, `PHOTO_ROWS`, `compose()`, `mod_units()`, `chapter()`, `photo_rows()`) and the project-page section of `css/style.css`. `content.py` and the Redesign are untouched.
+
 ## How to edit and preview
 
-- All copy, metadata and image placement live in `content.py`. Edit it, then run `python3 build.py` to regenerate `index.html` and `projects/*.html`.
-- To preview, run `python3 -m http.server 8765` in this folder and open http://127.0.0.1:8765/
+- All copy, metadata and the order of images live in `content.py`. On the Original's project pages, image sizes and positions are set in `build.py` (`COMPANION`, `AT`, `PHOTO_ROWS`). After editing either, run `python3 build.py` to regenerate `index.html` and `projects/*.html`.
+- To preview, run `python3 serve.py` in this folder and open http://127.0.0.1:8765/. On the Original's pages, press `E` to move and resize blocks (see "Moving and resizing blocks (grid editor)" below).
 - Images are in `assets/img/`. They're PNG exports from Figma at 2×/3×. None are cropped or stretched. They only ever scale down proportionally, and no image is shown larger than its native size.
 - Keyboard shortcuts on project pages: `[` and `]` go to the previous/next project. In the lightbox, `←` and `→` move between images and `Esc` closes it.
+
+## Moving and resizing blocks (grid editor)
+
+A local editor for the Original's pages. You move and resize blocks on the 12-column grid in the browser, and each change is saved into the build.
+
+- Run `python3 serve.py` in this folder (the same preview as above) and open http://127.0.0.1:8765/ on any page of the Original. Press `E` or click **Edit grid** in the bottom-left corner.
+- The 12 columns show in pink. Click a block to select it. Its label shows the columns it covers.
+  - Drag it sideways to move it along the columns. Drag it up or down to change the space above it, in 8px steps. Hold Shift to keep to one direction.
+  - Drag the grips on its left and right edges to make it narrower or wider.
+  - Arrow keys: `←` and `→` move it one column. `Shift`+`←`/`→` moves its right edge and `Alt`+`←`/`→` its left edge. `↑` and `↓` move it 8px, or 40px with Shift.
+  - `Cmd`+`Z` undoes, including after the page reloads. **Reset** puts the selected block back where the build places it, and **Reset page** does the same for the whole page.
+  - Images beside their text have an **Under text** button that stacks them under it. Images under their text have **Beside text**.
+  - For text, the label shows about how many characters fit on a line and flags lines that get too long or too short to read well.
+  - `Esc` deselects, then leaves editing. While editing, a click selects instead of opening the lightbox or following a link. The header, the version switch and the previous/next links still work.
+- **Side by side.** Blocks in the same row share it whenever their columns don't overlap, in either order. To put the images left of their text, move the images to columns 1–6 and the text to 8–12. If the columns overlap, the later block drops under the earlier one.
+- **Joining the row above.** A block stops one gutter under the row above it. To put it beside that row, first move it to columns the row above leaves empty, then keep dragging it up. The label says "Keep dragging to join the row above", then "Let go to join the row above", and the row above is outlined in pink. Let go and the page reloads with the block in that row, beside its blocks. If the row above uses those columns, the label says "The row above is full in these columns".
+  - The block's whole row joins, so any images or text that sat in the same row come along. They take the first free place in the joined row, so text can end up under the paragraph it sat beside: move it where you want it.
+  - A joined block has an **Own row** button that puts its row back on its own. `Cmd`+`Z` also undoes a join.
+- Every change is written to `layout.json`, and the Original is rebuilt at once (`python3 build.py --v1`), so `index.html` and `projects/*.html` on disk always match what you see. To publish, commit `layout.json` together with the rebuilt pages; pushing to `main` publishes. `python3 build.py` applies `layout.json` too.
+- The editor exists only in this preview. `serve.py` adds it to pages as it serves them, so the built pages and the live site never load it. A plain server such as `python3 -m http.server 8000` shows the site without it.
+- **Edit on http://127.0.0.1:8765, the tab `serve.py` serves.** A tab left open from an older preview can still show the editor, but nothing you do there is saved: the label in the bottom bar says "Not saved", and the change is gone when the tab reloads.
+- Limits:
+  - Blocks stay in their chapter. Within it, a block can move sideways, change width, get more or less space above it, and join the row above. It can't move past the row above, or closer than one gutter (20px) under it. To put an image next to its own text, use **Beside text**.
+  - Images beside the same text move as one group.
+  - Images never grow past their native size. Widening an image's block can leave the image narrower than its columns, and the label says so.
+  - Changes apply from 901px wide. Narrower windows keep the stacked layout.
+  - A block is recognised by the first words of its text or by its image's file name. If you change those words in `content.py` or rename the image, its saved position stops applying: place the block again, and delete the old entry from `layout.json` if you want to keep the file tidy (a stale entry does nothing).
 
 ## Icons from Figma
 

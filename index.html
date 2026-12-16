@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/Switzer-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="home">
+<body class="home" data-page="index">
 <div class="sheet">
 <header class="run">
   <a class="r1" href="index.html">Rhea Gupta</a>
@@ -17,14 +17,14 @@
   <nav class="r4"><a href="index.html#index">Index</a><a href="index.html#about">About</a></nav>
 </header>
 <section class="intro grid">
-  <h1 class="i-name"><b>Rhea Gupta</b><span>Creative Portfolio 2026</span></h1>
-  <p class="i-statement todo">[Research statement — 2–3 lines on what you investigate and why the Media Lab, e.g. the thread between perception, light, language and making across these projects.]</p>
-  <figure class="i-portrait"><img src="assets/img/cover-portrait.png" width="1000" height="794" alt="Rhea Gupta" fetchpriority="high" style="--w:1000px"></figure>
+  <h1 class="i-name" data-k="name"><b>Rhea Gupta</b><span>Creative Portfolio 2026</span></h1>
+  <p class="i-statement todo" data-k="statement">[Research statement — 2–3 lines on what you investigate and why the Media Lab, e.g. the thread between perception, light, language and making across these projects.]</p>
+  <figure class="i-portrait" data-k="portrait"><img src="assets/img/cover-portrait.png" width="1000" height="794" alt="Rhea Gupta" fetchpriority="high" style="--w:1000px"></figure>
 </section>
 
 <section id="index" class="index grid">
-  <h2 class="label">Index</h2>
-  <div class="list-wrap">
+  <h2 class="label" data-k="index-label">Index</h2>
+  <div class="list-wrap" data-k="index-list">
     <ol class="list">
 <li><a class="item" href="projects/spark.html" data-preview="assets/img/spark-extension.png" data-label="Spark - language learning system">
   <span class="t"><b>Spark - language learning system</b><span class="q">Designing a learning system to practise and retain languages picked up from watching foreign-language series for Gen Z</span></span>
@@ -65,46 +65,46 @@
 </a></li>
     </ol>
   </div>
-  <figure class="pv" aria-hidden="true"><img alt="" src="assets/img/spark-extension.png"><figcaption>Spark - language learning system</figcaption></figure>
+  <figure class="pv" aria-hidden="true" data-k="preview"><img alt="" src="assets/img/spark-extension.png"><figcaption>Spark - language learning system</figcaption></figure>
 </section>
 
 <section class="works" aria-label="Selected works">
 <a class="spread" href="projects/spark.html">
-  <div class="sp-text"><b>Spark - language learning system</b><span class="sp-meta">Education, 2023–24</span><p>Designing a learning system to practise and retain languages picked up from watching foreign-language series for Gen Z</p><span class="cta">View project</span></div>
-  <div class="sp-media"><div class="rowwrap" style=""><div class="row" style="max-width:2909px"><figure class="fig" style="flex:1.5045 1 0"><img src="assets/img/spark-extension.png" width="1655" height="1100" alt="Spark - language learning system" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.1288 1 0"><img src="assets/img/spark-app.png" width="1910" height="1692" alt="Spark - language learning system" loading="lazy" decoding="async"></figure></div></div></div>
+  <div class="sp-text" data-k="sp:spark:text"><b>Spark - language learning system</b><span class="sp-meta">Education, 2023–24</span><p>Designing a learning system to practise and retain languages picked up from watching foreign-language series for Gen Z</p><span class="cta">View project</span></div>
+  <div class="sp-media" data-k="sp:spark:media"><div class="rowwrap" style=""><div class="row" style="max-width:2909px"><figure class="fig" style="flex:1.5045 1 0"><img src="assets/img/spark-extension.png" width="1655" height="1100" alt="Spark - language learning system" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.1288 1 0"><img src="assets/img/spark-app.png" width="1910" height="1692" alt="Spark - language learning system" loading="lazy" decoding="async"></figure></div></div></div>
 </a><a class="spread" href="projects/previewer.html">
-  <div class="sp-text"><b>Simplifying Collaboration in Mobile Presentations</b><span class="sp-meta">Productivity, 2026</span><p>Previewer is a lightweight, transient file viewing surface that opens up within mail, communication and file apps within the Microsoft Ecosystem.</p><span class="cta">View project</span></div>
-  <div class="sp-media"><div class="rowwrap" style=""><div class="row" style="max-width:2316px"><figure class="fig" style="flex:0.9555 1 0"><img src="assets/img/prev-final-ppt.png" width="944" height="988" alt="Simplifying Collaboration in Mobile Presentations" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.3765 1 0"><img src="assets/img/prev-final-numbered.png" width="1360" height="988" alt="Simplifying Collaboration in Mobile Presentations" loading="lazy" decoding="async"></figure></div></div></div>
+  <div class="sp-text" data-k="sp:previewer:text"><b>Simplifying Collaboration in Mobile Presentations</b><span class="sp-meta">Productivity, 2026</span><p>Previewer is a lightweight, transient file viewing surface that opens up within mail, communication and file apps within the Microsoft Ecosystem.</p><span class="cta">View project</span></div>
+  <div class="sp-media" data-k="sp:previewer:media"><div class="rowwrap" style=""><div class="row" style="max-width:2316px"><figure class="fig" style="flex:0.9555 1 0"><img src="assets/img/prev-final-ppt.png" width="944" height="988" alt="Simplifying Collaboration in Mobile Presentations" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.3765 1 0"><img src="assets/img/prev-final-numbered.png" width="1360" height="988" alt="Simplifying Collaboration in Mobile Presentations" loading="lazy" decoding="async"></figure></div></div></div>
 </a><a class="spread" href="projects/copilot-review.html">
-  <div class="sp-text"><b>Supporting User Agency in Copilot-Assisted Editing</b><span class="sp-meta">Productivity, 2026</span><p>How might we help users feel confident and in control when Copilot changes their deck?</p><span class="cta">View project</span></div>
-  <div class="sp-media"><div class="rowwrap" style=""><div class="row" style="max-width:1370px"><figure class="fig" style="flex:1.4194 1 0"><img src="assets/img/cop-flow-complete.png" width="704" height="496" alt="Supporting User Agency in Copilot-Assisted Editing" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.3188 1 0"><img src="assets/img/cop-explore-3.png" width="877" height="665" alt="Supporting User Agency in Copilot-Assisted Editing" loading="lazy" decoding="async"></figure></div></div></div>
+  <div class="sp-text" data-k="sp:copilot-review:text"><b>Supporting User Agency in Copilot-Assisted Editing</b><span class="sp-meta">Productivity, 2026</span><p>How might we help users feel confident and in control when Copilot changes their deck?</p><span class="cta">View project</span></div>
+  <div class="sp-media" data-k="sp:copilot-review:media"><div class="rowwrap" style=""><div class="row" style="max-width:1370px"><figure class="fig" style="flex:1.4194 1 0"><img src="assets/img/cop-flow-complete.png" width="704" height="496" alt="Supporting User Agency in Copilot-Assisted Editing" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.3188 1 0"><img src="assets/img/cop-explore-3.png" width="877" height="665" alt="Supporting User Agency in Copilot-Assisted Editing" loading="lazy" decoding="async"></figure></div></div></div>
 </a><a class="spread" href="projects/borrowed-light.html">
-  <div class="sp-text"><b>Borrowed Light</b><span class="sp-meta">Lighting, 2026</span><p>I photograph moments of light – softly glowing edges, delicate shadows, overlapping patterns like halftone dots –and try to understand what creates them.</p><span class="cta">View project</span></div>
-  <div class="sp-media"><div class="rowwrap" style=""><div class="row" style="max-width:1973px"><figure class="fig" style="flex:0.7482 1 0"><img src="assets/img/lamp-16.png" width="633" height="846" alt="Borrowed Light" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.6291 1 0"><img src="assets/img/lamp-08.png" width="1344" height="825" alt="Borrowed Light" loading="lazy" decoding="async"></figure></div></div></div>
+  <div class="sp-text" data-k="sp:borrowed-light:text"><b>Borrowed Light</b><span class="sp-meta">Lighting, 2026</span><p>I photograph moments of light – softly glowing edges, delicate shadows, overlapping patterns like halftone dots –and try to understand what creates them.</p><span class="cta">View project</span></div>
+  <div class="sp-media" data-k="sp:borrowed-light:media"><div class="rowwrap" style=""><div class="row" style="max-width:1973px"><figure class="fig" style="flex:0.7482 1 0"><img src="assets/img/lamp-16.png" width="633" height="846" alt="Borrowed Light" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.6291 1 0"><img src="assets/img/lamp-08.png" width="1344" height="825" alt="Borrowed Light" loading="lazy" decoding="async"></figure></div></div></div>
 </a><a class="spread" href="projects/scripts.html">
-  <div class="sp-text"><b>Scripts</b><span class="sp-meta">—</span><p>This lamp grew out of the joy of making things by hand and seeing myself get better. Having practised just one page of calligraphy, I filled a scroll with almost 60 sets of the alphabet. At the top, the letters are hesitant, the spacing uneven, and the lines wander. Towards the bottom, the spacing settles and the letterforms become more consistent, beginning to feel like a cohesive alphabet rather than individual letters.</p><span class="cta">View project</span></div>
-  <div class="sp-media"><div class="rowwrap" style=""><div class="row" style="max-width:1293px"><figure class="fig" style="flex:0.7503 1 0"><img src="assets/img/scr-scroll.png" width="1415" height="1886" alt="Scripts" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:0.6528 1 0"><img src="assets/img/scr-tall.png" width="596" height="913" alt="Scripts" loading="lazy" decoding="async"></figure></div></div></div>
+  <div class="sp-text" data-k="sp:scripts:text"><b>Scripts</b><span class="sp-meta">—</span><p>This lamp grew out of the joy of making things by hand and seeing myself get better. Having practised just one page of calligraphy, I filled a scroll with almost 60 sets of the alphabet. At the top, the letters are hesitant, the spacing uneven, and the lines wander. Towards the bottom, the spacing settles and the letterforms become more consistent, beginning to feel like a cohesive alphabet rather than individual letters.</p><span class="cta">View project</span></div>
+  <div class="sp-media" data-k="sp:scripts:media"><div class="rowwrap" style=""><div class="row" style="max-width:1293px"><figure class="fig" style="flex:0.7503 1 0"><img src="assets/img/scr-scroll.png" width="1415" height="1886" alt="Scripts" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:0.6528 1 0"><img src="assets/img/scr-tall.png" width="596" height="913" alt="Scripts" loading="lazy" decoding="async"></figure></div></div></div>
 </a><a class="spread" href="projects/shower-debate.html">
-  <div class="sp-text"><b>Shower debate</b><span class="sp-meta">Entertainment, 2026</span><p>Which way do you face in the shower?</p><span class="cta">View project</span></div>
-  <div class="sp-media"><div class="rowwrap" style=""><div class="row" style="max-width:1675px"><figure class="fig" style="flex:1.1410 1 0"><img src="assets/img/sh-photo.png" width="858" height="752" alt="Shower debate" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.0706 1 0"><img src="assets/img/sh-frame.png" width="880" height="822" alt="Shower debate" loading="lazy" decoding="async"></figure></div></div></div>
+  <div class="sp-text" data-k="sp:shower-debate:text"><b>Shower debate</b><span class="sp-meta">Entertainment, 2026</span><p>Which way do you face in the shower?</p><span class="cta">View project</span></div>
+  <div class="sp-media" data-k="sp:shower-debate:media"><div class="rowwrap" style=""><div class="row" style="max-width:1675px"><figure class="fig" style="flex:1.1410 1 0"><img src="assets/img/sh-photo.png" width="858" height="752" alt="Shower debate" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.0706 1 0"><img src="assets/img/sh-frame.png" width="880" height="822" alt="Shower debate" loading="lazy" decoding="async"></figure></div></div></div>
 </a><a class="spread" href="projects/text-tone-tax.html">
-  <div class="sp-text"><b>Text tone tax</b><span class="sp-meta">Communication, 2026</span><p>Ever felt misunderstood when the joke you sent was read as a jab?</p><span class="cta">View project</span></div>
-  <div class="sp-media"><div class="rowwrap" style=""><div class="row" style="max-width:1188px"><figure class="fig" style="flex:1.5550 1 0"><img src="assets/img/tt-final.png" width="1188" height="764" alt="Text tone tax" loading="lazy" decoding="async"></figure></div></div></div>
+  <div class="sp-text" data-k="sp:text-tone-tax:text"><b>Text tone tax</b><span class="sp-meta">Communication, 2026</span><p>Ever felt misunderstood when the joke you sent was read as a jab?</p><span class="cta">View project</span></div>
+  <div class="sp-media" data-k="sp:text-tone-tax:media"><div class="rowwrap" style=""><div class="row" style="max-width:1188px"><figure class="fig" style="flex:1.5550 1 0"><img src="assets/img/tt-final.png" width="1188" height="764" alt="Text tone tax" loading="lazy" decoding="async"></figure></div></div></div>
 </a><a class="spread" href="projects/calder-mobiles.html">
-  <div class="sp-text"><b>Calder mobiles</b><span class="sp-meta">Installation, 2026</span><p>I carry the principle behind making lamps into making mobiles. Capturing a moment of wonder – from learning how to balancing elements when constructing the mobile into the final form that enchants viewers in the room.</p><span class="cta">View project</span></div>
-  <div class="sp-media"><div class="rowwrap" style=""><div class="row" style="max-width:2035px"><figure class="fig" style="flex:0.6674 1 0"><img src="assets/img/mob-01.png" width="1280" height="1918" alt="Calder mobiles" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.4989 1 0"><img src="assets/img/mob-03.png" width="1400" height="934" alt="Calder mobiles" loading="lazy" decoding="async"></figure></div></div></div>
+  <div class="sp-text" data-k="sp:calder-mobiles:text"><b>Calder mobiles</b><span class="sp-meta">Installation, 2026</span><p>I carry the principle behind making lamps into making mobiles. Capturing a moment of wonder – from learning how to balancing elements when constructing the mobile into the final form that enchants viewers in the room.</p><span class="cta">View project</span></div>
+  <div class="sp-media" data-k="sp:calder-mobiles:media"><div class="rowwrap" style=""><div class="row" style="max-width:2035px"><figure class="fig" style="flex:0.6674 1 0"><img src="assets/img/mob-01.png" width="1280" height="1918" alt="Calder mobiles" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.4989 1 0"><img src="assets/img/mob-03.png" width="1400" height="934" alt="Calder mobiles" loading="lazy" decoding="async"></figure></div></div></div>
 </a><a class="spread" href="projects/photography.html">
-  <div class="sp-text"><b>Photography</b><span class="sp-meta">—</span><p>I photograph streets, people, and places on my travels  with a DSLR as a way of looking more closely at everyday life, and observing cultural stories, and the environments that shape them.</p><span class="cta">View project</span></div>
-  <div class="sp-media"><div class="rowwrap" style=""><div class="row" style="max-width:2331px"><figure class="fig" style="flex:0.6667 1 0"><img src="assets/img/photo-07.png" width="714" height="1071" alt="Photography" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.4986 1 0"><img src="assets/img/photo-02.png" width="1605" height="1071" alt="Photography" loading="lazy" decoding="async"></figure></div></div></div>
+  <div class="sp-text" data-k="sp:photography:text"><b>Photography</b><span class="sp-meta">—</span><p>I photograph streets, people, and places on my travels  with a DSLR as a way of looking more closely at everyday life, and observing cultural stories, and the environments that shape them.</p><span class="cta">View project</span></div>
+  <div class="sp-media" data-k="sp:photography:media"><div class="rowwrap" style=""><div class="row" style="max-width:2331px"><figure class="fig" style="flex:0.6667 1 0"><img src="assets/img/photo-07.png" width="714" height="1071" alt="Photography" loading="lazy" decoding="async"></figure><figure class="fig" style="flex:1.4986 1 0"><img src="assets/img/photo-02.png" width="1605" height="1071" alt="Photography" loading="lazy" decoding="async"></figure></div></div></div>
 </a>
 </section>
 
 <section id="about" class="about grid">
-  <h2 class="label">About</h2>
-  <div class="ab-body">
+  <h2 class="label" data-k="about-label">About</h2>
+  <div class="ab-body" data-k="about-body">
     <p class="todo">[About — bio to be written. Not in the Figma deck.]</p>
   </div>
-  <div class="ab-contact">
+  <div class="ab-contact" data-k="about-contact">
     <p class="todo">[Contact — email, CV, LinkedIn / Are.na / GitHub.]</p>
   </div>
 </section>
@@ -114,5 +114,6 @@
 </footer>
 <div class="lightbox" hidden><button class="lb-close" aria-label="Close">Close</button><figure><img alt=""><figcaption></figcaption></figure><span class="lb-count"></span></div>
 </div>
+<nav class="vswitch" aria-label="Site version"><a href="index.html" aria-current="page">Original</a><a href="v2/index.html">Redesign</a></nav>
 <script src="js/main.js"></script>
 </body></html>

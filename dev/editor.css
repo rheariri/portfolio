@@ -1,0 +1,51 @@
+/* Grid editor, local preview only: serve.py adds this file and dev/editor.js to the Original's pages as it
+   serves them. Pink is the editor's own colour, so nothing here can be mistaken for the site. */
+.ed-ui { font: 500 12px/1.2 "Switzer", "Helvetica Neue", Helvetica, Arial, sans-serif; color: #111; }
+.ed-ui [hidden] { display: none !important; }
+
+/* the 12 columns over the sheet */
+.ed-cols { position: fixed; top: 0; bottom: 0; z-index: 70; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); pointer-events: none; }
+.ed-cols i { background: rgba(255, 45, 85, .06); color: #ff2d55; font: 500 10px/1 "Switzer", "Helvetica Neue", Arial, sans-serif; font-style: normal; padding: 6px 0 0 5px; font-variant-numeric: tabular-nums; }
+.ed-cols i.on { background: rgba(255, 45, 85, .14); }
+
+/* every movable block while editing */
+html.ed-on body { -webkit-user-select: none; user-select: none; }
+html.ed-on [data-k] { outline: 1px dashed rgba(255, 45, 85, .55); outline-offset: 0; }
+html.ed-on [data-k]:hover { outline: 1px solid #ff2d55; }
+html.ed-on [data-k], html.ed-on [data-k] * { cursor: grab !important; }
+html.ed-drag, html.ed-drag * { cursor: grabbing !important; }
+html.ed-resize, html.ed-resize * { cursor: ew-resize !important; }
+
+/* the selected block: its columns, full height, with a grip on each side */
+.ed-frame { position: fixed; z-index: 75; outline: 2px solid #ff2d55; pointer-events: none; }
+.ed-h { position: absolute; top: 0; bottom: 0; width: 20px; pointer-events: auto; cursor: ew-resize; }
+.ed-hl { left: -16px; }
+.ed-hr { right: -16px; }
+/* the grips sit in the gutter just outside the frame, so they never cover a block's first or last letters */
+.ed-h::after { content: ""; position: absolute; left: 4px; top: var(--grip, 50%); width: 8px; height: 40px; margin-top: -20px; box-sizing: border-box; background: #fff; border: 2px solid #ff2d55; border-radius: 4px; }
+.ed-hr::after { left: 8px; }
+.ed-h:hover::after { background: #ff2d55; }
+
+.ed-tag { position: fixed; z-index: 76; display: flex; align-items: center; gap: 10px; padding: 5px 5px 5px 10px; background: #ff2d55; color: #fff; white-space: nowrap; }
+.ed-tag b { font-weight: 600; }
+.ed-tag span { font-variant-numeric: tabular-nums; }
+.ed-tag .ed-note { font-weight: 400; opacity: .85; }
+.ed-tag .ed-note:empty { display: none; }
+.ed-tag button { font: inherit; color: #fff; background: none; border: 1px solid rgba(255, 255, 255, .75); border-radius: 2px; padding: 4px 8px; cursor: pointer; }
+.ed-tag button:hover { background: rgba(255, 255, 255, .18); }
+.ed-tag button:disabled { opacity: .4; cursor: default; background: none; }
+
+/* the row a dragged block joins when it's let go */
+html.ed-on .u.ed-join { outline: 2px solid #ff2d55; outline-offset: 8px; background: rgba(255, 45, 85, .05); }
+
+/* bottom left, the same make as the version switch on the right */
+.ed-bar { position: fixed; left: 20px; bottom: 20px; z-index: 80; display: flex; align-items: stretch; border: 1px solid #111; background: #fff; font: 500 13px/1 "Switzer", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.ed-bar > * { display: flex; align-items: center; gap: 8px; padding: 10px 14px; }
+.ed-bar > :not([hidden]) ~ :not([hidden]) { border-left: 1px solid #111; }
+.ed-bar button { font: inherit; color: #111; background: #fff; border: 0; cursor: pointer; }
+.ed-bar button:hover { background: #e8e8e5; }
+.ed-bar button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.ed-bar .ed-toggle.on { background: #111; color: #fff; }
+.ed-bar kbd { font: 500 11px/1 "Switzer", "Helvetica Neue", Arial, sans-serif; border: 1px solid currentColor; border-radius: 2px; padding: 2px 4px; opacity: .6; }
+.ed-info { color: #686868; font-weight: 400; font-variant-numeric: tabular-nums; }
+.ed-msg.err { color: #d0002a; }

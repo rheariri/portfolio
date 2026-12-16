@@ -528,13 +528,11 @@ def runhead(prefix):
 def site_footer(prefix):
     email = f'<a class="footer-email" href="mailto:{e(SITE["email"])}">Email</a>' if SITE.get("email") else '<span class="footer-email">Email</span>'
     linkedin = f'<a class="footer-linkedin" href="{e(SITE["linkedin_url"])}">LinkedIn</a>' if SITE.get("linkedin_url") else '<span class="footer-linkedin">LinkedIn</span>'
-    resume = f'<a class="footer-resume" href="{e(SITE["resume_url"])}">Résumé</a>' if SITE.get("resume_url") else '<span class="footer-resume">Résumé</span>'
     return f"""<footer class="site-footer">
   <nav class="site-footer-links" aria-label="Footer links">
     <a class="footer-home" href="{prefix}index.html">Home</a>
     {email}
     {linkedin}
-    {resume}
   </nav>
 </footer>"""
 

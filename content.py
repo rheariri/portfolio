@@ -37,6 +37,8 @@ SITE = {
     "title": "Creative Portfolio 2026",
     "updated": "Dec 2026",
     "portrait": "cover-portrait.png",
+    "email": "rheagupta0022@gmail.com",
+    "linkedin_url": "https://www.linkedin.com/in/rheariguptaa/",
     "statement": "I design for the moment someone notices something new: a word they finally understand, an AI edit they decide to keep, a dark spot where the light should be. I move between research studies, AI products and making by hand, asking how technology can leave people more curious and more in control.",
 }
 

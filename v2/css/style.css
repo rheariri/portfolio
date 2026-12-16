@@ -168,7 +168,6 @@ del.ed .ch {
 .footer-home { grid-column: 1; }
 .footer-email { grid-column: 6; }
 .footer-linkedin { grid-column: 7; }
-.footer-resume { grid-column: 12; }
 
 /* ---------- project: bar and head ---------- */
 .bar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; padding-top: 40px; }
@@ -348,5 +347,5 @@ figcaption.split { display: grid; grid-template-columns: repeat(var(--n), minmax
 
 @media (max-width: 760px) {
   .site-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
-  .footer-home, .footer-email, .footer-linkedin, .footer-resume { grid-column: auto; }
+  .footer-home, .footer-email, .footer-linkedin { grid-column: auto; }
 }

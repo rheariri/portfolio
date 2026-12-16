@@ -59,7 +59,6 @@ b { font-weight: 500; }
 .footer-home { grid-column: 1; }
 .footer-email { grid-column: 6; }
 .footer-linkedin { grid-column: 7; }
-.footer-resume { grid-column: 12; }
 
 /* ---------- action links ---------- */
 .cta { display: inline-block; border: 1px solid var(--ink-2); border-radius: 3px; padding: 8px 12px; font-size: var(--s); line-height: 1.4; letter-spacing: 0; white-space: nowrap; }
@@ -845,5 +844,5 @@ figcaption.split b { color: var(--ink); }
   .hm-projects > h2 { margin-bottom: -32px; }
   .hm-media { flex-direction: column; }
   .site-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
-  .footer-home, .footer-email, .footer-linkedin, .footer-resume { grid-column: auto; }
+  .footer-home, .footer-email, .footer-linkedin { grid-column: auto; }
 }

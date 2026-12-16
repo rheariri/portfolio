@@ -313,13 +313,11 @@ def head(title, desc, a, css):
 def foot(home_href):
     email = f'<a class="footer-email" href="mailto:{esc(SITE["email"])}">Email</a>' if SITE.get("email") else '<span class="footer-email">Email</span>'
     linkedin = f'<a class="footer-linkedin" href="{esc(SITE["linkedin_url"])}">LinkedIn</a>' if SITE.get("linkedin_url") else '<span class="footer-linkedin">LinkedIn</span>'
-    resume = f'<a class="footer-resume" href="{esc(SITE["resume_url"])}">Résumé</a>' if SITE.get("resume_url") else '<span class="footer-resume">Résumé</span>'
     return f"""<footer class="site-footer">
   <nav class="site-footer-links" aria-label="Footer links">
     <a class="footer-home" href="{home_href}">Home</a>
     {email}
     {linkedin}
-    {resume}
   </nav>
 </footer>"""
 

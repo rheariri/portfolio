@@ -42,23 +42,22 @@ b { font-weight: 500; }
 .run .r4 { grid-column: 11 / 13; justify-self: end; display: flex; gap: 20px; }
 .run nav a:hover, .run .r1:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .site-footer {
-  position: relative;
-  width: 100vw;
   min-height: 120px;
-  margin-left: calc(50% - 50vw);
-  padding: 32px clamp(24px, 6.1vw, 92px) 44px;
+  padding: 32px 0 44px;
   background: #f2f3f6;
+  box-shadow: 0 0 0 100vmax #f2f3f6;
+  clip-path: inset(0 -100vmax);
 }
 .site-footer-links {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(max-content, 1fr) repeat(6, minmax(0, 1fr));
   column-gap: var(--gut);
   font-size: 18px;
   line-height: 1.5;
 }
-.footer-home { grid-column: 1; }
+.footer-home { grid-column: 1 / span 2; }
 .footer-email { grid-column: 6; }
-.footer-linkedin { grid-column: 7; }
+.footer-linkedin { grid-column: 7 / span 2; }
 
 /* ---------- action links ---------- */
 .cta { display: inline-block; border: 1px solid var(--ink-2); border-radius: 3px; padding: 8px 12px; font-size: var(--s); line-height: 1.4; letter-spacing: 0; white-space: nowrap; }

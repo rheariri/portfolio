@@ -306,7 +306,7 @@ PROJECTS = [
         "template": "previewer.html",
         "title": "Simplifying Collaboration in Mobile Presentations",
         "full_title": "Simplifying Collaboration in Mobile Presentations",
-        "year": "2026",
+        "year": "2025",
         "thumb": "prev-context.png",
         "tags": ["reading & language", "measured behaviour", "at product scale"],
         "explore": "Most entries into the focused view were accidental. I’d like to find out what makes someone choose to go deeper into a file on a small screen, and offer that depth only when they reach for it.",
@@ -315,7 +315,7 @@ PROJECTS = [
         "meta": [
             ("Type", "Professional"),
             ("Sector", "Productivity"),
-            ("Duration", "Mar ‘26 - Apr ‘26"),
+            ("Duration", "Mar ‘25 - Apr ‘25"),
             ("Team", "Design (Rhea Gupta), Product (Saloni Bansal), {-- --}Engineering (Vaibhav Malik, Smriti Kher, Saranya Kanduri)"),
             ("My role", "Primary UX owner, from proposal to engineering handoff to ship. Co-authored the spec, led design reviews, and owned decisions on the tray, navigation, and indicators."),
         ],

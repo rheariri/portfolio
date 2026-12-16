@@ -150,24 +150,23 @@ del.ed .ch {
 .info .ph { grid-column: 5 / 11; padding: 28px 32px; background: var(--mist); color: var(--ink-2); }
 
 .site-footer {
-  position: relative;
-  width: 100vw;
   min-height: 120px;
-  margin-left: calc(50% - 50vw);
-  padding: 32px clamp(24px, 6.1vw, 92px) 44px;
+  padding: 32px 0 44px;
   background: #f2f3f6;
+  box-shadow: 0 0 0 100vmax #f2f3f6;
+  clip-path: inset(0 -100vmax);
 }
 .home .site-footer { margin-top: 160px; }
 .site-footer-links {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(max-content, 1fr) repeat(6, minmax(0, 1fr));
   column-gap: var(--gut);
   font-size: 18px;
   line-height: 1.5;
 }
-.footer-home { grid-column: 1; }
+.footer-home { grid-column: 1 / span 2; }
 .footer-email { grid-column: 6; }
-.footer-linkedin { grid-column: 7; }
+.footer-linkedin { grid-column: 7 / span 2; }
 
 /* ---------- project: bar and head ---------- */
 .bar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; padding-top: 40px; }

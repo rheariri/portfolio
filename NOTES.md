@@ -135,7 +135,7 @@ These are site structure, not your copy. Rename or approve them:
 - Images that are no longer used were moved to `assets/_retired/`. Nothing was deleted.
 
 **Font**
-- Switzer (Fontshare, free licence that allows web use) is bundled as woff2 in `assets/fonts/`, in Light, Regular, Italic, Medium, Semibold and Bold (Bold is used only by the Spark page). The Google Fonts link was removed.
+- Switzer (Fontshare, free licence that allows web use) is bundled as woff2 in `assets/fonts/`, in Light, Regular, Italic, Medium, Semibold and Bold (Bold is used only by the Spark and home pages). The Google Fonts link was removed.
 
 **Still to check**
 - Copilot: the "Allow Editing / Chat Only" mode-picker image is not exported.
@@ -146,10 +146,18 @@ These are site structure, not your copy. Rename or approve them:
 
 ## Spark: exact Figma build
 
-- The Spark page is built 1:1 from `riri-page` frame `101:2890`. It doesn't use the chapter generator. Its body is hand-written in `templates/spark.html`, and the Spark entry in `content.py` points to it with `"template": "spark.html"`. Title, lede, meta and thumbnail in `content.py` still feed the home page.
+- The Spark page is built 1:1 from `riri-page` frame `101:2890`. It doesn't use the chapter generator. Its body is hand-written in `templates/spark.html`, and the Spark entry in `content.py` points to it with `"template": "spark.html"`. Title, lede and meta in `content.py` still feed the page title and description.
 - Images are 2× node exports in `assets/img/spark/`, and icons are in `assets/icons/spark/`. `build.py` checks that each raster is at least 2× its slot and has the same aspect ratio.
 - Blending effects:
   - The luminosity-blended icons (Contextual inquiry, Exercise outcomes) use CSS `mix-blend-mode: luminosity`.
   - COLOR_BURN layers, masks, shadows and blurs are inside the flattened 2× exports.
 - Diagram labels set in SF Pro are part of their images, not live text.
 - Following Figma, the page ends with a "Next" link only. There is no "Previous" link.
+
+## Home: exact Figma build
+
+- The home page is built 1:1 from `riri-page` frame `101:2613`. Its body is hand-written in `templates/index.html`, and `build_index()` wraps it in the same header and footer as the Spark page. Project titles, years and one-line descriptions on the home page come from the template, not from `content.py`.
+- Each image is a 2× export of its Figma image node in `assets/img/home/`. Crops, rounded corners and the white rectangles covering parts of the Previewer screens are part of the exports.
+- Following Figma, the old hover-preview index list and the About placeholder were removed. The "About" link goes to the intro statement and portrait.
+- Two line breaks were added to match Figma's wrapping: before "Gen Z" (Spark), and a break after the dash in "dots –and" (Borrowed Light).
+- `cover-portrait.png`, `spark-app.png` and `spark-extension.png` are no longer used on the site.

@@ -247,67 +247,23 @@ def sector(p):
 
 
 def build_index():
-    prefix = ""
-    SCALE[0] = 1.0
-    rows = []
-    for p in PROJECTS:
-        rows.append(f"""<li><a class="item" href="projects/{p['slug']}.html" data-preview="assets/img/{p['thumb']}" data-label="{e(p['full_title'])}">
-  <span class="t"><b>{e(p['full_title'])}</b><span class="q">{e(p['lede'])}</span></span>
-  <span class="c">{e(sector(p))}</span>
-  <span class="y">{e(p['year'])}</span>
-</a></li>""")
-
-    # one spread per project: text on the left, a few images snapped to columns
-    picks = {"spark": ["spark-extension.png", "spark-app.png"],
-             "previewer": ["prev-final-ppt.png", "prev-final-numbered.png"],
-             "copilot-review": ["cop-flow-complete.png", "cop-explore-3.png"],
-             "borrowed-light": ["lamp-16.png", "lamp-08.png"],
-             "scripts": ["scr-scroll.png", "scr-tall.png"],
-             "shower-debate": ["sh-photo.png", "sh-frame.png"],
-             "text-tone-tax": ["tt-final.png"],
-             "calder-mobiles": ["mob-01.png", "mob-03.png"],
-             "photography": ["photo-07.png", "photo-02.png"]}
-    spreads = []
-    for p in PROJECTS:
-        cluster = row([(f, "") for f in picks[p["slug"]]], prefix, p["full_title"]).replace(" data-zoom", "")
-        spreads.append(f"""<a class="spread" href="projects/{p['slug']}.html">
-  <div class="sp-text"><b>{e(p['full_title'])}</b><span class="sp-meta">{e(sector(p))}{'' if p['year'] == '—' else ', ' + e(p['year'])}</span><p>{e(p['lede'])}</p><span class="cta">View project</span></div>
-  <div class="sp-media">{cluster}</div>
-</a>""")
-
-    page = head(f"{SITE['name']} — {SITE['title']}", prefix, f"{SITE['title']} by {SITE['name']}") + f"""<body class="home">
-<div class="sheet">
-{runhead(prefix, 'Selected works 2023–26')}
-<section class="intro grid">
-  <h1 class="i-name"><b>{e(SITE['name'])}</b><span>{e(SITE['title'])}</span></h1>
-  <p class="i-statement todo">[Research statement — 2–3 lines on what you investigate and why the Media Lab, e.g. the thread between perception, light, language and making across these projects.]</p>
-  <figure class="i-portrait">{img_tag(SITE['portrait'], prefix, SITE['name'], eager=True).replace(" data-zoom", "")}</figure>
-</section>
-
-<section id="index" class="index grid">
-  <h2 class="label">Index</h2>
-  <div class="list-wrap">
-    <ol class="list">
-{''.join(rows)}
-    </ol>
-  </div>
-  <figure class="pv" aria-hidden="true"><img alt="" src="assets/img/{PROJECTS[0]['thumb']}"><figcaption>{e(PROJECTS[0]['full_title'])}</figcaption></figure>
-</section>
-
-<section class="works" aria-label="Selected works">
-{''.join(spreads)}
-</section>
-
-<section id="about" class="about grid">
-  <h2 class="label">About</h2>
-  <div class="ab-body">
-    <p class="todo">[About — bio to be written. Not in the Figma deck.]</p>
-  </div>
-  <div class="ab-contact">
-    <p class="todo">[Contact — email, CV, LinkedIn / Are.na / GitHub.]</p>
-  </div>
-</section>
-{runfoot('Selected works')}
+    # built exactly to the Figma frame "Index" (node 101:2613); see templates/index.html
+    with open(os.path.join(TEMPLATE_DIR, "index.html")) as fh:
+        body = fh.read()
+    check_template_assets("index.html", body, prefix="")
+    name = e(SITE['name'])
+    page = head(f"{SITE['name']} — {SITE['title']}", "", f"{SITE['title']} by {SITE['name']}") + f"""<body class="home sp-page hm-page">
+<div class="sp-sheet">
+<header class="sp-head">
+  <a class="t-ui w" style="--sw:265px" href="index.html">{name}</a>
+  <span class="t-ui w" style="--sw:455px">Selected works 2023–26</span>
+  <nav class="sp-row sp-justify-end sp-g20 w" style="--sw:360px"><a class="t-ui" href="index.html#index">Index</a><a class="t-ui" href="index.html#about">About</a></nav>
+</header>
+{body}
+<footer class="sp-foot hm-foot">
+  <span class="t-cap w" style="--sw:265px"><span class="w" style="--sw:170px">{name} — {e(SITE['title'])}</span></span>
+  <span class="t-cap w" style="--sw:455px">Selected works</span>
+</footer>
 </div>
 <script src="js/main.js"></script>
 </body></html>"""
@@ -317,14 +273,14 @@ def build_index():
 TEMPLATE_DIR = os.path.join(ROOT, "templates")
 
 
-def check_template_assets(name, body):
+def check_template_assets(name, body, prefix="../"):
     # every image in an exact-build template must exist and be a 2x export of its CSS slot (never upscaled)
-    for src, w, h in re.findall(r'<img[^>]*?src="\.\./(assets/img/[^"]+)"[^>]*?width="(\d+)" height="(\d+)"', body):
+    for src, w, h in re.findall(r'<img[^>]*?src="' + re.escape(prefix) + r'(assets/img/[^"]+)"[^>]*?width="(\d+)" height="(\d+)"', body):
         f = src[len("assets/img/"):]
         nw, nh = dims(f)
         if nw < 2 * int(w) or abs(nw / nh - int(w) / int(h)) > 0.01:
             raise ValueError(f"{name}: {f} is {nw}x{nh}, slot {w}x{h} needs a 2x export")
-    for src in re.findall(r'src="\.\./(assets/icons/[^"]+)"', body):
+    for src in re.findall(r'src="' + re.escape(prefix) + r'(assets/icons/[^"]+)"', body):
         if not os.path.exists(os.path.join(ROOT, src)):
             raise ValueError(f"{name}: missing {src}")
 

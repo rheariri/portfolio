@@ -374,3 +374,38 @@ figcaption.split b { color: var(--ink); }
   .cols:has(.row) { grid-template-columns: 1fr; }
   .photo-grid { columns: 1; }
 }
+
+/* Home — exact build of Figma "Index" (101:2613); shares the Spark page chrome and type tokens. */
+.sp-g16 { gap: 16px; }
+.hm-page .hm-intro { display: flex; align-items: flex-start; padding: 80px 0 88px; min-height: 378px; }
+.hm-intro .t-lead { margin: 57px 0 0 95px; text-wrap: wrap; }
+.hm-portrait { flex: none; width: 265px; margin-left: 108px !important; }
+.hm-page img { display: block; max-width: 100%; height: auto; }
+.hm-projects { display: flex; flex-direction: column; gap: 88px; padding: 81px 0 96px; }
+.hm-projects > h2 { margin-bottom: -48px; }
+.hm-spread { display: flex; gap: 20px; align-items: center; }
+.hm-spread.hm-first { align-items: flex-start; }
+.hm-spread .t-cap { text-wrap: wrap; }
+.hm-meta { padding-top: 2px; font-size: 14px; line-height: 1.45; }
+.hm-pink { color: #732f57; font-weight: 700; }
+.hm-p { padding-top: 12px; }
+.hm-btn-wrap { padding-top: 12px; display: block; }
+.hm-btn { display: block; width: 108px; padding: 8px 12px; border: 1px solid #686868; border-radius: 40px; white-space: nowrap; }
+.hm-media { display: flex; gap: 20px; align-items: flex-start; width: 740px; flex: none; }
+.hm-spread:hover h3 { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.hm-spread:hover .hm-btn { background: #292929; border-color: #292929; color: #fff; }
+.hm-spread:focus-visible { outline: 2px solid #292929; outline-offset: 8px; }
+.hm-page .hm-foot { margin-top: 0; }
+@media (max-width: 1167px) {
+  .hm-page .hm-intro { flex-wrap: wrap; gap: 32px; padding: 48px 0 64px; min-height: 0; }
+  .hm-intro .t-lead { margin: 0; }
+  .hm-portrait { margin-left: 0 !important; }
+  .hm-spread, .hm-spread.hm-first { flex-direction: column; align-items: flex-start; }
+  .hm-media { width: 100%; max-width: 740px; flex: 0 1 auto; }
+  .hm-media img { min-width: 0; flex: 0 1 auto; }
+}
+@media (max-width: 760px) {
+  .hm-projects { gap: 64px; padding-top: 48px; }
+  .hm-projects > h2 { margin-bottom: -32px; }
+  .hm-media { flex-direction: column; }
+}

@@ -150,6 +150,7 @@ del.ed .ch {
 .info .ph { grid-column: 5 / 11; padding: 28px 32px; background: var(--mist); color: var(--ink-2); }
 
 .foot { margin-top: 160px; padding-bottom: 40px; font-size: 13px; color: var(--ink-2); }
+.project .foot { margin-top: 40px; }
 .foot p { grid-column: 1 / 11; }
 
 /* ---------- project: bar and head ---------- */
@@ -286,7 +287,7 @@ figcaption.split { display: grid; grid-template-columns: repeat(var(--n), minmax
 }
 .pn .next { align-items: flex-end; text-align: right; }
 .pn .lbl { font-size: 13px; color: var(--ink-2); }
-.pn .ttl { max-width: 16em; font: 800 30px/1.1 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
+.pn .ttl { max-width: 16em; font: 800 18px/1.1 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
 .pn a:hover, .pn a:focus-visible { background: var(--ink); color: var(--paper); }
 .pn a:hover .lbl, .pn a:focus-visible .lbl { color: var(--silver); }
 

@@ -41,7 +41,7 @@ b { font-weight: 500; }
 .run .r2 { grid-column: 4 / 9; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .run .r4 { grid-column: 11 / 13; justify-self: end; display: flex; gap: 20px; }
 .run nav a:hover, .run .r1:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.foot { position: static; margin-top: 160px; height: 64px; }
+.foot { position: static; margin-top: 40px; height: 64px; }
 .foot .r1 { font-weight: 400; color: var(--ink-2); }
 
 /* ---------- action links ---------- */
@@ -226,7 +226,7 @@ figcaption.split b { color: var(--ink); }
 .gallery .note { grid-column: 1 / 7; font-size: var(--cap); color: var(--ink-2); }
 
 .pn { margin-top: 176px; }
-.pn a { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: var(--m); line-height: 1.3; letter-spacing: -0.01em; }
+.pn a { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; }
 .pn .prev { grid-column: 1 / 7; }
 .pn .next { grid-column: 8 / 13; }
 
@@ -283,10 +283,10 @@ figcaption.split b { color: var(--ink); }
 .sp-sheet { width: min(1120px, 100% - 48px); margin: 0 auto; }
 .sp-page .w { width: var(--sw); max-width: 100%; flex: none; }
 .sp-page .sp-ovf { max-width: none; }
-.sp-head { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; background: #fff; position: sticky; top: 0; z-index: 20; }
+.sp-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; padding: 20px 0; background: #fff; position: sticky; top: 0; z-index: 20; }
 .sp-head a:hover, .sp-page .pn a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.sp-head > .w > .w { display: block; }
 .sp-foot { display: flex; gap: 20px; align-items: flex-start; margin-top: 48px; padding: 24px 0 23px; background: #f8f8f7; }
+.sp-page.project .sp-foot { margin-top: 40px; }
 .sp-foot > .w > .w { display: block; }
 .sp-main { display: flex; flex-direction: column; gap: 84px; padding-top: 72px; }
 
@@ -371,7 +371,7 @@ figcaption.split b { color: var(--ink); }
 .sp-insights .t-body { width: auto; flex: 1; min-width: 0; }
 .sp-insights .sp-badge { margin-top: 4px; }
 .sp-page .pn { margin-top: 0; display: flex; }
-.sp-page .pn a { display: block; text-align: right; font-size: 24px; line-height: 1.35; letter-spacing: -0.288px; overflow-wrap: normal; }
+.sp-page .pn a { display: block; text-align: right; line-height: 1.35; overflow-wrap: normal; }
 
 @media (max-width: 1167px) {
   .sp-page .sp-row:not(.sp-head nav) { flex-wrap: wrap; }
@@ -399,7 +399,7 @@ figcaption.split b { color: var(--ink); }
   .sp-page .sp-principles .t-body { flex: 0 1 var(--sw); }
   .sp-page .sp-nowrap { white-space: normal; }
   .sp-page main :is(figure, .sp-row, .sp-col, p, .sp-ovf) { max-width: 100%; min-width: 0; }
-  .sp-head > .w, .sp-foot > .w { flex: 0 1 var(--sw); min-width: 0; }
+  .sp-foot > .w { flex: 0 1 var(--sw); min-width: 0; }
 }
 @media (max-width: 760px) {
   .t-h1 { font-size: 44px; letter-spacing: -1.5px; }
@@ -414,8 +414,8 @@ figcaption.split b { color: var(--ink); }
 
 /* Shared case-study chrome and introduction. */
 :is(.previewer, .copilot-review).sp-page .sp-head { min-height: 74px; }
-:is(.previewer, .copilot-review).sp-page :is(.sp-head, .sp-foot) > :nth-child(2) > .w { width: 265px; max-width: 100%; }
-:is(.previewer, .copilot-review, .text-tone-tax, .shower-debate, .borrowed-light).sp-page .sp-foot { margin-top: 0; min-height: 87px; }
+:is(.previewer, .copilot-review).sp-page .sp-foot > :nth-child(2) > .w { width: 265px; max-width: 100%; }
+:is(.previewer, .copilot-review, .text-tone-tax, .shower-debate, .borrowed-light).sp-page .sp-foot { min-height: 87px; }
 .case-intro { padding: 72px 0 70.25px; }
 .case-intro h1 { max-width: 835px; }
 .case-intro .t-lead { max-width: 645px; margin: 30px 0 22.25px; }
@@ -621,7 +621,6 @@ figcaption.split b { color: var(--ink); }
 .sd-delight-list { display: grid; gap: 6.75px; }
 .sd-delight-list li { position: relative; padding-left: 14px; }
 .sd-delight-list li::before { content: "\2013" / ""; position: absolute; left: 0; }
-.shower-debate.sp-page .pn a { line-height: 32px; }
 
 /* Borrowed Light — Figma 101:4417. */
 .borrowed-light .bl-main { line-height: 1.5; }
@@ -693,8 +692,6 @@ figcaption.split b { color: var(--ink); }
   .pv-problem-copy { padding-top: 0; }
   .pv-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   .pv-insights > .t-lead { align-self: center; margin-top: 0; }
-  :is(.previewer, .copilot-review, .text-tone-tax, .shower-debate, .borrowed-light).sp-page .pn a { font-size: 18px; }
-  .shower-debate.sp-page .pn a { line-height: 1.35; }
   .tt-pivots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .tt-pivots-grid > :is(.tt-copy, figure, .tt-controls) { padding-right: 0; }
 }
@@ -711,7 +708,7 @@ figcaption.split b { color: var(--ink); }
   .pv-main .pv-headers { margin-top: 24px; }
   .pv-final-canvas figure, .pv-main .pv-final-accessibility { margin-left: 0; }
   .pv-final-canvas p, .pv-reflections .pv-split, .pv-insights, .pv-before .pv-legend { min-height: auto; }
-  :is(.previewer, .copilot-review, .text-tone-tax, .shower-debate, .borrowed-light).sp-page .pn { flex-direction: column; padding-bottom: 16px; }
+  :is(.previewer, .copilot-review, .text-tone-tax, .shower-debate, .borrowed-light).sp-page .pn { flex-direction: column; }
   :is(.previewer, .copilot-review, .text-tone-tax, .shower-debate, .borrowed-light).sp-page .pn .next { text-align: left; }
   .cr-main > section:not(.case-intro) { padding-bottom: 56px; }
   .cr-mvp-grid dl, .cr-compact p { padding-top: 0; }
@@ -753,7 +750,6 @@ figcaption.split b { color: var(--ink); }
 
 /* Home — exact build of Figma "Index" (101:2613); shares the Spark page chrome and type tokens. */
 .sp-g16 { gap: 16px; }
-.hm-page .sp-head { justify-content: space-between; }
 .hm-page .hm-intro { display: flex; align-items: center; gap: 196px; padding: 100px 7px 41px; }
 .hm-portrait { flex: none; width: 265px; }
 .hm-page img { display: block; max-width: 100%; height: auto; }

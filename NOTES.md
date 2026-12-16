@@ -25,14 +25,14 @@ The site has two versions. The Original is the live site at the root. The Redesi
 - Every heading sits directly above the text it introduces.
 - One type ramp, each step 4:3 of the one below, from an 18px body:
   - 13.5: captions, facts;
-  - 18: body;
-  - 24: lede, lead lines, numbered steps, previous/next titles;
+  - 18: body, previous/next titles;
+  - 24: lede, lead lines, numbered steps;
   - 32: chapter headings;
   - 42.7: key figures such as "19/22";
   - 56.9: title.
 
   The running header and footer, the small "Previous"/"Next" labels and the lightbox's Close keep the site's 12px meta size.
-- Header: title, then the lede in columns 1–6 beside the facts in columns 8–12.
+- The running header shows the site name and Projects link. The project title stays in the page content, above the lede and facts.
 - Images are placed by what they are:
   - **Companions** are illustrative images tied to one passage, such as show stills, research photos, sketches and small diagrams. They sit beside their text in columns 8–12, or 7–12 when there are three or more. The list is `COMPANION` in `build.py`.
   - **Work** is the project itself: screens, flows, artefacts, process shots and finished pieces. It sits under its text on its own span, and the spans vary so the page doesn't repeat one size.
@@ -46,7 +46,7 @@ The site has two versions. The Original is the live site at the root. The Redesi
   - 168px between chapters;
   - 72px between parts;
   - 48px from text to its work and between stacked work;
-  - 40px between two text parts;
+  - 40px between two text parts and between project navigation and the footer;
   - 28px under a heading.
 - Only desktop widths are designed and checked. Below 900px everything stacks into one column.
 - The layout lives in `build.py` (`COMPANION`, `AT`, `PHOTO_ROWS`, `compose()`, `mod_units()`, `chapter()`, `photo_rows()`) and the project-page section of `css/style.css`. `content.py` and the Redesign are untouched.

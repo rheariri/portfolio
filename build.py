@@ -518,10 +518,9 @@ def head(title, prefix, desc):
 """
 
 
-def runhead(prefix, mid):
+def runhead(prefix):
     return f"""<header class="run">
   <a class="r1" href="{prefix}index.html">{e(SITE['name'])}</a>
-  <span class="r2">{mid}</span>
   <nav class="r4"><a href="{prefix}index.html#index">Projects</a></nav>
 </header>"""
 
@@ -605,9 +604,8 @@ def build_template_project(i, p):
     page = head(f"{p['full_title']} — {SITE['name']}", prefix, p["lede"]) + f"""<body class="project {e(p['slug'])} sp-page">
 <div class="sp-sheet">
 <header class="sp-head">
-  <a class="t-ui w" style="--sw:265px" href="{prefix}index.html">{e(SITE['name'])}</a>
-  <span class="t-ui w" style="--sw:455px"><span class="w" style="--sw:170px">{title}</span></span>
-  <nav class="sp-row sp-justify-end w" style="--sw:360px"><a class="t-ui" href="{prefix}index.html#index">Projects</a></nav>
+  <a class="t-ui" href="{prefix}index.html">{e(SITE['name'])}</a>
+  <nav class="sp-row"><a class="t-ui" href="{prefix}index.html#index">Projects</a></nav>
 </header>
 {body}
 <footer class="sp-foot">
@@ -642,7 +640,7 @@ def build_project(i, p):
 
     page = head(f"{p['full_title']} — {SITE['name']}", prefix, p["lede"]) + f"""<body class="project {e(p['slug'])}" data-page="{e(p['slug'])}">
 <div class="sheet">
-{runhead(prefix, e(p['full_title']))}
+{runhead(prefix)}
 <main>
   <header class="p-head">
     <h1 data-k="title">{e(p['full_title'])}</h1>

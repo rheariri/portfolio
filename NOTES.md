@@ -116,7 +116,7 @@ The 19 icons that sit beside copy in the deck are in `assets/icons/` as SVG. The
 - **Spark** jumps from "Focus Group Discussions" to "Narrative-based gamification" with no line explaining why gamification follows from the findings.
 - **Copilot review** has no outcome or impact line (shipped? metrics?). Previewer has one ("Reaching 300K monthly users…"), which reads well; consider pulling it up into the project header.
 - **Shower debate**, **Text tone tax** and **Calder mobiles** are personal or experimental. For Media Lab, a short "what I'd explore next" per project would show research intent. That needs new copy from you.
-- **Calder mobiles**: the "Video" link goes to Google Drive (`drive.google.com/file/d/1SZMJq…`). Make sure it's shared publicly, or embed the video.
+- **Calder mobiles**: a Vimeo video is embedded below the project details; the Movement-section Video link still points to a separate Google Drive file.
 
 ## Media that could not be carried over
 
@@ -225,7 +225,7 @@ These are site structure, not your copy. Rename or approve them:
 - Copilot Review uses `templates/copilot-review.html` for `riri-page` frame `101:3807`. The grouped 2× exports in `assets/img/copilot-review/` retain Figma’s shadows, masks, and annotation placement. The product mockups are zoomable stills, not an interactive prototype.
 - Text Tone Tax uses `templates/text-tone-tax.html` for `riri-page` frame `101:4104`. It keeps the live demo below the project details; the case-study artwork in `assets/img/text-tone-tax/` is exported at 2× and opens in the shared lightbox.
 - Shower Debate uses `templates/shower-debate.html` for `riri-page` frame `101:4257`. The existing live demo stays below the project details; the grouped 2× exports in `assets/img/shower-debate/` retain the Figma layer effects and open in the shared lightbox.
-- Borrowed Light uses `templates/borrowed-light.html` for `riri-page` frame `101:4417`. The grouped, annotated part photo and lamp-form detail preserve the intended “Making” pairing; all 19 raster exports are 2× and open in the shared lightbox.
+- Borrowed Light uses `templates/borrowed-light.html` for `riri-page` frame `101:4417`. The grouped, annotated part photo and lamp-form detail preserve the intended “Making” pairing; the ring-light frame embeds the Vimeo film with its original caption, and the remaining stills open in the shared lightbox.
 - Images are 2× node exports in `assets/img/spark/`, and icons are in `assets/icons/spark/`. `build.py` checks that each raster is at least 2× its slot and has the same aspect ratio.
 - Blending effects:
   - The luminosity-blended icons (Contextual inquiry, Exercise outcomes) use CSS `mix-blend-mode: luminosity`.

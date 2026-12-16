@@ -126,6 +126,7 @@ figcaption.split b { color: var(--ink); }
 .project-demo iframe { display: block; width: 100%; height: clamp(32rem, 80svh, 52rem); border: 0; }
 .project-demo figcaption { margin-top: 12px; }
 .project-demo a { text-decoration: underline; text-underline-offset: 3px; }
+.calder-mobiles .project-demo iframe { height: auto; aspect-ratio: 16 / 9; }
 
 /* spacing: 168 between chapters, 72 between parts of a chapter, 48 from text to its work and between stacked work, 28 under a heading */
 .chapter { margin-top: 168px; }
@@ -647,7 +648,7 @@ figcaption.split b { color: var(--ink); }
 .bl-experiment-grid .bl-caption-top { display: flex; flex-direction: column; }
 .bl-experiment-grid .bl-caption-top figcaption { min-height: 30px; padding-bottom: 10px; text-align: center; white-space: nowrap; }
 .bl-main .bl-ring-light { margin-top: 20px; text-align: center; }
-.bl-ring-light img { width: 100%; aspect-ratio: 1120 / 438.5; border-radius: 12px; }
+.bl-ring-light iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
 .bl-ring-light figcaption { margin-top: 10px; }
 .bl-phenomenon > h2 { margin-bottom: 16px; }
 .bl-phenomenon-intro p:first-child, .bl-observation { max-width: 362px; }

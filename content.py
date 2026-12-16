@@ -940,6 +940,7 @@ PROJECTS = [
         "tags": ["material behaviour", "learning by making", "balance & movement"],
         "explore": "I’d like to build a mobile at the scale of a room and pair it with light, so its balance shows up as moving shadows on the walls.",
         "lede": "I carry the principle behind making lamps into making mobiles. Capturing a moment of wonder – from learning how to {~~balancing~>balance~~} elements when constructing the mobile into the final form that enchants viewers in the room.",
+        "demo_url": "https://player.vimeo.com/video/1255944540?app_id=122963",
         "meta": [
             ("Duration", "1 day in May ‘26"),
             ("Type", "Personal"),

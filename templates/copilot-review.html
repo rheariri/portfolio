@@ -1,0 +1,140 @@
+<main class="cr-main t-body">
+  <section class="case-intro" aria-labelledby="cr-title">
+    <h1 class="t-h1" id="cr-title">Supporting User Agency in Copilot-Assisted Editing</h1>
+    <p class="t-lead">How might we help users feel confident and in control when Copilot changes their deck?</p>
+    <dl class="case-meta t-cap">
+      <div><dt>Type</dt><dd>Professional</dd></div>
+      <div><dt>Sector</dt><dd>Productivity</dd></div>
+      <div><dt>Duration</dt><dd>May ‘26 - Present</dd></div>
+      <div><dt>Team</dt><dd>Design (Rhea Gupta, Anushri Sahu, Krushna Shitap), Product Manager (Aparna Jethani), Engineering (Kavita Garg, Pranjal Sharma and team)</dd></div>
+      <div><dt>My role</dt><dd>Primary designer for PowerPoint on mobile and iPad. Shaped how users review and control Copilot edits, drawing on findings from five user studies and collaborating with teams to define shared review principles across platforms.</dd></div>
+    </dl>
+  </section>
+
+  <section class="cr-why" aria-labelledby="cr-why">
+    <h2 class="t-h2" id="cr-why">Why edit with Copilot?</h2>
+    <div class="pv-split">
+      <p>Users expect <b>fast comprehension, retrieval, and quick fixes</b> to help them stay informed and responsive on the go. <b>43% of our 5.5M weekly active users asked for lightweight agentic edit capabilities (aka Agent mode)</b></p>
+      <div class="cr-learnings">
+        <h3 class="t-h3">Key learnings from our consumption-based Copilot:</h3>
+        <ul>
+          <li>Low usage stemmed from <b>low user awareness</b> of its capabilities</li>
+          <li>Users need <b>quick, ready prompts</b> suited to the tasks they try to accomplish on iPads.</li>
+          <li>Users want <b>personalised insights</b> that reflect their role, goals, and why they’re engaging with the deck. (Over generic summary, catch ups)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-mvp" aria-labelledby="cr-mvp">
+    <h2 class="t-h2" id="cr-mvp">We rolled out an MVP of Agent Edit Mode with Copilot. What was missing?</h2>
+    <div class="cr-mvp-grid">
+      <div>
+        <p>Without a clear review experience, <b>users may lose trust in Copilot-generated edits</b>, especially on iPad devices with <b>limited real estate</b>.</p>
+        <figure><img src="{{prefix}}assets/img/copilot-review/mvp.png" width="703" height="307" alt="The initial iPad experience relied on PowerPoint’s toolbar Undo to reverse Copilot edits." data-zoom loading="lazy"></figure>
+      </div>
+      <dl>
+        <div><dt class="t-h3">Limited change visibility</dt><dd>Users lacked a clear, detailed way to understand and navigate what Copilot changed.</dd></div>
+        <div><dt class="t-h3">Undo disconnected from chat</dt><dd>Users had to use PowerPoint’s native Undo; there was no explicit Undo control in the chat.</dd></div>
+        <div><dt class="t-h3">All-or-nothing control</dt><dd>Users couldn’t selectively keep or undo individual changes within a Copilot action.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cr-prompt" aria-labelledby="cr-prompt">
+    <div>
+      <h2 class="t-h2" id="cr-prompt">When AI can edit an entire presentation, how do users decide what to keep?</h2>
+      <p>Within PowerPoint, a single prompt can affect multiple objects and slides. A <b>user study</b> was conducted <b>to understand the mix of trust, control and granularity they sought from reviewing edits.</b></p>
+    </div>
+    <figure><img src="{{prefix}}assets/img/copilot-review/prompt.png" width="385" height="421" alt="A single prompt, ‘Make this presentation more concise and visually consistent,’ changes several different slides and objects." data-zoom loading="lazy"></figure>
+  </section>
+
+  <section class="cr-models" aria-label="Testing two models of control">
+    <div class="cr-control">
+      <p class="t-lead">How might we help users feel confident and in control when Copilot changes their deck?</p>
+      <div>
+        <p>For this, I tested with 2 mobile prototypes with different models:</p>
+        <ol>
+          <li><span class="sp-badge" aria-hidden="true">1</span><p><b>Corrective control:</b> Copilot auto-applies edits - live and visible to collaborators immediately. Users reverse any unwanted changes.</p></li>
+          <li><span class="sp-badge" aria-hidden="true">2</span><p><b>Preventive control:</b> Changes stay temporary and local, until the user explicitly approves them through a review mode.</p></li>
+        </ol>
+      </div>
+    </div>
+    <h2 class="t-h3">Key insights</h2>
+    <ul class="cr-thirds cr-insights">
+      <li><img src="{{prefix}}assets/icons/cop-review-edits.svg" alt=""><p><b>All users want to review Copilot edits,</b> never blindly commit.</p></li>
+      <li><img src="{{prefix}}assets/icons/cop-recovery.svg" alt=""><p>Visible, <b>reliable recovery options</b> and change previews are crucial to <b>trusting</b> the review process (Undo, show original)</p></li>
+      <li><img src="{{prefix}}assets/icons/cop-granularity.svg" alt=""><p>Review <b>granularity</b> depends on the edit: line by line for copy changes, high-level glancing for visual changes.</p><p>Granular control needs on mobile clearly applies to iPad too - a platform that supports more productivity than mobile surfaces.</p></li>
+    </ul>
+  </section>
+
+  <section class="cr-explorations" aria-labelledby="cr-explorations">
+    <h2 class="t-h2" id="cr-explorations">Translating granular control into compact UI</h2>
+    <div class="cr-compact">
+      <p>I designed with mobile’s low real estate as the baseline space constraint. Chat placement <b>occludes deck</b> content so the granular controls still had to fit in <b>compact UI</b>.</p>
+      <figure><img src="{{prefix}}assets/img/copilot-review/compact.png" width="791" height="525" alt="Compact chat controls preserve slide context on iPad and leave room for the deck above the chat sheet on mobile." data-zoom loading="lazy"></figure>
+    </div>
+    <div class="cr-examples">
+      <div>
+        <div class="cr-examples-copy">
+          <p>Explorations lean into the <b>preventive control approach</b> since a <b>third of users</b> were <b>uncomfortable with live-changes</b>.</p>
+          <p class="t-cap">A few iterations of UI layout shown exploring: Entry point to review, distribution of commands across related surfaces to support focused decision making</p>
+        </div>
+        <figure class="cr-opt-in"><img src="{{prefix}}assets/img/copilot-review/opt-in.png" width="534" height="269" alt="Opt-in review: without a Keep option, users cannot complete the review even when edits are auto-applied." data-zoom loading="lazy"></figure>
+      </div>
+      <div>
+        <figure class="cr-open-chat"><img src="{{prefix}}assets/img/copilot-review/open-chat.png" width="476" height="333" alt="Open chat for detailed review: long-press commands were hard to discover, and closely placed controls lacked clear hierarchy." data-zoom loading="lazy"></figure>
+        <figure class="cr-original"><img src="{{prefix}}assets/img/copilot-review/show-original.png" width="438" height="373" alt="Show original in chat displays a before-and-after comparison for the selected slide." data-zoom loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-final" aria-labelledby="cr-final">
+    <h2 class="t-h2" id="cr-final">Final Design</h2>
+    <p>Users valued the <b>edit summary and per-edit change descriptions</b>, so I surfaced this upfront, and leveraged <b>progressive disclosure</b> to balance space on the mini-chat card with <b>granular controls</b>.</p>
+    <figure class="cr-suggested"><img src="{{prefix}}assets/img/copilot-review/suggested-actions.png" width="927" height="453" alt="Users choose a suggested action. Slides remain locked while Copilot works on them." data-zoom loading="lazy"></figure>
+    <figure class="cr-review-flow"><img src="{{prefix}}assets/img/copilot-review/review-flow.png" width="1197" height="621" alt="Copilot marks changed slides and keeps edits temporary until reviewed. The review card shows per-slide changes, lets users see the original or keep or undo edits, and links to the full chat. Editing before review automatically keeps Copilot’s change and shows a notice." data-zoom loading="lazy"></figure>
+  </section>
+
+  <section class="cr-features" aria-labelledby="cr-features">
+    <h2 class="t-h2" id="cr-features">Other agentic edit features</h2>
+    <div class="cr-features-grid">
+      <div>
+        <h3 class="t-h3">Clarification Questions</h3>
+        <p>Copilot <b>asks users for essential, missing information</b> before proceeding, rather than guessing.</p>
+      </div>
+      <figure><img src="{{prefix}}assets/img/copilot-review/agentic-features.png" width="497" height="480" alt="Copilot asks a clarification question with selectable answers and offers contextual follow-up prompts after responding." data-zoom loading="lazy"></figure>
+      <div>
+        <h3 class="t-h3">Follow-up suggestions</h3>
+        <p>Contextual follow-up prompts shown after Copilot responds. <b>They suggest what users might want to do next without needing to type a prompt.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-scaling" aria-labelledby="cr-scaling">
+    <h2 class="t-h2" id="cr-scaling">Scaling a consistent experience across apps and devices</h2>
+    <div class="cr-scaling-grid">
+      <figure><img src="{{prefix}}assets/img/copilot-review/apps.png" width="520" height="330" alt="Word, Excel, and PowerPoint examples show app-specific edit summaries in a shared review interface." data-zoom loading="lazy"></figure>
+      <figure><img src="{{prefix}}assets/img/copilot-review/mobile.png" width="295" height="332" alt="Phone mockups show the same editing and review controls in a compact layout." data-zoom loading="lazy"></figure>
+      <ul>
+        <li>Review cards with possible left/right docking to view occluded content on iPad. Its compact size also occludes minimum content on mobile phones.</li>
+        <li>Navigation arrows relate to canvas movement on each app.</li>
+        <li>Excel mentions the cell or range where edits have been applied.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cr-reflections" aria-labelledby="cr-reflections">
+    <h2 class="t-h2" id="cr-reflections">Reflections</h2>
+    <div class="cr-thirds">
+      <p>Designing across platforms taught me to <b>create coherence while respecting each platform’s constraints</b>.</p>
+      <p>Working with rapidly evolving model capabilities and few established precedents in productivity pushed me to <b>question assumptions and shape new interaction patterns</b>, rather than rely on familiar solutions.</p>
+      <p>My own collaboration with AI deepened my empathy for <b>users’ need for trust, transparency, and control</b>.</p>
+    </div>
+  </section>
+
+  <nav class="pn" aria-label="Project navigation">
+    <a class="prev" href="previewer.html">Previous: Simplifying Collaboration in Mobile Presentations</a>
+    <a class="next" href="{{next_href}}">Next: {{next_title}}</a>
+  </nav>
+</main>

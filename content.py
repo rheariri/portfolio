@@ -440,6 +440,7 @@ PROJECTS = [
     # ------------------------------------------------------------------ 03
     {
         "slug": "copilot-review",
+        "template": "copilot-review.html",
         "scale": 1.0,
         "title": "Supporting User Agency in Copilot-Assisted Editing",
         "full_title": "Supporting User Agency in Copilot-Assisted Editing",

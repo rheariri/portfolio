@@ -40,8 +40,8 @@ The site has two versions. The Original is the live site at the root. The Redesi
   - Without an `AT` entry: legends take columns 1–8, portrait images 1–7, very wide images (over 2.25:1) the full width, and other single images 1–10. Rows and column sets take the full width.
   - The legacy Borrowed Light layout placed long artist captions under their text; the active page now uses its exact Figma template.
 - Spark's six focus-group findings run in two columns on the same two axes (columns 1–6 and 8–12).
-- Photography: rows of two or three photographs, each row on its own span (`PHOTO_ROWS` in `build.py`), so the sizes change down the page.
-- Image rows keep every image whole at one shared height of at most 560px, or 700px in the photography rows. A row of very wide strips stacks them one under another instead of shrinking them side by side. No image is shown larger than its native size.
+- Photography uses a separate exhibition grid and a three-column gallery, from `templates/photography.html` (Figma `167:35511`). On phones the layouts stack in column order. All twelve photographs use the shared lightbox.
+- Generated image rows keep every image whole at one shared height of at most 560px. A row of very wide strips stacks them one under another instead of shrinking them side by side. No image is shown larger than its native size.
 - Spacing:
   - 168px between chapters;
   - 72px between parts;
@@ -53,9 +53,9 @@ The site has two versions. The Original is the live site at the root. The Redesi
 
 ## How to edit and preview
 
-- All copy, metadata and the order of images live in `content.py`. On the Original's project pages, image sizes and positions are set in `build.py` (`COMPANION`, `AT`, `PHOTO_ROWS`). After editing either, run `python3 build.py` to regenerate `index.html` and `projects/*.html`.
+- For generated pages, copy, metadata and image order live in `content.py`, and Original project image placements are set in `build.py` (`COMPANION`, `AT`). For Figma pages, edit the corresponding file in `templates/` and its styles in `css/style.css`. Run `python3 build.py` to regenerate the site.
 - To preview, run `python3 serve.py` in this folder and open http://127.0.0.1:8765/. On the Original's pages, press `E` to move and resize blocks (see "Moving and resizing blocks (grid editor)" below).
-- Images are in `assets/img/`. They're PNG exports from Figma at 2×/3×. None are cropped or stretched. They only ever scale down proportionally, and no image is shown larger than its native size.
+- Images are in `assets/img/`, mostly 2×/3× Figma exports, with original photos reused when they have enough resolution. Figma photo slots preserve their intended crop without stretching the image.
 - Keyboard shortcuts on project pages: `[` and `]` go to the previous/next project. In the lightbox, `←` and `→` move between images and `Esc` closes it.
 
 ## Moving and resizing blocks (grid editor)
@@ -116,7 +116,7 @@ The 19 icons that sit beside copy in the deck are in `assets/icons/` as SVG. The
 - **Spark** jumps from "Focus Group Discussions" to "Narrative-based gamification" with no line explaining why gamification follows from the findings.
 - **Copilot review** has no outcome or impact line (shipped? metrics?). Previewer has one ("Reaching 300K monthly users…"), which reads well; consider pulling it up into the project header.
 - **Shower debate**, **Text tone tax** and **Calder mobiles** are personal or experimental. For Media Lab, a short "what I'd explore next" per project would show research intent. That needs new copy from you.
-- **Calder mobiles**: a Vimeo video is embedded below the project details; the Movement-section Video link still points to a separate Google Drive file.
+- **Calder mobiles**: a Vimeo video is embedded below the project details; the Movement-section Video link still points to a separate Google Drive file. The Movement photo grid follows Figma frame `101:4709` with the original high-resolution images.
 
 ## Media that could not be carried over
 

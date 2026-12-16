@@ -973,6 +973,7 @@ PROJECTS = [
     # ------------------------------------------------------------------ 09
     {
         "slug": "photography",
+        "template": "photography.html",
         "title": "Photography",
         "full_title": "Photography",
         "year": "—",

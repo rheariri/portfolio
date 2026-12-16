@@ -235,6 +235,11 @@ figcaption.split b { color: var(--ink); }
 .cols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--gut); align-items: start; }
 .cols .col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .cols .fig img { width: 100%; max-width: var(--w, 100%); }
+.calder-mobiles .cols { max-width: 716px; grid-template-columns: minmax(0, 336fr) minmax(0, 360fr); column-gap: calc(100% * 20 / 716); }
+.calder-mobiles .cols .col { gap: 0; }
+.calder-mobiles .cols .fig + .fig { margin-top: calc(100% * 24 / 360); }
+.calder-mobiles .cols img { aspect-ratio: 360 / 240.162; object-fit: cover; }
+.calder-mobiles .cols .col:first-child img { aspect-ratio: 2 / 3; }
 .row.native .fig img { max-width: 100%; }
 
 /* photography: equal-height rows of two or three, each on its own span, so the sizes change down the page */
@@ -455,6 +460,19 @@ figcaption.split b { color: var(--ink); }
 :is(.previewer, .copilot-review, .text-tone-tax, .shower-debate, .borrowed-light).sp-page .pn { justify-content: space-between; gap: 20px; }
 :is(.previewer, .copilot-review, .text-tone-tax, .shower-debate, .borrowed-light).sp-page .pn .prev { text-align: left; }
 :is(.previewer, .copilot-review, .text-tone-tax, .shower-debate, .borrowed-light) main [data-zoom]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Photography — Figma 167:35511. */
+.photo-main .case-intro { padding-bottom: 72px; }
+.photo-exhibition, .photo-gallery { display: grid; gap: 24px; }
+.photo-exhibition { padding-top: 6px; }
+.photo-exhibition .t-lead { max-width: 840px; }
+.photo-gallery { padding: 80px 0 88px; }
+.photo-gallery .t-lead { max-width: 625px; }
+.photo-grid, .photo-column { display: grid; gap: var(--gut); align-items: start; min-width: 0; }
+.photo-exhibition .photo-grid { grid-template-columns: minmax(0, 349.676fr) minmax(0, 343.682fr) minmax(0, 386.642fr); }
+.photo-gallery .photo-grid { grid-template-columns: minmax(0, 395.326fr) minmax(0, 379.068fr) minmax(0, 305.606fr); background: #f4f4f4; }
+.photo-grid img { width: 100%; aspect-ratio: var(--photo-ratio); object-fit: cover; }
+.photo-main .pn { margin-top: 0; }
 
 /* Previewer — Figma 101:3395. */
 .previewer .pv-main { line-height: 1.5; }
@@ -732,7 +750,7 @@ figcaption.split b { color: var(--ink); }
   .tt-pivots-grid > :is(.tt-copy, figure, .tt-controls) { padding-right: 0; }
 }
 @media (max-width: 760px) {
-  .case-intro, .cr-main .case-intro, .tt-main .case-intro, .sd-main .case-intro, .bl-main .case-intro { padding: 48px 0; }
+  .case-intro, .cr-main .case-intro, .tt-main .case-intro, .sd-main .case-intro, .bl-main .case-intro, .photo-main .case-intro { padding: 48px 0; }
   .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pv-split, .pv-findings, .pv-audit-grid, .pv-insights, .pv-final-canvas, .pv-scope > div,
   .cr-mvp-grid, .cr-prompt, .cr-control, .cr-thirds, .cr-compact, .cr-examples, .cr-features-grid, .cr-scaling-grid { grid-template-columns: 1fr; gap: 24px; }
@@ -782,6 +800,11 @@ figcaption.split b { color: var(--ink); }
   .bl-finished { gap: 40px; }
   .bl-finished-title { width: 100%; padding: 40px 0 24px; margin-bottom: 0; }
   .bl-finished-title h2 { white-space: normal; text-align: center; }
+}
+
+@media (max-width: 600px) {
+  .photo-exhibition .photo-grid, .photo-gallery .photo-grid { grid-template-columns: minmax(0, 1fr); }
+  .photo-gallery { padding: 56px 0; }
 }
 
 /* Home — exact build of Figma "Index" (101:2613); shares the Spark page chrome and type tokens. */

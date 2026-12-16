@@ -724,8 +724,8 @@ figcaption.split b { color: var(--ink); }
 .bl-finished-secondary { display: grid; grid-template-rows: minmax(0, 306fr) minmax(0, 318fr); gap: 27px; min-width: 0; min-height: 0; }
 .bl-finished-secondary img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .bl-finished-secondary img:last-child { width: calc(100% - 4px); margin-left: 4px; }
-.bl-reflections { width: 645px; }
-.bl-reflections p { max-width: 455px; margin-top: 12.75px; }
+.bl-reflections { width: min(462px, 100%); align-self: center; }
+.bl-reflections p { width: min(455px, 100%); margin-top: 12.75px; }
 
 @media (max-width: 1099px) {
   .bl-experiment-grid .bl-caption-top figcaption { white-space: normal; }
@@ -792,7 +792,7 @@ figcaption.split b { color: var(--ink); }
   .bl-experiment-grid .bl-caption-top figcaption { white-space: normal; }
   .bl-phenomenon-gallery { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .bl-making { min-height: 0; }
-  .bl-making-copy, .bl-making-copy .bl-copy, .bl-reflections { width: auto; max-width: 100%; }
+  .bl-making-copy, .bl-making-copy .bl-copy { width: auto; max-width: 100%; }
   .bl-making-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .bl-making-gallery img { max-height: none; }
   .bl-parts-stage { height: auto; margin-top: 24px; }

@@ -9,44 +9,117 @@
 <link rel="preload" href="../assets/fonts/Switzer-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
 </head>
-<body class="project text-tone-tax" data-page="text-tone-tax">
-<div class="sheet">
-<header class="run">
-  <a class="r1" href="../index.html">Rhea Gupta</a>
-  <span class="r2">Text tone tax</span>
-  <nav class="r4"><a href="../index.html#index">Projects</a></nav>
+<body class="project text-tone-tax sp-page">
+<div class="sp-sheet">
+<header class="sp-head">
+  <a class="t-ui w" style="--sw:265px" href="../index.html">Rhea Gupta</a>
+  <span class="t-ui w" style="--sw:455px"><span class="w" style="--sw:170px">Text tone tax</span></span>
+  <nav class="sp-row sp-justify-end w" style="--sw:360px"><a class="t-ui" href="../index.html#index">Projects</a></nav>
 </header>
-<main>
-  <header class="p-head">
-    <h1 data-k="title">Text tone tax</h1>
-    <p class="p-lede" data-k="lede">A tool that uses technology and play to retain sarcasm and humor over text messages</p>
-    <dl class="facts" data-k="facts"><dt>Duration</dt><dd>1 week in Jul ‘26</dd><dt>Type</dt><dd>Personal</dd><dt>Sector</dt><dd>Communication</dd></dl>
+<main class="tt-main t-body">
+  <section class="case-intro" aria-labelledby="tt-title">
+    <h1 class="t-h1" id="tt-title">Text tone tax</h1>
+    <p class="t-lead">A tool that uses technology and play to retain sarcasm and humor over text messages</p>
+    <dl class="case-meta t-cap">
+      <div><dt>Duration</dt><dd>1 week in Jul ‘26</dd></div>
+      <div><dt>Type</dt><dd>Personal</dd></div>
+      <div><dt>Sector</dt><dd>Communication</dd></div>
+    </dl>
     <figure class="project-demo">
       <iframe src="https://rheariri.github.io/text-tone-tax/" title="Text tone tax live demo" loading="lazy"
               allow="autoplay; fullscreen; clipboard-write"></iframe>
       <figcaption><a href="https://rheariri.github.io/text-tone-tax/" target="_blank" rel="noopener">Open demo in a new tab</a></figcaption>
     </figure>
-  </header>
-  
-  <section class="chapter" id="c1"><h2 data-k="h:context">Context</h2><div class="u text" data-head="t:over-text-my-friends-kept-missing"><div class="tx ch-body" data-k="t:over-text-my-friends-kept-missing"><p>Over text, my friends kept missing my sarcasm and jokes, and I&#x27;d end up the occasional villain in the group chat. I hated being misunderstood.</p>
-<p>Voice intonation carries sarcasm, irony and playfulness so well, so I wanted to build a tool that takes your voice and plots the transcribed text along its pitch curve.</p></div></div><div class="u work" data-head="i:tt-output-wide.png"><div class="vx" style="grid-column:1 / -1" data-k="i:tt-output-wide.png" data-role="below" data-items="i:tt-output-wide.png"><figure class="fig"><img src="../assets/img/tt-output-wide.png" width="1188" height="360" alt="Text tone tax" loading="lazy" decoding="async" style="--w:1188px" data-zoom></figure></div></div></section><section class="chapter" id="c2"><h2 data-k="h:planning">Planning</h2><div class="u text" data-head="t:a-way-to-record-voice-device"><div class="tx ch-body" data-k="t:a-way-to-record-voice-device"><div class="tc"><ul class="check"><li class="done"><span aria-hidden="true"></span>A way to record voice - Device mic/voice recorder</li><li class="done"><span aria-hidden="true"></span>Get the transcript</li><li class=""><span aria-hidden="true"></span>Extract pitch from voicenote</li><li class=""><span aria-hidden="true"></span>Draw pitch curves</li><li class=""><span aria-hidden="true"></span>Plot text on curves</li></ul></div><div class="tc"><p class="lead">The hard part was going to be extracting the pitch and plotting text on it. My experiments started with checking that feasibility.</p></div></div></div><div class="u work" data-head="i:tt-exp-1.png"><div class="vx" style="grid-column:1 / 10" data-k="i:tt-exp-1.png" data-role="below" data-items="i:tt-exp-1.png"><figure class="fig"><img src="../assets/img/tt-exp-1.png" width="924" height="250" alt="Text tone tax" loading="lazy" decoding="async" style="--w:924px" data-zoom></figure><figure class="fig"><img src="../assets/img/tt-exp-2.png" width="922" height="232" alt="Text tone tax" loading="lazy" decoding="async" style="--w:922px" data-zoom></figure><figure class="fig"><img src="../assets/img/tt-exp-3.png" width="924" height="362" alt="Text tone tax" loading="lazy" decoding="async" style="--w:924px" data-zoom><figcaption>Using real voice worked a bit too well - the pitch modulations were frequent and quivering, and the text quickly became unreadable</figcaption></figure></div></div></section><section class="chapter" id="c3"><h2 data-k="h:the-pipeline">The pipeline</h2><div class="u text" data-head="t:after-a-few-rounds-of-back"><div class="tx ch-body" data-k="t:after-a-few-rounds-of-back"><div class="tc"><p>After a few rounds of back and forth reading, researching and iterating, I settled on the output produced by this pipeline:</p></div></div></div><div class="u work" data-head="i:tt-pipeline.png"><div class="vx" style="grid-column:1 / 11" data-k="i:tt-pipeline.png" data-role="below" data-items="i:tt-pipeline.png"><figure class="fig"><img src="../assets/img/tt-pipeline.png" width="1188" height="669" alt="Text tone tax" loading="lazy" decoding="async" style="--w:1188px" data-zoom></figure></div></div></section><section class="chapter" id="c4"><h2 data-k="h:making-it-readable">Making it readable</h2><div class="u text" data-head="t:with-the-text-extracted-from-a"><div class="tx ch-body" data-k="t:with-the-text-extracted-from-a"><p>With the text extracted from a voice sample and plot onto pitch curves, the next step was to make this an enjoyable and readable experience.</p>
-<p>Experiments with typography, spacing, which elements to animate and how, letter rotation along pitch slopes, legibility, and visual styling:</p></div></div><div class="u work" data-head="i:tt-type-grid.png"><div class="vx" style="grid-column:3 / 13" data-k="i:tt-type-grid.png" data-role="below" data-items="i:tt-type-grid.png"><figure class="fig"><img src="../assets/img/tt-type-grid.png" width="1188" height="722" alt="Text tone tax" loading="lazy" decoding="async" style="--w:1188px" data-zoom></figure></div></div></section><section class="chapter" id="c5"><h2 data-k="h:limitations-and-pivots">Limitations and pivots</h2><div class="u text" data-head="t:i-explored-a-range-of-integration"><div class="tx ch-body" data-k="t:i-explored-a-range-of-integration"><div class="tc"><p>I explored a range of integration options and found that neither WhatsApp nor iMessage (the most widely used messaging apps) lets third-party tools plug in directly.</p>
-<p>That meant my original vision of embedding the  voice-to-pitch-curve feature inside a texting app  wasn&#x27;t possible.</p></div><div class="tc"><p>Given these limitations, I kept the temporary panel of typography and curve controls I had built to find the right visual balance.</p>
-<p>Users can experiment with it too – highly modulated phrases would need conservative spacing to be readable. Users then copy the wavy output image to their clipboard and send it to friends over text.</p></div></div></div><div class="u work" data-head="i:tt-phone.png"><div class="vx" style="grid-column:7 / 13" data-k="i:tt-phone.png" data-role="below" data-items="i:tt-phone.png"><div class="rowwrap" style=""><div class="row" style="max-width:631px"><figure class="fig" style="flex:0.6789 1 0"><img src="../assets/img/tt-phone.png" width="296" height="436" alt="Text tone tax" loading="lazy" decoding="async" data-zoom></figure><figure class="fig" style="flex:1.1302 1 0"><img src="../assets/img/tt-panel.png" width="382" height="338" alt="Text tone tax" loading="lazy" decoding="async" data-zoom></figure></div></div></div></div></section><section class="chapter" id="c6"><h2 data-k="h:final-output-and-learnings">Final output and learnings</h2><div class="u text" data-head="t:i-learnt-to-test-the-hardest"><div class="tx ch-body" data-k="t:i-learnt-to-test-the-hardest"><p>I learnt to test the hardest part first - getting speech onto a pitch curve before refining how it looked and read. This gave me a working foundation to design around. I also learnt to adapt the idea without losing its intent. When direct messaging integration wasn’t possible, I shifted to a standalone tool where people could adjust and copy the output to share.</p></div></div><div class="u work" data-head="i:tt-final.png"><div class="vx" style="grid-column:1 / -1" data-k="i:tt-final.png" data-role="below" data-items="i:tt-final.png"><figure class="fig"><img src="../assets/img/tt-final.png" width="1188" height="764" alt="Text tone tax" loading="lazy" decoding="async" style="--w:1188px" data-zoom></figure></div></div></section>
-  <section class="chapter explore">
-    <h2 data-k="h:explore">What I’d explore next</h2>
-    <div class="u text" data-head="t:1-2-lines-the-open-question"><div class="tx ch-body" data-k="t:1-2-lines-the-open-question"><p class="todo">[1–2 lines: the open question this project left you with, and how you’d pursue it as research.]</p></div></div>
   </section>
+
+  <section class="tt-context" aria-labelledby="tt-context">
+    <h2 class="t-h2" id="tt-context">Context</h2>
+    <div class="tt-copy">
+      <p>Over text, my friends kept missing my sarcasm and jokes, and I'd end up the occasional villain in the group chat. I hated being misunderstood.</p>
+      <p>Voice intonation carries sarcasm, irony and playfulness so well, so I wanted to build a tool that takes your voice and <b>plots the transcribed text along its pitch curve</b>.</p>
+    </div>
+    <figure><img src="../assets/img/text-tone-tax/context.png" width="1025" height="311" alt="The letters of a spoken sentence rise and fall along the speaker’s pitch curve." data-zoom loading="lazy"></figure>
+  </section>
+
+  <section class="tt-planning" aria-labelledby="tt-planning">
+    <h2 class="t-h2" id="tt-planning">Planning</h2>
+    <div class="tt-planning-grid">
+      <div>
+        <ul class="tt-checklist" role="list">
+          <li><img src="../assets/icons/text-tone-tax/done.svg" width="13" height="13" alt="Done:">A way to record voice - Device mic/voice recorder</li>
+          <li><img src="../assets/icons/text-tone-tax/done.svg" width="13" height="13" alt="Done:">Get the transcript</li>
+          <li><img src="../assets/icons/text-tone-tax/pending.svg" width="13" height="13" alt="To do:">Extract pitch from voicenote</li>
+          <li><img src="../assets/icons/text-tone-tax/pending.svg" width="13" height="13" alt="To do:">Draw pitch curves</li>
+          <li><img src="../assets/icons/text-tone-tax/pending.svg" width="13" height="13" alt="To do:">Plot text on curves</li>
+        </ul>
+        <p>The hard part was going to be <b>extracting the pitch and plotting text on it</b>. My experiments started with checking that feasibility.</p>
+      </div>
+      <figure class="tt-experiments">
+        <div>
+          <img src="../assets/img/text-tone-tax/experiment-1.png" width="358" height="97" alt="Early test with small changes in pitch." data-zoom loading="lazy">
+          <img src="../assets/img/text-tone-tax/experiment-2.png" width="360" height="91" alt="Early test with larger changes in pitch and uneven letter spacing." data-zoom loading="lazy">
+          <img src="../assets/img/text-tone-tax/experiment-3.png" width="360" height="141" alt="Rapid changes in pitch make several words hard to read." data-zoom loading="lazy">
+        </div>
+        <figcaption>Using real voice worked a bit too well. The pitch modulations were frequent and quivering, and the text quickly became unreadable.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="tt-pipeline" aria-labelledby="tt-pipeline">
+    <h2 class="t-h2" id="tt-pipeline">The pipeline</h2>
+    <div class="tt-pipeline-grid">
+      <p>After a few rounds of back and forth reading, researching and iterating, I settled on the output produced by this pipeline:</p>
+      <figure><img src="../assets/img/text-tone-tax/pipeline.png" width="740" height="417" alt="The pipeline uses WebSocket for a live connection, Parselmouth to extract pitch, Savitzky–Golay filtering to smooth jitter, Whisper to transcribe speech, and p5.js to render and animate the result." data-zoom loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="tt-readable" aria-labelledby="tt-readable">
+    <div>
+      <h2 class="t-h2" id="tt-readable">Making it readable</h2>
+      <div class="tt-copy">
+        <p>With the text extracted from a voice sample and plotted onto pitch curves, the next step was to make this an enjoyable and readable experience.</p>
+        <p>Experiments with typography, spacing, which elements to animate and how, letter rotation along pitch slopes, legibility, and visual styling:</p>
+      </div>
+    </div>
+    <figure><img src="../assets/img/text-tone-tax/legibility.png" width="731" height="445" alt="Four typography experiments vary how letters rotate and space themselves along the pitch curve." data-zoom loading="lazy"></figure>
+  </section>
+
+  <section class="tt-pivots" aria-labelledby="tt-pivots">
+    <h2 class="t-h2" id="tt-pivots">Limitations and pivots</h2>
+    <div class="tt-pivots-grid">
+      <div class="tt-copy">
+        <p>I explored a range of integration options and found that <b>neither WhatsApp nor iMessage</b> (the most widely used messaging apps) lets third-party tools plug in directly.</p>
+        <p>That meant my original vision of embedding the voice-to-pitch-curve feature inside a texting app wasn't possible.</p>
+      </div>
+      <figure><img src="../assets/img/text-tone-tax/messaging.png" width="252" height="371" alt="A wavy-text image shared as a message in an iMessage conversation." data-zoom loading="lazy"></figure>
+      <div class="tt-controls">
+        <p class="t-cap">Given these limitations, I kept the temporary panel of typography and curve controls I had built to find the right visual balance.</p>
+        <figure><img src="../assets/img/text-tone-tax/controls.png" width="261" height="239" alt="The tool’s controls adjust curve amplitude, letter and word spacing, font size, and maximum rotation." data-zoom loading="lazy"></figure>
+      </div>
+      <p class="t-cap tt-sharing">Users can experiment with it too – highly modulated phrases would need conservative spacing to be readable. Users then copy the wavy output image to their clipboard and send it to friends over text.</p>
+    </div>
+  </section>
+
+  <section class="tt-final" aria-labelledby="tt-final">
+    <h2 class="t-h2" id="tt-final">Final output and learnings</h2>
+    <div class="tt-copy">
+      <p>I learnt to <b>test the hardest part first</b> - getting speech onto a pitch curve before refining how it looked and read. This gave me a working foundation to design around. I also learnt to adapt the idea without losing its intent.</p>
+      <p>When direct messaging integration wasn’t possible, I shifted to a standalone tool where people could adjust and copy the output to share.</p>
+    </div>
+    <figure><img src="../assets/img/text-tone-tax/final.png" width="1120" height="506" alt="The final tool plots several sentences of spoken text as white lettering on pitch curves against a black background." data-zoom loading="lazy"></figure>
+  </section>
+
   <nav class="pn" aria-label="Project navigation">
-    <a class="prev" href="shower-debate.html"><span class="cta">Previous</span>Shower debate</a>
-    <a class="next" href="calder-mobiles.html"><span class="cta">Next</span>Calder mobiles</a>
+    <a class="prev" href="shower-debate.html">Previous: Shower debate</a>
+    <a class="next" href="calder-mobiles.html">Next: Calder mobiles</a>
   </nav>
 </main>
-<footer class="run foot">
-  <span class="r1">Rhea Gupta — Creative Portfolio 2026</span>
-  <span class="r2">Text tone tax</span>
+
+<footer class="sp-foot">
+  <span class="t-cap w" style="--sw:265px"><span class="w" style="--sw:170px">Rhea Gupta — Creative Portfolio 2026</span></span>
+  <span class="t-cap w" style="--sw:455px"><span class="w" style="--sw:170px">Text tone tax</span></span>
 </footer>
-<div class="lightbox" hidden><button class="lb-close" aria-label="Close">Close</button><figure><img alt=""><figcaption></figcaption></figure><span class="lb-count"></span></div>
 </div>
+<div class="lightbox" hidden><button class="lb-close" aria-label="Close">Close</button><figure><img alt=""><figcaption></figcaption></figure><span class="lb-count"></span></div>
 <script src="../js/main.js"></script>
 </body></html>

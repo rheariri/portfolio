@@ -414,14 +414,14 @@ figcaption.split b { color: var(--ink); }
 /* Shared case-study chrome and introduction. */
 :is(.previewer, .copilot-review).sp-page .sp-head { min-height: 74px; }
 :is(.previewer, .copilot-review).sp-page :is(.sp-head, .sp-foot) > :nth-child(2) > .w { width: 265px; max-width: 100%; }
-:is(.previewer, .copilot-review).sp-page .sp-foot { margin-top: 0; min-height: 87px; }
+:is(.previewer, .copilot-review, .text-tone-tax).sp-page .sp-foot { margin-top: 0; min-height: 87px; }
 .case-intro { padding: 72px 0 70.25px; }
 .case-intro h1 { max-width: 835px; }
 .case-intro .t-lead { max-width: 645px; margin: 30px 0 22.25px; }
 .case-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 170fr)) repeat(2, minmax(0, 265fr)); gap: 20px; }
-:is(.previewer, .copilot-review).sp-page .pn { justify-content: space-between; gap: 20px; }
-:is(.previewer, .copilot-review).sp-page .pn .prev { text-align: left; }
-:is(.previewer, .copilot-review) main [data-zoom]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:is(.previewer, .copilot-review, .text-tone-tax).sp-page .pn { justify-content: space-between; gap: 20px; }
+:is(.previewer, .copilot-review, .text-tone-tax).sp-page .pn .prev { text-align: left; }
+:is(.previewer, .copilot-review, .text-tone-tax) main [data-zoom]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* Previewer — Figma 101:3395. */
 .previewer .pv-main { line-height: 1.5; }
@@ -554,14 +554,66 @@ figcaption.split b { color: var(--ink); }
   .cr-main > section.cr-reflections { min-height: 264px; padding-bottom: 83px; }
 }
 
+/* Text Tone Tax — Figma 101:4104, with the live demo below the project details. */
+.text-tone-tax .tt-main { line-height: 1.5; }
+.text-tone-tax.sp-page .sp-foot .t-cap, .tt-main .case-meta { line-height: 20px; }
+.tt-main .t-h2 { line-height: 37px; }
+.tt-main .case-intro { padding-bottom: 72px; }
+.tt-main .case-intro .t-lead { max-width: 550px; margin-bottom: 23px; }
+.tt-main .project-demo { margin-top: 40px; }
+.tt-main .project-demo figcaption { margin-top: 12px; }
+.tt-main > section:not(.case-intro) { padding-bottom: 88px; }
+.tt-copy { margin-top: 16px; }
+.tt-copy p + p { margin-top: 12.75px; }
+.tt-context .tt-copy { max-width: 645px; }
+.tt-context .tt-copy p:last-child, .tt-final .tt-copy { max-width: 455px; }
+.tt-context figure, .tt-final figure { margin-top: 24px; }
+.tt-context figure img { margin-inline: auto; }
+.tt-planning-grid { display: grid; grid-template-columns: minmax(0, 360fr) minmax(0, 664fr); gap: min(8.5714%, 96px); margin-top: 24px; }
+.tt-planning-grid p { max-width: 357px; margin-top: 20px; }
+.tt-checklist { display: grid; gap: 6px; }
+.tt-checklist li { display: flex; align-items: flex-start; gap: 8px; }
+.text-tone-tax.sp-page .tt-checklist img { flex: none; margin-top: 5.5px; cursor: default; }
+.tt-experiments { display: grid; grid-template-columns: minmax(0, 360fr) minmax(0, 256fr); gap: min(7.23%, 48px); align-items: end; }
+.tt-experiments > div { display: grid; gap: 20px; }
+.tt-experiments img { width: 360px; }
+.tt-experiments figcaption { max-width: 250px; margin-bottom: 30px; }
+.tt-pipeline-grid, .tt-readable { display: grid; gap: 20px; }
+.tt-pipeline-grid { grid-template-columns: minmax(0, 740fr) minmax(0, 360fr); margin-top: 24px; }
+.tt-pipeline-grid p { grid-column: 2; grid-row: 1; align-self: center; }
+.tt-pipeline-grid figure { grid-column: 1; grid-row: 1; }
+.tt-readable { grid-template-columns: minmax(0, 357fr) minmax(0, 739fr); gap: 24px; }
+.tt-pivots-grid { display: grid; grid-template-columns: minmax(0, 291fr) minmax(0, 289fr) minmax(0, 279fr) minmax(0, 261fr); margin-top: 24px; }
+.tt-pivots-grid > .tt-copy { margin-top: 0; padding-right: 25px; }
+.tt-pivots-grid > figure { padding-right: 20px; }
+.tt-controls { padding-right: 18px; }
+.tt-controls p { padding-left: 2px; }
+.tt-main .tt-controls figure { margin-top: 20px; }
+.tt-sharing { max-width: 259px; align-self: center; }
+.tt-final .tt-copy p + p { margin-top: 22.5px; }
+
+@media (min-width: 1168px) {
+  .tt-context .tt-copy { min-height: 127.75px; }
+  .tt-pipeline-grid p { align-self: start; padding-top: 128px; }
+  .tt-main > section.tt-readable { padding-bottom: 114px; }
+  .tt-pivots-grid { min-height: 418px; }
+  .tt-pivots-grid > :is(.tt-copy, figure) { margin-top: 12.8px; }
+  .tt-controls p { padding-top: 52.8px; }
+  .tt-main .tt-controls figure { margin-top: 10px; }
+  .tt-sharing { align-self: start; padding-top: 245.5px; }
+  .tt-final .tt-copy { min-height: 184px; }
+}
+
 @media (max-width: 960px) {
   .pv-problem-copy { padding-top: 0; }
   .pv-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   .pv-insights > .t-lead { align-self: center; margin-top: 0; }
-  :is(.previewer, .copilot-review).sp-page .pn a { font-size: 18px; }
+  :is(.previewer, .copilot-review, .text-tone-tax).sp-page .pn a { font-size: 18px; }
+  .tt-pivots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .tt-pivots-grid > :is(.tt-copy, figure, .tt-controls) { padding-right: 0; }
 }
 @media (max-width: 760px) {
-  .case-intro, .cr-main .case-intro { padding: 48px 0; }
+  .case-intro, .cr-main .case-intro, .tt-main .case-intro { padding: 48px 0; }
   .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pv-split, .pv-findings, .pv-audit-grid, .pv-insights, .pv-final-canvas, .pv-scope > div,
   .cr-mvp-grid, .cr-prompt, .cr-control, .cr-thirds, .cr-compact, .cr-examples, .cr-features-grid, .cr-scaling-grid { grid-template-columns: 1fr; gap: 24px; }
@@ -573,8 +625,8 @@ figcaption.split b { color: var(--ink); }
   .pv-main .pv-headers { margin-top: 24px; }
   .pv-final-canvas figure, .pv-main .pv-final-accessibility { margin-left: 0; }
   .pv-final-canvas p, .pv-reflections .pv-split, .pv-insights, .pv-before .pv-legend { min-height: auto; }
-  :is(.previewer, .copilot-review).sp-page .pn { flex-direction: column; padding-bottom: 16px; }
-  :is(.previewer, .copilot-review).sp-page .pn .next { text-align: left; }
+  :is(.previewer, .copilot-review, .text-tone-tax).sp-page .pn { flex-direction: column; padding-bottom: 16px; }
+  :is(.previewer, .copilot-review, .text-tone-tax).sp-page .pn .next { text-align: left; }
   .cr-main > section:not(.case-intro) { padding-bottom: 56px; }
   .cr-mvp-grid dl, .cr-compact p { padding-top: 0; }
   .cr-main .cr-prompt figure { grid-area: auto; }
@@ -583,6 +635,10 @@ figcaption.split b { color: var(--ink); }
   .cr-main :is(.cr-opt-in, .cr-original, .cr-review-flow) { margin: 24px 0 0; }
   .cr-main .cr-open-chat { margin-top: 0; }
   .cr-main .cr-scaling-grid figure:nth-child(2) { width: auto; margin: 0; }
+  .tt-main > section:not(.case-intro) { padding-bottom: 56px; }
+  .tt-planning-grid, .tt-experiments, .tt-pipeline-grid, .tt-readable, .tt-pivots-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .tt-pipeline-grid > :is(p, figure) { grid-area: auto; }
+  .tt-experiments figcaption { margin-bottom: 0; }
 }
 
 /* Home — exact build of Figma "Index" (101:2613); shares the Spark page chrome and type tokens. */

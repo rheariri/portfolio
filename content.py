@@ -833,6 +833,7 @@ PROJECTS = [
     # ------------------------------------------------------------------ 07
     {
         "slug": "text-tone-tax",
+        "template": "text-tone-tax.html",
         "demo_url": "https://rheariri.github.io/text-tone-tax/",
         "demo_clipboard": True,
         "title": "Text tone tax",

@@ -576,6 +576,20 @@ def check_template_assets(name, body, prefix="../"):
             raise ValueError(f"{name}: missing {src}")
 
 
+def project_demo(p):
+    if not p.get("demo_url"):
+        return ""
+    demo_url = e(p["demo_url"])
+    demo_title = e(f"{p['full_title']} live demo")
+    allow = "autoplay; fullscreen" + ("; clipboard-write" if p.get("demo_clipboard") else "")
+    return f"""
+    <figure class="project-demo">
+      <iframe src="{demo_url}" title="{demo_title}" loading="lazy"
+              allow="{allow}"></iframe>
+      <figcaption><a href="{demo_url}" target="_blank" rel="noopener">Open demo in a new tab</a></figcaption>
+    </figure>"""
+
+
 def build_template_project(i, p):
     # pages with a "template" are built exactly to a Figma frame; only the shared chrome comes from here
     prefix = "../"
@@ -583,7 +597,9 @@ def build_template_project(i, p):
     with open(os.path.join(TEMPLATE_DIR, p["template"])) as fh:
         body = fh.read()
     body = (body.replace("{{prefix}}", prefix).replace("{{next_href}}", f"{next_p['slug']}.html")
-            .replace("{{next_title}}", e(next_p["full_title"])))
+            .replace("{{next_title}}", e(next_p["full_title"]))
+            .replace("{{lede}}", e(p["lede"]))
+            .replace("{{project_demo}}", project_demo(p)))
     check_template_assets(p["template"], body)
     title = e(p["full_title"])
     page = head(f"{p['full_title']} — {SITE['name']}", prefix, p["lede"]) + f"""<body class="project {e(p['slug'])} sp-page">
@@ -618,18 +634,6 @@ def build_project(i, p):
     facts = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in p["meta"])
     chapters = [chapter(ci, ch, prefix, p["full_title"]) for ci, ch in enumerate(p["chapters"], 1)]
 
-    demo = ""
-    if p.get("demo_url"):
-        demo_url = e(p["demo_url"])
-        demo_title = e(f"{p['full_title']} live demo")
-        allow = "autoplay; fullscreen" + ("; clipboard-write" if p.get("demo_clipboard") else "")
-        demo = f"""
-    <figure class="project-demo">
-      <iframe src="{demo_url}" title="{demo_title}" loading="lazy"
-              allow="{allow}"></iframe>
-      <figcaption><a href="{demo_url}" target="_blank" rel="noopener">Open demo in a new tab</a></figcaption>
-    </figure>"""
-
     gallery = ""
     if p.get("layout") == "gallery":
         note = f'<p class="note">{e(p["footnote"])}</p>' if p.get("footnote") else ""
@@ -643,7 +647,7 @@ def build_project(i, p):
   <header class="p-head">
     <h1 data-k="title">{e(p['full_title'])}</h1>
     <p class="p-lede" data-k="lede">{e(p['lede'])}</p>
-    {'<dl class="facts" data-k="facts">' + facts + '</dl>' if facts else ''}{demo}
+    {'<dl class="facts" data-k="facts">' + facts + '</dl>' if facts else ''}{project_demo(p)}
   </header>
   {gallery}
   {''.join(chapters)}

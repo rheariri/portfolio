@@ -613,7 +613,7 @@ PROJECTS = [
         "thumb": "lamp-16.png",
         "tags": ["light & shadow", "material behaviour", "attention & perception"],
         "explore": "I still can’t fully explain the dark spot and the colored fringes. I’d like to work out the optics behind them, then build screens that people can tune to find patterns of their own.",
-        "lede": "I photograph moments of light – softly glowing edges, delicate shadows, overlapping patterns like halftone dots – and try to understand what creates them.",
+        "lede": "Designing a lamp that captures the moment of discovery, quiet reflection and evolution over time",
         "meta": [
             ("Duration", "May ‘26 - Jun ‘26"),
             ("Type", "Personal (Solo)"),

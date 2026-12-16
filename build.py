@@ -525,11 +525,35 @@ def runhead(prefix):
 </header>"""
 
 
-def runfoot(mid):
-    return f"""<footer class="run foot">
-  <span class="r1">{e(SITE['name'])} — {e(SITE['title'])}</span>
-  <span class="r2">{mid}</span>
-</footer>
+def site_footer(prefix):
+    email = f'<a class="footer-email" href="mailto:{e(SITE["email"])}">Email</a>' if SITE.get("email") else '<span class="footer-email">Email</span>'
+    linkedin = f'<a class="footer-linkedin" href="{e(SITE["linkedin_url"])}">LinkedIn</a>' if SITE.get("linkedin_url") else '<span class="footer-linkedin">LinkedIn</span>'
+    resume = f'<a class="footer-resume" href="{e(SITE["resume_url"])}">Résumé</a>' if SITE.get("resume_url") else '<span class="footer-resume">Résumé</span>'
+    return f"""<footer class="site-footer">
+  <nav class="site-footer-links" aria-label="Footer links">
+    <a class="footer-home" href="{prefix}index.html">Home</a>
+    {email}
+    {linkedin}
+    {resume}
+  </nav>
+</footer>"""
+
+
+def project_navigation(previous, following):
+    return f"""<nav class="pn" aria-label="Project navigation">
+  <a class="prev" rel="prev" href="{e(previous['slug'])}.html">
+    <span class="pn-arrow" aria-hidden="true">←</span>
+    <span class="pn-copy"><span class="pn-label">Previous project</span><span class="pn-title">{e(previous['full_title'])}</span></span>
+  </a>
+  <a class="next" rel="next" href="{e(following['slug'])}.html">
+    <span class="pn-copy"><span class="pn-label">Next project</span><span class="pn-title">{e(following['full_title'])}</span></span>
+    <span class="pn-arrow" aria-hidden="true">→</span>
+  </a>
+</nav>"""
+
+
+def runfoot(prefix):
+    return f"""{site_footer(prefix)}
 <div class="lightbox" hidden><button class="lb-close" aria-label="Close">Close</button><figure><img alt=""><figcaption></figcaption></figure><span class="lb-count"></span></div>"""
 
 
@@ -550,10 +574,7 @@ def build_index():
   <nav class="sp-row"><a class="t-ui" href="#index">Projects</a></nav>
 </header>
 {body}
-<footer class="sp-foot hm-foot">
-  <span class="t-cap w" style="--sw:265px"><span class="w" style="--sw:170px">{name} — {e(SITE['title'])}</span></span>
-  <span class="t-cap w" style="--sw:455px">Selected works</span>
-</footer>
+{site_footer("")}
 </div>
 <script src="js/main.js"></script>
 </body></html>"""
@@ -580,10 +601,11 @@ def project_demo(p):
         return ""
     demo_url = e(p["demo_url"])
     demo_title = e(f"{p['full_title']} live demo")
+    demo_link_label = e(p.get("demo_link_label", "Open demo in a new tab"))
     allow = "autoplay; fullscreen" + ("; clipboard-write" if p.get("demo_clipboard") else "")
     player = f"""<iframe src="{demo_url}" title="{demo_title}" loading="lazy"
               allow="{allow}"></iframe>"""
-    link = f'<figcaption><a href="{demo_url}" target="_blank" rel="noopener">Open demo in a new tab</a></figcaption>'
+    link = f'<figcaption><a href="{demo_url}" target="_blank" rel="noopener">{demo_link_label}</a></figcaption>'
     first, second = (link, player) if p.get("demo_link_above") else (player, link)
     return f"""
     <figure class="project-demo">
@@ -595,15 +617,15 @@ def project_demo(p):
 def build_template_project(i, p):
     # pages with a "template" are built exactly to a Figma frame; only the shared chrome comes from here
     prefix = "../"
+    previous_p = PROJECTS[(i - 2) % len(PROJECTS)]
     next_p = PROJECTS[i % len(PROJECTS)]
     with open(os.path.join(TEMPLATE_DIR, p["template"])) as fh:
         body = fh.read()
-    body = (body.replace("{{prefix}}", prefix).replace("{{next_href}}", f"{next_p['slug']}.html")
-            .replace("{{next_title}}", e(next_p["full_title"]))
+    body = (body.replace("{{prefix}}", prefix)
+            .replace("{{project_navigation}}", project_navigation(previous_p, next_p))
             .replace("{{lede}}", e(p["lede"]))
             .replace("{{project_demo}}", project_demo(p)))
     check_template_assets(p["template"], body)
-    title = e(p["full_title"])
     page = head(f"{p['full_title']} — {SITE['name']}", prefix, p["lede"]) + f"""<body class="project {e(p['slug'])} sp-page">
 <div class="sp-sheet">
 <header class="sp-head">
@@ -611,10 +633,7 @@ def build_template_project(i, p):
   <nav class="sp-row"><a class="t-ui" href="{prefix}index.html#index">Projects</a></nav>
 </header>
 {body}
-<footer class="sp-foot">
-  <span class="t-cap w" style="--sw:265px"><span class="w" style="--sw:170px">{e(SITE['name'])} — {e(SITE['title'])}</span></span>
-  <span class="t-cap w" style="--sw:455px"><span class="w" style="--sw:170px">{title}</span></span>
-</footer>
+{site_footer(prefix)}
 </div>
 <div class="lightbox" hidden><button class="lb-close" aria-label="Close">Close</button><figure><img alt=""><figcaption></figcaption></figure><span class="lb-count"></span></div>
 <script src="../js/main.js"></script>
@@ -656,12 +675,9 @@ def build_project(i, p):
     <h2 data-k="h:explore">What I’d explore next</h2>
     {explore}
   </section>
-  <nav class="pn" aria-label="Project navigation">
-    <a class="prev" href="{prev_p['slug']}.html"><span class="cta">Previous</span>{e(prev_p['full_title'])}</a>
-    <a class="next" href="{next_p['slug']}.html"><span class="cta">Next</span>{e(next_p['full_title'])}</a>
-  </nav>
+  {project_navigation(prev_p, next_p)}
 </main>
-{runfoot(e(p['full_title']))}
+{runfoot(prefix)}
 </div>
 <script src="../js/main.js"></script>
 </body></html>"""

@@ -28,7 +28,7 @@
       <div><dt>Sector</dt><dd>Entertainment</dd></div>
     </dl>
     <figure class="project-demo">
-      <figcaption><a href="https://shower-portfolio.vercel.app/" target="_blank" rel="noopener">Open demo in a new tab</a></figcaption>
+      <figcaption><a href="https://shower-portfolio.vercel.app/" target="_blank" rel="noopener">Open site in a new tab</a></figcaption>
       <iframe src="https://shower-portfolio.vercel.app/" title="Shower debate live demo" loading="lazy"
               allow="autoplay; fullscreen"></iframe>
     </figure>
@@ -120,14 +120,24 @@
   </section>
 
   <nav class="pn" aria-label="Project navigation">
-    <a class="prev" href="scripts.html">Previous: Scripts</a>
-    <a class="next" href="text-tone-tax.html">Next: Text tone tax</a>
-  </nav>
+  <a class="prev" rel="prev" href="scripts.html">
+    <span class="pn-arrow" aria-hidden="true">←</span>
+    <span class="pn-copy"><span class="pn-label">Previous project</span><span class="pn-title">Scripts</span></span>
+  </a>
+  <a class="next" rel="next" href="text-tone-tax.html">
+    <span class="pn-copy"><span class="pn-label">Next project</span><span class="pn-title">Text tone tax</span></span>
+    <span class="pn-arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
 </main>
 
-<footer class="sp-foot">
-  <span class="t-cap w" style="--sw:265px"><span class="w" style="--sw:170px">Rhea Gupta — Creative Portfolio 2026</span></span>
-  <span class="t-cap w" style="--sw:455px"><span class="w" style="--sw:170px">Shower debate</span></span>
+<footer class="site-footer">
+  <nav class="site-footer-links" aria-label="Footer links">
+    <a class="footer-home" href="../index.html">Home</a>
+    <span class="footer-email">Email</span>
+    <span class="footer-linkedin">LinkedIn</span>
+    <span class="footer-resume">Résumé</span>
+  </nav>
 </footer>
 </div>
 <div class="lightbox" hidden><button class="lb-close" aria-label="Close">Close</button><figure><img alt=""><figcaption></figcaption></figure><span class="lb-count"></span></div>

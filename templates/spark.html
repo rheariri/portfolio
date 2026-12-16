@@ -1,7 +1,7 @@
 <!-- Spark — built 1:1 from Figma "riri-page" frame "Spark" (node 101:2890).
      Widths, gaps and type tokens are the Figma auto-layout values. Raster/diagram groups are 2x node exports
      (assets/img/spark), so their inner blend modes, masks, shadows and SF Pro labels stay exactly as in Figma.
-     Placeholders: {{prefix}} {{next_href}} {{next_title}} -->
+     Asset paths are prefixed by the page generator. -->
 <main class="sp-main">
 
   <section class="sp-row sp-g20 sp-introduction" aria-label="Project introduction">
@@ -343,7 +343,5 @@
     </div>
   </section>
 
-  <nav class="sp-row sp-justify-end pn" aria-label="Project navigation">
-    <a class="next t-lead w" style="--sw:645px" href="{{next_href}}">Next: <br>{{next_title}}</a>
-  </nav>
+  {{project_navigation}}
 </main>

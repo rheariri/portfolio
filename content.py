@@ -841,7 +841,7 @@ PROJECTS = [
         "thumb": "tt-final.png",
         "tags": ["voice & sound", "reading & language", "play"],
         "explore": "I’d like to test pitch curves inside real conversations: do readers actually hear the sarcasm the sender meant?",
-        "lede": "Ever felt misunderstood when the joke you sent was read as a jab?",
+        "lede": "A tool that uses technology and play to retain sarcasm and humor over text messages",
         "meta": [
             ("Duration", "1 week in Jul ‘26"),
             ("Type", "Personal"),

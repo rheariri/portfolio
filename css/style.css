@@ -467,7 +467,9 @@ figcaption.split b { color: var(--ink); }
 .photo-exhibition { padding-top: 6px; }
 .photo-exhibition .t-lead { max-width: 840px; }
 .photo-gallery { padding: 80px 0 88px; }
-.photo-gallery .t-lead { max-width: 625px; }
+.photo-gallery-intro { max-width: 625px; font-size: 20px; line-height: 1.4; }
+.photo-gallery .t-h3 { max-width: 455px; }
+.photo-more a { text-decoration: underline; text-underline-position: from-font; }
 .photo-grid, .photo-column { display: grid; gap: var(--gut); align-items: start; min-width: 0; }
 .photo-exhibition .photo-grid { grid-template-columns: minmax(0, 349.676fr) minmax(0, 343.682fr) minmax(0, 386.642fr); }
 .photo-gallery .photo-grid { grid-template-columns: minmax(0, 395.326fr) minmax(0, 379.068fr) minmax(0, 305.606fr); background: #f4f4f4; }

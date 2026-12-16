@@ -15,8 +15,9 @@
     </div>
   </section>
 
-  <section class="photo-gallery" aria-label="Photography gallery">
-    <p class="t-lead">{{lede}}</p>
+  <section class="photo-gallery" aria-labelledby="photo-selected">
+    <p class="photo-gallery-intro">{{lede}}</p>
+    <h2 class="t-h3" id="photo-selected">Selected photographs:</h2>
     <div class="photo-grid">
       <div class="photo-column">
         <img src="{{prefix}}assets/img/photo-09.png" width="395" height="263" style="--photo-ratio: 395.326 / 263.304" alt="Colorful city storefronts behind a passing vehicle" loading="lazy" decoding="async" data-zoom>
@@ -33,6 +34,7 @@
         <img src="{{prefix}}assets/img/photo-10.png" width="306" height="458" style="--photo-ratio: 305.606 / 458.409" alt="Visitors looking up at suspended objects in amber light" loading="lazy" decoding="async" data-zoom>
       </div>
     </div>
+    <p class="t-h3 photo-more">More photography <a href="https://www.instagram.com/theflashwentoff" target="_blank" rel="noopener" aria-label="More photography on Instagram (opens in a new tab)">here</a></p>
   </section>
 
   {{project_navigation}}

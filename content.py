@@ -610,13 +610,14 @@ PROJECTS = [
     # ------------------------------------------------------------------ 04
     {
         "slug": "borrowed-light",
+        "template": "borrowed-light.html",
         "title": "Borrowed Light",
         "full_title": "Borrowed Light",
         "year": "2026",
         "thumb": "lamp-16.png",
         "tags": ["light & shadow", "material behaviour", "attention & perception"],
         "explore": "I still can’t fully explain the dark spot and the colored fringes. I’d like to work out the optics behind them, then build screens that people can tune to find patterns of their own.",
-        "lede": "I photograph moments of light – softly glowing edges, delicate shadows, overlapping patterns like halftone dots –{++ ++}and try to understand what creates them.",
+        "lede": "I photograph moments of light – softly glowing edges, delicate shadows, overlapping patterns like halftone dots – and try to understand what creates them.",
         "meta": [
             ("Duration", "May ‘26 - Jun ‘26"),
             ("Type", "Personal (Solo)"),

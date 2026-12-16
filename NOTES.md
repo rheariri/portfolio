@@ -38,7 +38,7 @@ The site has two versions. The Original is the live site at the root. The Redesi
   - **Work** is the project itself: screens, flows, artefacts, process shots and finished pieces. It sits under its text on its own span, and the spans vary so the page doesn't repeat one size.
   - `AT` in `build.py` sets the span for particular images. Examples: the Spark subtitle chart on columns 4–12, the Previewer header on 3–12, the Copilot MVP close-up on 1–8.
   - Without an `AT` entry: legends take columns 1–8, portrait images 1–7, very wide images (over 2.25:1) the full width, and other single images 1–10. Rows and column sets take the full width.
-  - The Borrowed Light artist references have long captions, so they sit under their text (columns 1–9) instead of beside it.
+  - The legacy Borrowed Light layout placed long artist captions under their text; the active page now uses its exact Figma template.
 - Spark's six focus-group findings run in two columns on the same two axes (columns 1–6 and 8–12).
 - Photography: rows of two or three photographs, each row on its own span (`PHOTO_ROWS` in `build.py`), so the sizes change down the page.
 - Image rows keep every image whole at one shared height of at most 560px, or 700px in the photography rows. A row of very wide strips stacks them one under another instead of shrinking them side by side. No image is shown larger than its native size.
@@ -115,7 +115,6 @@ The 19 icons that sit beside copy in the deck are in `assets/icons/` as SVG. The
 - **No transitions between projects.** Each page ends with plain Previous / Next links. A sentence linking projects would help, e.g. Borrowed Light → Scripts, both lamps about light and making.
 - **Spark** jumps from "Focus Group Discussions" to "Narrative-based gamification" with no line explaining why gamification follows from the findings.
 - **Copilot review** has no outcome or impact line (shipped? metrics?). Previewer has one ("Reaching 300K monthly users…"), which reads well; consider pulling it up into the project header.
-- **Borrowed Light**'s final chapter is titled "Borrowed Light" with "Reflections:". A photo of the finished lamp switched on would make a strong closer; check whether the last image is the right one.
 - **Shower debate**, **Text tone tax** and **Calder mobiles** are personal or experimental. For Media Lab, a short "what I'd explore next" per project would show research intent. That needs new copy from you.
 - **Calder mobiles**: the "Video" link goes to Google Drive (`drive.google.com/file/d/1SZMJq…`). Make sure it's shared publicly, or embed the video.
 
@@ -217,7 +216,6 @@ These are site structure, not your copy. Rename or approve them:
 - Copilot: the "Allow Editing / Chat Only" mode-picker image is not exported.
 - Copilot: the project's one-line summary on the home page and the "How might we…" line in chapter 3 are the same sentence.
 - Text tone tax: the pipeline's tool list now appears only as labels inside the image.
-- Borrowed Light: the 4 part callouts now live in `lamp-parts.png`. Check that the photo pairing in "Making" is right.
 - "What I'd explore next" is still a placeholder on every project.
 
 ## Spark: exact Figma build
@@ -227,6 +225,7 @@ These are site structure, not your copy. Rename or approve them:
 - Copilot Review uses `templates/copilot-review.html` for `riri-page` frame `101:3807`. The grouped 2× exports in `assets/img/copilot-review/` retain Figma’s shadows, masks, and annotation placement. The product mockups are zoomable stills, not an interactive prototype.
 - Text Tone Tax uses `templates/text-tone-tax.html` for `riri-page` frame `101:4104`. It keeps the live demo below the project details; the case-study artwork in `assets/img/text-tone-tax/` is exported at 2× and opens in the shared lightbox.
 - Shower Debate uses `templates/shower-debate.html` for `riri-page` frame `101:4257`. The existing live demo stays below the project details; the grouped 2× exports in `assets/img/shower-debate/` retain the Figma layer effects and open in the shared lightbox.
+- Borrowed Light uses `templates/borrowed-light.html` for `riri-page` frame `101:4417`. The grouped, annotated part photo and lamp-form detail preserve the intended “Making” pairing; all 19 raster exports are 2× and open in the shared lightbox.
 - Images are 2× node exports in `assets/img/spark/`, and icons are in `assets/icons/spark/`. `build.py` checks that each raster is at least 2× its slot and has the same aspect ratio.
 - Blending effects:
   - The luminosity-blended icons (Contextual inquiry, Exercise outcomes) use CSS `mix-blend-mode: luminosity`.

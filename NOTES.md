@@ -237,6 +237,6 @@ These are site structure, not your copy. Rename or approve them:
 
 - The home page is built 1:1 from `riri-page` frame `101:2613`. Its body is hand-written in `templates/index.html`, and `build_index()` wraps it in the same header and footer as the Spark page. Project titles, years and one-line descriptions on the home page come from the template, not from `content.py`.
 - Images in `assets/img/home/` are 2× Figma exports. Composite media is exported as a group to keep layer effects and relative positions intact.
-- Following Figma, the old hover-preview index list and the About placeholder were removed. The "About" link goes to the intro statement and portrait.
+- The home header links to the project list as "Projects". The intro and portrait remain at `#about` for existing links.
 - The line break before "Gen Z" on the Spark card follows Figma.
 - `cover-portrait.png`, `spark-app.png` and `spark-extension.png` are no longer used on the site.

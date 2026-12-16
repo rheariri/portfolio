@@ -547,9 +547,8 @@ def build_index():
     page = head(f"{SITE['name']} — {SITE['title']}", "", f"{SITE['title']} by {SITE['name']}") + f"""<body class="home sp-page hm-page">
 <div class="sp-sheet">
 <header class="sp-head">
-  <a class="t-ui w" style="--sw:265px" href="index.html">{name}</a>
-  <span class="t-ui w" style="--sw:455px">Selected works 2023–26</span>
-  <nav class="sp-row sp-justify-end sp-g20 w" style="--sw:360px"><a class="t-ui" href="index.html#index">Index</a><a class="t-ui" href="index.html#about">About</a></nav>
+  <a class="t-ui" href="index.html">{name}</a>
+  <nav class="sp-row"><a class="t-ui" href="#index">Projects</a></nav>
 </header>
 {body}
 <footer class="sp-foot hm-foot">

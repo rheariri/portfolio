@@ -301,6 +301,7 @@ PROJECTS = [
     # ------------------------------------------------------------------ 02
     {
         "slug": "previewer",
+        "template": "previewer.html",
         "title": "Simplifying Collaboration in Mobile Presentations",
         "full_title": "Simplifying Collaboration in Mobile Presentations",
         "year": "2026",

@@ -223,6 +223,7 @@ These are site structure, not your copy. Rename or approve them:
 ## Spark: exact Figma build
 
 - The Spark page is built 1:1 from `riri-page` frame `101:2890`. It doesn't use the chapter generator. Its body is hand-written in `templates/spark.html`, and the Spark entry in `content.py` points to it with `"template": "spark.html"`. Title, lede and meta in `content.py` still feed the page title and description.
+- Previewer uses `templates/previewer.html` for `riri-page` frame `101:3395`. Update the copy there and keep annotated mockup groups as 2× exports in `assets/img/previewer/`. The page uses the shared lightbox to show those mockups at full size.
 - Images are 2× node exports in `assets/img/spark/`, and icons are in `assets/icons/spark/`. `build.py` checks that each raster is at least 2× its slot and has the same aspect ratio.
 - Blending effects:
   - The luminosity-blended icons (Contextual inquiry, Exercise outcomes) use CSS `mix-blend-mode: luminosity`.

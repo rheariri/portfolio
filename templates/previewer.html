@@ -1,0 +1,130 @@
+<main class="pv-main t-body">
+  <section class="pv-intro" aria-labelledby="pv-title">
+    <h1 class="t-h1" id="pv-title">Simplifying Collaboration in Mobile Presentations</h1>
+    <p class="t-lead"><b>Previewer</b> is a <b>lightweight, transient file viewing</b> surface that opens up <b>within</b> mail, communication and file apps within the Microsoft Ecosystem.</p>
+    <dl class="pv-meta t-cap">
+      <div><dt>Type</dt><dd>Professional</dd></div>
+      <div><dt>Sector</dt><dd>Productivity</dd></div>
+      <div><dt>Duration</dt><dd>Mar ‘26 - Apr ‘26</dd></div>
+      <div><dt>Team</dt><dd><b>Design (Rhea Gupta)</b>, Product (Saloni Bansal), Engineering (Vaibhav Malik, Smriti Kher, Saranya Kanduri)</dd></div>
+      <div><dt>My role</dt><dd>Primary UX owner, from proposal to engineering handoff to ship. Co-authored the spec, led design reviews, and owned decisions on the tray, navigation, and indicators.</dd></div>
+    </dl>
+  </section>
+
+  <section class="pv-context pv-split" aria-labelledby="pv-context">
+    <div>
+      <h2 class="t-h3" id="pv-context">Context</h2>
+      <div class="pv-context-copy">
+        <p><b>Previewer loads files super quickly, in view-only mode</b>, ideal for consuming decks, triaging, and reading comments without editing.</p>
+        <p><b>On the go</b>, users need to <b>quickly view shared files</b>, check progress, catch up on changes, or review decks before presentations—usually without editing.</p>
+      </div>
+    </div>
+    <figure>
+      <img src="{{prefix}}assets/img/previewer/context.png" width="645" height="475" alt="Previewer opens shared presentations within Outlook and Teams without opening the PowerPoint app." data-zoom loading="lazy">
+    </figure>
+  </section>
+
+  <section class="pv-problem pv-split" aria-labelledby="pv-problem">
+    <div class="pv-problem-copy">
+      <h2 class="t-h3" id="pv-problem">The Problem</h2>
+      <p>Previously, users entered a Level 2 screen (L2) by <b>tapping any slide on the landing screen -</b> a disruptive and atypical pattern. The L2 was a <b>focused slide-by-slide view</b> with comments.</p>
+      <img class="pv-usage" src="{{prefix}}assets/img/previewer/usage.png" width="304" height="64" alt="10.1% of user sessions entered the L2. Only 0.05% used a core action." loading="lazy">
+      <p>I realised <b>L2 entry was mostly accidental</b> which was the <b>core insight behind the redesign.</b></p>
+    </div>
+    <div class="pv-before">
+      <figure>
+        <figcaption class="t-cap"><b>PPT Previewer (before redesign)</b></figcaption>
+        <img src="{{prefix}}assets/img/previewer/before.png" width="546" height="335" alt="Landing and focused views before the redesign. Navigation arrows obscured slides, slide numbers were missing, and comments were hard to discover." data-zoom loading="lazy">
+      </figure>
+      <ul class="pv-legend t-cap">
+        <li><img src="{{prefix}}assets/icons/prev-eye.svg" alt="">Upfront comment icons on slides</li>
+        <li><img src="{{prefix}}assets/icons/prev-page.svg" alt="">One page per slide</li>
+        <li><img src="{{prefix}}assets/icons/prev-nav.svg" alt="">Navigation across threads on different slides</li>
+        <li><img src="{{prefix}}assets/icons/prev-x.svg" alt="">Disruptive entry to view comments</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pv-audit" aria-labelledby="pv-audit">
+    <h2 class="t-h3" id="pv-audit">Internal and Compete audit</h2>
+    <div class="pv-audit-grid">
+      <div class="pv-audit-powerpoint">
+        <div>
+          <h3 class="pv-app t-cap"><img src="{{prefix}}assets/icons/logo-ppt.svg" alt=""><b>PowerPoint App</b></h3>
+          <ul class="pv-legend t-cap">
+            <li><img src="{{prefix}}assets/icons/prev-eye.svg" alt="">Upfront comment icons on slides</li>
+            <li><img src="{{prefix}}assets/icons/prev-page.svg" alt="">One page per thread</li>
+            <li><img src="{{prefix}}assets/icons/prev-nav.svg" alt="">In-sheet navigation limited to current slide threads</li>
+            <li><img src="{{prefix}}assets/icons/prev-x.svg" alt="">Sheet needs to be dismissed and reopened for each slide</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="{{prefix}}assets/img/previewer/audit-powerpoint.png" width="360" height="312" alt="PowerPoint keeps slide context visible beside comments and uses swipe-friendly vertical navigation." data-zoom loading="lazy">
+        </figure>
+      </div>
+      <figure>
+        <img src="{{prefix}}assets/img/previewer/audit-slides.png" width="449" height="313" alt="Google Slides uses upfront comment icons, one page per thread and cross-slide thread navigation, but its focused view makes navigating back difficult." data-zoom loading="lazy">
+      </figure>
+    </div>
+    <div class="pv-insights">
+      <div>
+        <h3 class="t-h3">Key insights and design decisions</h3>
+        <p><b>Navigation and slide focus emerged as the biggest causes of friction in the audit.</b> Establishing principles to tackle these drove designs explorations:</p>
+        <ol>
+          <li><span class="sp-badge" aria-hidden="true">1</span><p><b>Enable users to navigate around the canvas</b> to gain deck context - even when the comment sheet is opened</p></li>
+          <li><span class="sp-badge" aria-hidden="true">2</span><p><b>Help users jump to slides with comments</b>, rather than relying on them to browse and identify scattered slides which have comments</p></li>
+        </ol>
+      </div>
+      <p class="t-lead"><em>How might we make comments easy to discover, follow and navigate while keeping users grounded in slide content?</em></p>
+    </div>
+  </section>
+
+  <section class="pv-scope" aria-labelledby="pv-scope">
+    <h2 class="t-h2" id="pv-scope">Scope and Solutioning</h2>
+    <div>
+      <p>Research-led scope: no edits or new comments.</p>
+      <p>Designing for consistency across previewer and app surfaces - to ensure the user doesn’t have to learn new patterns</p>
+      <p>Crafting an experience that meets Microsoft’s language and accessibility standards.</p>
+    </div>
+  </section>
+
+  <section class="pv-gallery" aria-labelledby="pv-early">
+    <h2 class="t-h2" id="pv-early">Early explorations</h2>
+    <figure class="pv-early">
+      <img src="{{prefix}}assets/img/previewer/early.png" width="831" height="268" alt="Early exploration: semi-transparent indicators keep slide content readable. Adjacent arrows risk errors, and an accessible drag handle can replace the close button." data-zoom loading="lazy">
+    </figure>
+    <figure class="pv-headers">
+      <img src="{{prefix}}assets/img/previewer/headers.png" width="785" height="467" alt="Header and empty-state explorations. The chosen design keeps arrows separate, scales across languages and identifies the slide or cell behind each comment. An illustration clarifies the empty state." data-zoom loading="lazy">
+    </figure>
+  </section>
+
+  <section class="pv-gallery" aria-labelledby="pv-final">
+    <h2 class="t-h2" id="pv-final">Final designs</h2>
+    <div class="pv-final-canvas">
+      <figure>
+        <img src="{{prefix}}assets/img/previewer/final-canvas.png" width="837" height="471" alt="Final PowerPoint and Excel designs: in-context navigation, temporarily highlighted mid-thread comments and anchors that connect comments to cells." data-zoom loading="lazy">
+      </figure>
+      <p>In all apps, <b>users can move around the canvas freely</b> as the sheet stays open, which makes the anchor more useful when reading comments.</p>
+    </div>
+    <figure class="pv-final-accessibility">
+      <img src="{{prefix}}assets/img/previewer/final-accessibility.png" width="1028" height="470" alt="Three accessibility improvements: an expanded sheet for longer comments; localized labels and mixed-direction text; and clear voice-control order and VoiceOver gestures." data-zoom loading="lazy">
+    </figure>
+  </section>
+
+  <section class="pv-reflections" aria-labelledby="pv-reflections">
+    <h2 class="t-h2" id="pv-reflections">Reflections</h2>
+    <div class="pv-split">
+      <p>Reaching <b>300K monthly users across 9.7× more sessions</b> deepened my understanding of <b>design impact at scale</b>.</p>
+      <div>
+        <p>I came to see comments not just as a way to catch up, but as <b>a lens for understanding context, urgency, and next steps</b>.</p>
+        <p>Designing for smaller screens taught me to <b>reduce clutter without losing context</b>, keeping people focused on their task.</p>
+        <p>Through cross-functional collaboration, I learned to <b>balance shared patterns with different user needs</b>, making clarity and accessibility central to the experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pn" aria-label="Project navigation">
+    <a class="prev" href="spark.html">Previous: Spark - language learning system</a>
+    <a class="next" href="{{next_href}}">Next: {{next_title}}</a>
+  </nav>
+</main>

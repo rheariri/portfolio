@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Static site generator for the portfolio. Run: python3 build.py"""
+"""Static site generator for the portfolio. Run: python3 build.py   (python3 build.py --v1 skips the Redesign)
+
+Builds the Original site (index.html, projects/) and then the Redesign (v2/, via build_v2.py).
+layout.json, written by the local grid editor (serve.py), overrides where blocks sit on the Original's grid."""
 import html
+import json
 import os
 import re
+import sys
 from PIL import Image
 
 from content import SITE, PROJECTS
@@ -20,8 +25,78 @@ def dims(f):
     return _dims[f]
 
 
+CRITIC = re.compile(r"\{\+\+(.*?)\+\+\}|\{--(.*?)--\}|\{~~(.*?)~>(.*?)~~\}", re.S)
+
+
+def orig(s):
+    # content.py marks proposed edits with CriticMarkup; this version keeps the deck's wording
+    return CRITIC.sub(lambda m: m.group(2) if m.group(2) is not None else (m.group(3) or ""), s)
+
+
 def e(s):
-    return html.escape(s, quote=True)
+    return html.escape(orig(s), quote=True)
+
+
+# ---------- grid editor overrides (serve.py writes layout.json; build.py bakes it into the pages) ----------
+# layout.json: {page: {block key: {"col": "3 / 11", "mt": 24, "role": "beside" | "below", "join": true}}}
+# page is "index" or a project slug. Every movable block carries data-k="<block key>".
+# "join" sits on the first block of a unit (its head) and merges that unit into the one above it in the chapter,
+# so its blocks can share a row with the blocks there (rows() below).
+LAYOUT_FILE = os.path.join(ROOT, "layout.json")
+KEY_OK = re.compile(r"^[a-z0-9][a-z0-9:._-]*$")
+COL_OK = re.compile(r"^-?\d{1,2} / -?\d{1,2}$")
+TAGS = re.compile(r"<[^>]+>")
+PAGE = [""]
+SEEN = {}
+
+
+def load_layout():
+    if not os.path.exists(LAYOUT_FILE):
+        return {}
+    with open(LAYOUT_FILE) as fh:
+        return json.load(fh)
+
+
+LAYOUT = load_layout()
+
+
+def set_page(slug_):
+    PAGE[0] = slug_
+    SEEN.clear()
+
+
+def slug(s, words=6):
+    w = re.findall(r"[a-z0-9]+", html.unescape(TAGS.sub(" ", s)).lower())
+    return "-".join(w[:words])[:48] or "x"
+
+
+def block_key(name):
+    # stable and unique on the page: text by its first words, images by file name
+    name = re.sub(r"[^a-z0-9:._-]+", "-", name.lower())
+    SEEN[name] = SEEN.get(name, 0) + 1
+    return name if SEEN[name] == 1 else f"{name}-{SEEN[name]}"
+
+
+def dk(key):
+    return f' data-k="{key}"'
+
+
+def ov(key):
+    return LAYOUT.get(PAGE[0], {}).get(key, {})
+
+
+def layout_css():
+    # desktop only: below 901px every block keeps the stacked phone layout
+    rules = []
+    for key, o in sorted(LAYOUT.get(PAGE[0], {}).items()):
+        d = []
+        if COL_OK.match(str(o.get("col", ""))):
+            d += [f"grid-column:{o['col']}!important", "max-width:none!important"]
+        if type(o.get("mt")) is int and o["mt"]:
+            d.append(f"margin-top:{o['mt']}px!important")
+        if d and KEY_OK.match(key):
+            rules.append(f'[data-k="{key}"]{{{";".join(d)}}}')
+    return f'<style id="layout">@media (min-width:901px){{{"".join(rules)}}}</style>\n' if rules else ""
 
 
 def img_tag(f, prefix, alt="", eager=False, cap_w=True, scale=None):
@@ -64,11 +139,17 @@ def figure(f, cap, prefix, alt, span=None):
     return f'<figure class="fig"{st}>{img_tag(f, prefix, alt or cap_text(cap))}{caption(cap)}</figure>'
 
 
-def row(items, prefix, alt, gcap=None, span=None, native=False, width=None):
+def row(items, prefix, alt, gcap=None, span=None, native=False, width=None, gap=12, hmax=None):
     # equal-height row: flex-grow = aspect ratio, so nothing is cropped or distorted.
     # native=True keeps pieces exported from one slide at their shared scale instead (flex-grow = pixel width).
+    # hmax caps how tall the row may render (project pages), so a row never turns into a poster.
     hmin = min(dims(f)[1] for f, _ in items)
-    total = (sum(dims(f)[0] for f, _ in items) if native else sum(ratio(f) for f, _ in items) * hmin) + 12 * (len(items) - 1)
+    gaps = gap * (len(items) - 1)
+    total = (sum(dims(f)[0] for f, _ in items) if native else sum(ratio(f) for f, _ in items) * hmin) + gaps
+    if hmax:
+        cap = (sum(dims(f)[0] for f, _ in items) * hmax / max(dims(f)[1] for f, _ in items) if native
+               else sum(ratio(f) for f, _ in items) * hmax) + gaps
+        total = min(total, cap)
     out = []
     for f, cap in items:
         grow = dims(f)[0] if native else ratio(f)
@@ -93,22 +174,6 @@ def cols(columns, prefix, alt):
     return f'<div class="cols" style="--n:{len(columns)}">' + "".join(out) + "</div>"
 
 
-def media(items, prefix, alt):
-    out = []
-    for it in items:
-        if it[0] == "img":
-            out.append(figure(it[1], it[2], prefix, alt))
-        elif it[0] == "row":
-            out.append(row(it[1], prefix, alt, it[2] if len(it) > 2 else None, 7, native=len(it) > 3 and it[3] == "native"))
-        elif it[0] == "cols":
-            out.append(cols(it[1], prefix, alt))
-        elif it[0] == "legend":
-            out.append(legend(it[1], it[2], it[3], prefix))
-        else:
-            raise ValueError(f"Unknown media type: {it[0]}")
-    return "\n".join(out)
-
-
 def legend(logo, name, items, prefix, cls=""):
     # Figma icon legends (icon + label) set as text, so the labels stay live and on the grid
     lg = icon(logo, prefix) if logo else ""
@@ -116,36 +181,263 @@ def legend(logo, name, items, prefix, cls=""):
     return f'<div class="legend{cls}"><p class="lg-h">{lg}<b>{e(name)}</b></p><ul>{lis}</ul></div>'
 
 
-def gcol(c):
-    return f"--col:{c}" if isinstance(c, str) else f"--col:span {c}"
+# ---------- project pages: text on columns 1-6; images by role ----------
+# Images play one of two roles:
+#   companion: a film still, photo, sketch, doodle or reference that illustrates the sentence beside it.
+#              It sits next to its text (columns 8-12) at a modest size.
+#   work:      screens, final designs, research artefacts and finished pieces, i.e. the evidence.
+#              It goes under its text on its own span, so sizes vary down the page.
+HMAX = 560   # tallest a row of project images may render
+WIDE = 2.25  # a lone work image wider than this takes the full sheet by default
+STRIP = 7.0  # rows of very wide strips stack instead of shrinking side by side
+
+COMPANION = {
+    # Spark: film stills, the inquiry photo, the lab setup, reference games, small inline diagrams
+    "spark-parasite.png", "spark-inquiry-photo.png", "spark-learning-loop.png", "spark-clip-a.png",
+    "spark-clip-b.png", "spark-eyetracking-setup.png", "spark-fgd.png", "spark-gamification.png",
+    "spark-learning-comparison.png",
+    # Shower Debate: the illustration, the survey sketch and the hand-drawn wiring doodles
+    "sh-heads.png", "sh-photo.png", "sh-pair-a.png", "sh-pair-b.png",
+}
+
+# Work placement as grid-column start / end. Anything unlisted falls back to its shape (see place()).
+AT = {
+    # spark
+    "spark-venn.png": "1 / -1", "spark-subtitle-stats.png": "4 / 13", "spark-worksheets.png": "1 / 9",
+    "spark-heatmaps.png": "1 / -1", "spark-series-still.png": "1 / -1", "spark-zine.png": "1 / -1",
+    "spark-extension.png": "1 / -1",
+    # previewer
+    "prev-context.png": "1 / 9", "prev-before.png": "1 / 10", "prev-early.png": "1 / -1",
+    "prev-header.png": "3 / 13", "prev-final-ppt.png": "1 / -1", "prev-final-numbered.png": "1 / 11",
+    # copilot
+    "cop-mvp.png": "1 / 9", "cop-prompt-slides.png": "1 / 8", "cop-final-panel.png": "1 / 11",
+    "cop-flow-suggested.png": "3 / 13", "cop-scaling.png": "1 / -1",
+    # borrowed light (the artist references carry long captions, so they get room under the text)
+    "lamp-01.png": "1 / 10", "lamp-19.png": "1 / -1", "lamp-07.png": "3 / 13", "lamp-08.png": "1 / -1", "lamp-10.png": "1 / 11",
+    "lamp-parts.png": "1 / -1", "lamp-15.png": "1 / -1",
+    # shower debate
+    "sh-shot-4.png": "1 / 9", "sh-shot-3.png": "1 / -1", "sh-shot-1.png": "5 / 13", "sh-frame.png": "1 / 8",
+    "sh-comeback-1.png": "1 / 10", "sh-comeback-2.png": "1 / 10",
+    # text tone tax
+    "tt-output-wide.png": "1 / -1", "tt-exp-1.png": "1 / 10", "tt-pipeline.png": "1 / 11",
+    "tt-type-grid.png": "3 / 13", "tt-phone.png": "7 / 13", "tt-final.png": "1 / -1",
+}
+
+# Photography: equal-height rows on varied spans (files, grid-column)
+PHOTO_ROWS = [(["photo-02.png", "photo-01.png"], "1 / -1"), (["photo-09.png"], "4 / 13"),
+              (["photo-08.png", "photo-04.png", "photo-10.png"], "1 / 11"), (["photo-05.png", "photo-06.png"], "3 / 13"),
+              (["photo-03.png", "photo-07.png"], "1 / -1")]
 
 
-def cell(c, prefix, alt):
-    k, g = c[0], gcol(c[1])
-    if k == "text":
-        title, bs = c[2], c[3]
-        tag = "h2" if len(c) > 4 and c[4] == "h2" else "h3"
-        h = f"<{tag}>{e(title)}</{tag}>" if title else ""
-        return f'<div class="cell t" style="{g}">{h}<div class="ch-body">{blocks(bs, prefix)}</div></div>'
-    if k == "fig":
-        sc = c[4] if len(c) > 4 else None
-        return (f'<figure class="cell fig" style="{g}">{img_tag(c[2], prefix, alt or cap_text(c[3]), scale=sc)}'
-                f'{caption(c[3])}</figure>')
-    if k == "legend":
-        return f'<div class="cell" style="{g}">{legend(c[2][0], c[2][1], c[3], prefix)}</div>'
-    if k == "step":
-        return f'<div class="cell step" style="{g}"><p>{e(c[3])}</p></div>'
-    if k == "media":
-        return f'<div class="cell plate" style="{g}">{media(c[2], prefix, alt)}</div>'
-    raise ValueError(f"Unknown cell type: {k}")
+def p_row(items, prefix, alt, gcap=None, native=False):
+    if not native and sum(ratio(f) for f, _ in items) > STRIP:
+        return "".join(figure(f, cap, prefix, alt) for f, cap in items) + caption(gcap)
+    return row(items, prefix, alt, gcap, native=native, gap=20, hmax=HMAX)
 
 
-def mods(ms, prefix, alt):
-    # editorial rows on the 12-column sheet: each cell names its own columns, so text and
-    # annotated plates sit side by side instead of stacking down one narrow column
-    return '<div class="mods">' + "".join(
-        f'<div class="mod{" " + m[2] if len(m) > 2 else ""}">' + "".join(cell(c, prefix, alt) for c in m[1]) + "</div>"
-        for m in ms) + "</div>"
+def p_media(items, prefix, alt):
+    out = []
+    for it in items:
+        if it[0] == "img":
+            out.append(figure(it[1], it[2], prefix, alt))
+        elif it[0] == "row":
+            out.append(p_row(it[1], prefix, alt, it[2] if len(it) > 2 else None, native=len(it) > 3 and it[3] == "native"))
+        elif it[0] == "cols":
+            out.append(cols(it[1], prefix, alt))
+        elif it[0] == "legend":
+            out.append(legend(it[1], it[2], it[3], prefix))
+        else:
+            raise ValueError(f"Unknown media type: {it[0]}")
+    return "".join(out)
+
+
+def files_of(it):
+    if it[0] == "img":
+        return [it[1]]
+    if it[0] == "row":
+        return [f for f, _ in it[1]]
+    if it[0] == "cols":
+        return [x[0] if x[0] != "row" else x[1][0][0] for c in it[1] for x in c]
+    return []
+
+
+def is_companion(it):
+    fs = files_of(it)
+    return bool(fs) and all(f in COMPANION for f in fs)
+
+
+def item_key(it):
+    fs = files_of(it)
+    return block_key("i:" + (fs[0] if fs else "legend-" + slug(it[2] if it[0] == "legend" else it[0])))
+
+
+def is_beside(it, key):
+    # the editor can send an image beside its text or under it; otherwise COMPANION decides
+    role = ov(key).get("role")
+    return role == "beside" if role in ("beside", "below") else is_companion(it)
+
+
+def place(it):
+    fs = files_of(it)
+    if fs and fs[0] in AT:
+        return AT[fs[0]]
+    if it[0] == "legend":
+        return "1 / 9"
+    if it[0] == "img":
+        r = ratio(it[1])
+        return "1 / 8" if r < 1.05 else ("1 / -1" if r > WIDE else "1 / 11")
+    return "1 / -1"
+
+
+def many_cards(bs):
+    return any(b[0] == "cards" and sum(1 for c in b[1] if c[0]) >= 4 for b in bs)
+
+
+def tx(parts, wide=False, key=None):
+    key = key or block_key("t:" + slug(parts))
+    return f'<div class="tx ch-body{" wide" if wide else ""}"{dk(key)}>{parts}</div>'
+
+
+def text_cell(c, prefix):
+    title = f"<h3>{e(c[2])}</h3>" if c[2] else ""
+    return title + blocks(c[3], prefix)
+
+
+UNIT = re.compile(r"\x00([a-z]+)\x01(.*?)\x02", re.S)
+FIRST_K = re.compile(r' data-k="([^"]+)"')
+
+
+def u(kind, inner):
+    # a unit, marked up by rows() once the units around it are known
+    return f"\x00{kind}\x01{inner}\x02"
+
+
+def rows(units):
+    # each unit is a row of the grid; one the editor joined to the unit above merges into it, keeping that unit's kind
+    out = []
+    for kind, inner in UNIT.findall(units):
+        m = FIRST_K.search(inner)
+        head = m.group(1) if m else ""
+        if out and head and ov(head).get("join") is True:
+            out[-1][2] += FIRST_K.sub(lambda k: f'{k.group(0)} data-joined="{head}"', inner)
+        else:
+            out.append([kind, head, inner])
+    return "".join(f'<div class="u {kind}"' + (f' data-head="{head}"' if head else "") + f">{inner}</div>"
+                   for kind, head, inner in out)
+
+
+def work(pieces):
+    # pieces: [(html, grid-column, key)], each on its own line of the grid
+    return "".join(u("work", f'<div class="vx" style="grid-column:{at}"{dk(key)} data-role="below" data-items="{key}">{h}</div>')
+                   for h, at, key in pieces)
+
+
+def side_vx(comp, key, broad=False):
+    # one column of companions; data-items lists the images so the editor can send them all under the text
+    items = " ".join(c[2] for c in comp)
+    return (f'<div class="vx{" broad" if broad else ""}"{dk(key)} data-role="beside" data-items="{items}">'
+            + "".join(c[0] for c in comp) + "</div>")
+
+
+def beside(text_html, comp, broad=False):
+    key = block_key("t:" + slug(text_html))
+    return u("side", tx(text_html, key=key) + side_vx(comp, "b:" + key[2:], broad))
+
+
+def compose(text_html, comp, pieces, wide_text=False):
+    # comp: [(html, n_images, key)] companions; pieces: [(html, grid-column, key)] work
+    out = ""
+    if text_html and comp:
+        out += beside(text_html, comp, broad=sum(c[1] for c in comp) >= 3)
+    elif text_html:
+        out += u("text", tx(text_html, wide_text))
+    elif comp:
+        out += u("side", side_vx(comp, block_key("b:" + comp[0][2][2:])))
+    return out + work(pieces)
+
+
+def split_items(items, prefix, alt):
+    comp, pieces = [], []
+    for it in items:
+        h = p_media([it], prefix, alt)
+        key = item_key(it)
+        if is_beside(it, key):
+            comp.append((h, len(files_of(it)), key))
+        else:
+            pieces.append((h, place(it), key))
+    return comp, pieces
+
+
+def mod_units(m, prefix, alt):
+    # the deck placed cells on arbitrary columns; here text keeps one axis and images follow their role
+    cells = m[1]
+    texts = [c for c in cells if c[0] == "text"]
+    vis = [c for c in cells if c[0] not in ("text", "step")]
+    steps = [c for c in cells if c[0] == "step"]
+    if steps:
+        return u("text", tx('<ol class="steps">' + "".join(f"<li>{e(c[3])}</li>" for c in steps) + "</ol>"))
+    if not vis:
+        wide = any(many_cards(c[3]) for c in texts)
+        return u("text", tx("".join(f'<div class="tc">{text_cell(c, prefix)}</div>' for c in texts), wide))
+    kinds = [c[0] for c in cells]
+    if len(cells) == 4 and kinds[1] == "fig" and kinds[3] == "fig" and kinds[0] in ("text", "legend") and kinds[2] in ("text", "legend"):
+        colz = []
+        for side, (a, b) in zip(("pc-l", "pc-r"), (cells[0:2], cells[2:4])):
+            top = text_cell(a, prefix) if a[0] == "text" else legend(a[2][0], a[2][1], a[3], prefix)
+            sc = b[4] if len(b) > 4 else None
+            fig = f'<figure class="fig">{img_tag(b[2], prefix, alt or cap_text(b[3]), scale=sc)}{caption(b[3])}</figure>'
+            colz.append(f'<div class="pc {side}"{dk(block_key("c:" + b[2]))}><div class="ch-body">{top}</div>{fig}</div>')
+        return u("pair", "".join(colz))
+    text_html = "".join(f'<div class="tc">{text_cell(c, prefix)}</div>' for c in texts)
+    if len(vis) >= 2 and all(c[0] == "fig" for c in vis):
+        items = [("row", [(c[2], c[3]) for c in vis])]
+    else:
+        items = []
+        for c in vis:
+            if c[0] == "fig":
+                items.append(("img", c[2], c[3]) + ((c[4],) if len(c) > 4 else ()))
+            elif c[0] == "legend":
+                items.append(("legend", c[2][0], c[2][1], c[3]))
+            elif c[0] == "media":
+                items += c[2]
+            else:
+                raise ValueError(f"Unknown cell type: {c[0]}")
+    comp, pieces = [], []
+    for it in items:
+        if it[0] == "img" and len(it) > 3:
+            h = f'<figure class="fig">{img_tag(it[1], prefix, alt or cap_text(it[2]), scale=it[3])}{caption(it[2])}</figure>'
+        else:
+            h = p_media([it], prefix, alt)
+        key = item_key(it)
+        if is_beside(it, key):
+            comp.append((h, len(files_of(it)), key))
+        else:
+            pieces.append((h, place(it), key))
+    return compose(text_html, comp, pieces)
+
+
+def chapter(ci, ch, prefix, alt):
+    items = ch.get("media", [])
+    layout = ch.get("layout", "split" if items else "wide")
+    if layout not in {"split", "wide", "gallery"}:
+        raise ValueError(f"Unknown chapter layout: {layout}")
+    text_html = blocks(ch["blocks"], prefix) if ch.get("blocks") else ""
+    comp, pieces = split_items(items, prefix, alt)
+    units = [compose(text_html, comp, pieces)]
+    for m in ch.get("mods", []):
+        units.append(mod_units(m, prefix, alt))
+    h2 = f'<h2{dk(block_key("h:" + slug(e(ch["title"]))))}>{e(ch["title"])}</h2>' if ch.get("title") else ""
+    return f'<section class="chapter" id="c{ci}">{h2}{rows("".join(units))}</section>'
+
+
+def photo_rows(p, prefix):
+    stars = {f: s for r in p["gallery"] for f, s in r}
+    listed = [f for fs, _ in PHOTO_ROWS for f in fs]
+    if sorted(listed) != sorted(stars):
+        raise ValueError("PHOTO_ROWS must list every gallery photo exactly once")
+    return "".join(f'<div class="g" style="grid-column:{at}"{dk(block_key("i:" + fs[0]))}>'
+                   + row([(f, "*" if stars[f] else "") for f in fs], prefix, p["full_title"], gap=20, hmax=HMAX * 1.25)
+                   + "</div>" for fs, at in PHOTO_ROWS)
 
 
 ICON_DIR = os.path.join(ROOT, "assets", "icons")
@@ -222,7 +514,7 @@ def head(title, prefix, desc):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23131313%22/%3E%3C/svg%3E">
 <link rel="preload" href="{prefix}assets/fonts/Switzer-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}css/style.css">
-</head>
+{layout_css()}</head>
 """
 
 
@@ -320,57 +612,35 @@ def build_project(i, p):
         return build_template_project(i, p)
     prefix = "../"
     SCALE[0] = p.get("scale", 1.0)
+    set_page(p["slug"])
     n = len(PROJECTS)
     prev_p = PROJECTS[(i - 2) % n]
     next_p = PROJECTS[i % n]
-    meta = "".join(f'<div class="{"long" if len(v) > 40 else ""}"><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in p["meta"])
-
-    chapters = []
-    for ci, ch in enumerate(p["chapters"], 1):
-        items = ch.get("media", [])
-        layout = ch.get("layout", "split" if items else "wide")
-        if layout not in {"split", "wide", "gallery"}:
-            raise ValueError(f"Unknown chapter layout: {layout}")
-        cls = f"{layout}-ch" + (" spread-ch" if layout == "split" and items else "")
-        body = f'<div class="ch-body">{blocks(ch["blocks"], prefix)}</div>' if ch.get("blocks") else ""
-        main = ""
-        if ch.get("title") or body or items:
-            main = f"""<div class="ch-main">
-  <div class="ch-text">
-    {f'<h2>{e(ch["title"])}</h2>' if ch.get("title") else ""}
-    {body}
-  </div>"""
-        chapters.append(f"""<section class="chapter {cls}" id="c{ci}">
-  {main}
-  {'<div class="ch-media">' + media(items, prefix, p['full_title']) + '</div>' if items else ''}
-  {'</div>' if main else ''}
-  {mods(ch['mods'], prefix, p['full_title']) if ch.get('mods') else ''}
-</section>""")
+    facts = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in p["meta"])
+    chapters = [chapter(ci, ch, prefix, p["full_title"]) for ci, ch in enumerate(p["chapters"], 1)]
 
     gallery = ""
     if p.get("layout") == "gallery":
-        photos = "".join(figure(f, "*" if star else "", prefix, p["full_title"])
-                         for r in p["gallery"] for f, star in r)
-        gallery = '<section class="gallery"><div class="photo-grid">' + photos + '</div>' + (f'<p class="note">{e(p["footnote"])}</p>' if p.get("footnote") else "") + "</section>"
+        note = f'<p class="note">{e(p["footnote"])}</p>' if p.get("footnote") else ""
+        gallery = '<section class="gallery">' + photo_rows(p, prefix) + note + "</section>"
+    explore = rows(u("text", tx('<p class="todo">[1–2 lines: the open question this project left you with, and how you’d pursue it as research.]</p>')))
 
-    page = head(f"{p['full_title']} — {SITE['name']}", prefix, p["lede"]) + f"""<body class="project {e(p['slug'])}">
+    page = head(f"{p['full_title']} — {SITE['name']}", prefix, p["lede"]) + f"""<body class="project {e(p['slug'])}" data-page="{e(p['slug'])}">
 <div class="sheet">
 {runhead(prefix, e(p['full_title']))}
 <main>
-  <header class="p-head grid">
-    <h1>{e(p['full_title'])}</h1>
-    <p class="p-lede">{e(p['lede'])}</p>
-    {'<dl class="meta">' + meta + '</dl>' if meta else ''}
+  <header class="p-head">
+    <h1 data-k="title">{e(p['full_title'])}</h1>
+    <p class="p-lede" data-k="lede">{e(p['lede'])}</p>
+    {'<dl class="facts" data-k="facts">' + facts + '</dl>' if facts else ''}
   </header>
   {gallery}
   {''.join(chapters)}
-  <section class="chapter text-ch explore">
-    <div class="ch-main"><div class="ch-text">
-      <h2>What I’d explore next</h2>
-      <div class="ch-body"><p class="todo">[1–2 lines: the open question this project left you with, and how you’d pursue it as research.]</p></div>
-    </div></div>
+  <section class="chapter explore">
+    <h2 data-k="h:explore">What I’d explore next</h2>
+    {explore}
   </section>
-  <nav class="pn grid" aria-label="Project navigation">
+  <nav class="pn" aria-label="Project navigation">
     <a class="prev" href="{prev_p['slug']}.html"><span class="cta">Previous</span>{e(prev_p['full_title'])}</a>
     <a class="next" href="{next_p['slug']}.html"><span class="cta">Next</span>{e(next_p['full_title'])}</a>
   </nav>
@@ -379,6 +649,7 @@ def build_project(i, p):
 </div>
 <script src="../js/main.js"></script>
 </body></html>"""
+    assert "\x00" not in page and "\x02" not in page, f"{p['slug']}: a unit was never laid out by rows()"
     os.makedirs(os.path.join(ROOT, "projects"), exist_ok=True)
     open(os.path.join(ROOT, "projects", f"{p['slug']}.html"), "w").write(page)
 
@@ -392,3 +663,6 @@ if __name__ == "__main__":
     print(f"built index + {len(PROJECTS)} projects; {len(used)} images used")
     if unused:
         print("unused images:", ", ".join(unused))
+    if "--v1" not in sys.argv:
+        import build_v2
+        build_v2.build_all(final="--final" in sys.argv)

@@ -4,7 +4,7 @@
 Serves the site and adds the grid editor (dev/editor.js, dev/editor.css) to the Original's pages as it
 serves them, so the built HTML and the live site never load it. Press E on a page to edit: drag a block
 along the 12 columns (or up and down), drag its edges to resize it. Each change is saved to layout.json
-and the Original is rebuilt (python3 build.py --v1), so a commit carries it to the live site.
+and the site is rebuilt (python3 build.py), so a commit carries it to the live site.
 Optional: python3 serve.py 8000 to use another port."""
 import json
 import os
@@ -105,7 +105,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path.endswith("/"):
             path += "index.html"
         file = self.translate_path(path)
-        if not (path.endswith(".html") and not path.startswith("/v2/") and os.path.isfile(file)):
+        if not (path.endswith(".html") and os.path.isfile(file)):
             super().do_GET()
             return
         with LOCK, open(file, "rb") as fh:
@@ -138,7 +138,7 @@ class Handler(SimpleHTTPRequestHandler):
         with LOCK:
             try:
                 update(req, page)
-                r = subprocess.run([sys.executable, "build.py", "--v1"], cwd=ROOT, capture_output=True, text=True)
+                r = subprocess.run([sys.executable, "build.py"], cwd=ROOT, capture_output=True, text=True)
                 ok, log = r.returncode == 0, r.stdout + r.stderr
             except (OSError, ValueError) as err:
                 ok, log = False, str(err)

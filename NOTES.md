@@ -2,22 +2,11 @@
 
 The copy is taken verbatim from the Figma deck (`riri – creative compute`, page "fins"). I chose which passages to include but didn't rewrite any of them. These are the things you should look at.
 
-## Two versions: Original and Redesign
+## Build and publish
 
-The site has two versions. The Original is the live site at the root. The Redesign is still built into `v2/` (for example `v2/index.html`), but the Original / Redesign switch was removed from every page, so nothing links to it.
-
-- **Original** is the site's own look (Switzer, black on white): `index.html`, `projects/`, `css/style.css` and `js/main.js`, built by `build.py`. Its home page and Spark page are built exactly to their Figma frames (see "Home: exact Figma build" and "Spark: exact Figma build"). Its project pages keep the same look, wording and images, but their layout was rebuilt for readability (see "Project page layout (Original)" below). Blocks on any of its pages can be moved and resized in the browser (see "Moving and resizing blocks (grid editor)").
-- **Redesign** lives in `v2/` and is built by `build_v2.py`. It's designed for desktop widths (1280px and up). Mobile and tablet haven't been designed yet.
-- `python3 build.py` rebuilds both versions. `python3 build_v2.py` rebuilds only the Redesign.
-- Both versions read the same `content.py`. Proposed copy edits are written there in CriticMarkup: `{++added++}`, `{--removed--}` and `{~~old~>new~~}`. The Original always shows the deck's wording.
-- New drafted copy is also in `content.py`: the statement under your name (`SITE["statement"]`), the theme tags (`THEMES` and each project's `"tags"`) and each project's "What I'd explore next" (`"explore"`).
-- The Redesign shows every edit and draft in orange so you can review them. The **Edits** button (top right) hides the marks, and your browser remembers the choice. When you're happy, run `python3 build.py --final`: every edit is accepted, and the marks and the button disappear.
-- The theme tags on the home page filter the project cards. A filtered view has its own link, such as `v2/index.html?theme=light-shadow`.
-- The small letters drifting off your name are taken from the project titles and ledes. They gather into place once on load (about a second) and stay still for visitors who have reduced motion turned on. The code is in `v2/js/main.js`.
-- The display type uses Switzer Bold, Extrabold and Black, added to `assets/fonts/`.
-- About and Contact are still placeholders in both versions.
-- Design notes for the Redesign: `PRODUCT.md` (who the site is for), `.impeccable/surfaces/v2-index-html.md` (the direction), and `DESIGN.md` with `.impeccable/design.json` (the type, colour and layout system).
-- **Publishing:** pushing to `main` publishes both versions on GitHub Pages. To drop the Redesign completely, delete `v2/` and `build_v2.py`, and remove the last two lines (the `build_v2` import and call) from `build.py`.
+- `python3 build.py` rebuilds the original portfolio at the site root (`index.html` and `projects/`). The redesigned `/v2/` site is retired and is no longer built or published.
+- Proposed copy edits use CriticMarkup in `content.py`: `{++added++}`, `{--removed--}` and `{~~old~>new~~}`. The production build shows the deck's wording unless the edits are accepted in the source.
+- Pushing to `main` publishes the portfolio on GitHub Pages.
 
 ## Project page layout (Original)
 
@@ -49,7 +38,7 @@ The site has two versions. The Original is the live site at the root. The Redesi
   - 40px between two text parts and between project navigation and the footer;
   - 28px under a heading.
 - Only desktop widths are designed and checked. Below 900px everything stacks into one column.
-- The layout lives in `build.py` (`COMPANION`, `AT`, `PHOTO_ROWS`, `compose()`, `mod_units()`, `chapter()`, `photo_rows()`) and the project-page section of `css/style.css`. `content.py` and the Redesign are untouched.
+- The layout lives in `build.py` (`COMPANION`, `AT`, `PHOTO_ROWS`, `compose()`, `mod_units()`, `chapter()`, `photo_rows()`) and the project-page section of `css/style.css`.
 
 ## How to edit and preview
 
@@ -75,7 +64,7 @@ A local editor for the Original's pages. You move and resize blocks on the 12-co
 - **Joining the row above.** A block stops one gutter under the row above it. To put it beside that row, first move it to columns the row above leaves empty, then keep dragging it up. The label says "Keep dragging to join the row above", then "Let go to join the row above", and the row above is outlined in pink. Let go and the page reloads with the block in that row, beside its blocks. If the row above uses those columns, the label says "The row above is full in these columns".
   - The block's whole row joins, so any images or text that sat in the same row come along. They take the first free place in the joined row, so text can end up under the paragraph it sat beside: move it where you want it.
   - A joined block has an **Own row** button that puts its row back on its own. `Cmd`+`Z` also undoes a join.
-- Every change is written to `layout.json`, and the Original is rebuilt at once (`python3 build.py --v1`), so `index.html` and `projects/*.html` on disk always match what you see. To publish, commit `layout.json` together with the rebuilt pages; pushing to `main` publishes. `python3 build.py` applies `layout.json` too.
+- Every change is written to `layout.json`, and the site is rebuilt at once (`python3 build.py`), so `index.html` and `projects/*.html` on disk always match what you see. To publish, commit `layout.json` together with the rebuilt pages; pushing to `main` publishes.
 - The editor exists only in this preview. `serve.py` adds it to pages as it serves them, so the built pages and the live site never load it. A plain server such as `python3 -m http.server 8000` shows the site without it.
 - **Edit on http://127.0.0.1:8765, the tab `serve.py` serves.** A tab left open from an older preview can still show the editor, but nothing you do there is saved: the label in the bottom bar says "Not saved", and the change is gone when the tab reloads.
 - Limits:
@@ -228,14 +217,13 @@ These are site structure, not your copy. Rename or approve them:
 - Shower Debate uses `templates/shower-debate.html` for `riri-page` frame `101:4257`. The existing live demo stays below the project details; the grouped 2× exports in `assets/img/shower-debate/` retain the Figma layer effects and open in the shared lightbox.
 - The Shower debate and Text tone tax embedded websites use an “Open site in a new tab” link above the top-right corner of the embed.
 - Borrowed Light uses `templates/borrowed-light.html` for `riri-page` frame `101:4417`. Its finished-lamp section follows frame `101:4531`, using three 2× exports in the large-left/two-right composition, with the centred Reflections block from `101:4532` below. The ring-light frame embeds the Vimeo film with its original caption, and the remaining stills open in the shared lightbox.
-- Project navigation and footers share the reference layout across both site versions. The footer background is full-width. Home stays at the left content margin, with Email and LinkedIn at the right content margin. Contact destinations are set in `content.py`.
+- Project navigation and footers are shared across the site. The footer background is full-width. Home stays at the left content margin, with Email and LinkedIn at the right content margin. Contact destinations are set in `content.py`.
 - Images are 2× node exports in `assets/img/spark/`, and icons are in `assets/icons/spark/`. `build.py` checks that each raster is at least 2× its slot and has the same aspect ratio.
 - Blending effects:
   - The luminosity-blended icons (Contextual inquiry, Exercise outcomes) use CSS `mix-blend-mode: luminosity`.
   - COLOR_BURN layers, masks, shadows and blurs are inside the flattened 2× exports.
 - Diagram labels set in SF Pro are part of their images, not live text. The cross-platform mockups use still exports; the Figma prototype's embedded video controls are not part of the static page.
 - Following Figma, the page ends with a "Next" link only. There is no "Previous" link.
-- The Spark images and icons from before the Figma build stay in `assets/img` and `assets/icons` because the Redesign's Spark page still uses them. `build.py` lists them as unused because it only checks the Original.
 
 ## Home: exact Figma build
 

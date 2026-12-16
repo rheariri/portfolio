@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Static site generator for the portfolio. Run: python3 build.py   (python3 build.py --v1 skips the Redesign)
+"""Static site generator for the portfolio. Run: python3 build.py
 
-Builds the Original site (index.html, projects/) and then the Redesign (v2/, via build_v2.py).
-layout.json, written by the local grid editor (serve.py), overrides where blocks sit on the Original's grid."""
+Builds index.html and projects/*.html.
+layout.json, written by the local grid editor (serve.py), overrides where blocks sit on the grid."""
 import html
 import json
 import os
 import re
-import sys
 from PIL import Image
 
 from content import SITE, PROJECTS
@@ -29,7 +28,7 @@ CRITIC = re.compile(r"\{\+\+(.*?)\+\+\}|\{--(.*?)--\}|\{~~(.*?)~>(.*?)~~\}", re.
 
 
 def orig(s):
-    # content.py marks proposed edits with CriticMarkup; this version keeps the deck's wording
+    # content.py marks proposed edits with CriticMarkup; the build keeps the deck's wording
     return CRITIC.sub(lambda m: m.group(2) if m.group(2) is not None else (m.group(3) or ""), s)
 
 
@@ -693,6 +692,3 @@ if __name__ == "__main__":
     print(f"built index + {len(PROJECTS)} projects; {len(used)} images used")
     if unused:
         print("unused images:", ", ".join(unused))
-    if "--v1" not in sys.argv:
-        import build_v2
-        build_v2.build_all(final="--final" in sys.argv)

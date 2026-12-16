@@ -1,21 +1,16 @@
 # -*- coding: utf-8 -*-
 """
-All site copy lives here. The wording comes from the Figma deck
-("riri - creative compute" / page "fins"). Edit here, then run `python3 build.py`,
-which builds both versions of the site:
-  Original (index.html, projects/)        build.py
-  Redesign (v2/index.html, v2/projects/)  build_v2.py
+Site copy and project metadata come from the Figma deck
+("riri - creative compute" / page "fins"). Run `python3 build.py` after
+editing this file or the page templates.
 
 Proposed copy edits are marked inline with CriticMarkup:
   {++added++}   {--removed--}   {~~old~>new~~}
-The Original renders the deck's wording (as if no edits were made). The Redesign
-shows each edit in orange, with a toggle to read the edited text. To accept an
-edit, write the new text plainly; to reject it, restore the old text.
-`python3 build_v2.py --final` accepts every edit and removes the marks.
+The build renders the deck's wording. To accept an edit, write the new text
+plainly; to reject it, restore the old text.
 
-Drafted, not from the deck (Redesign only, shown as orange insertions until
---final): SITE["statement"], each project's "tags" and "explore". Tags must be
-listed in THEMES; the home page filters projects by them.
+The statement, theme tags, and project exploration drafts from the retired
+redesign are retained here as reference material.
 
 Block types used inside chapters:
   ("p", text)                 paragraph
@@ -42,7 +37,7 @@ SITE = {
     "statement": "I design for the moment someone notices something new: a word they finally understand, an AI edit they decide to keep, a dark spot where the light should be. I move between research studies, AI products and making by hand, asking how technology can leave people more curious and more in control.",
 }
 
-# Recurring themes, in the order the home page lists them.
+# Recurring themes from the redesign.
 THEMES = [
     "attention & perception",
     "reading & language",
@@ -61,8 +56,7 @@ PROJECTS = [
     # ------------------------------------------------------------------ 01
     {
         "slug": "spark",
-        # Original: built exactly to the Figma frame "Spark" (riri-page, node 101:2890), see templates/spark.html.
-        # The chapters below still feed the Redesign (v2).
+        # Built from the Figma frame "Spark" (riri-page, node 101:2890), see templates/spark.html.
         "template": "spark.html",
         "title": "Spark",
         "full_title": "Spark - language learning system",

@@ -955,7 +955,6 @@ PROJECTS = [
                     ("p", "Materials used:"),
                     ("p", "Aluminium wire (20 gauge), paper, thread for hanging"),
                     ("p", "Making mobiles taught me to think at the scale of a room and design for movement, not just form. I learnt how weight, balance, and material choices work together to let a structure hold its shape while moving freely."),
-                    ("video", "Video", "https://drive.google.com/file/d/1SZMJq_RIFo6kfGAp1ajRcqBBjuRYIhCq/view?usp=drive_link"),
                 ],
                 "media": [
                     ("cols", [

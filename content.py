@@ -941,6 +941,7 @@ PROJECTS = [
         "explore": "I’d like to build a mobile at the scale of a room and pair it with light, so its balance shows up as moving shadows on the walls.",
         "lede": "I carry the principle behind making lamps into making mobiles. Capturing a moment of wonder – from learning how to {~~balancing~>balance~~} elements when constructing the mobile into the final form that enchants viewers in the room.",
         "demo_url": "https://player.vimeo.com/video/1255944540?app_id=122963",
+        "demo_after_chapters": True,
         "meta": [
             ("Duration", "1 day in May ‘26"),
             ("Type", "Personal"),
@@ -949,12 +950,12 @@ PROJECTS = [
         "chapters": [
             {
                 "title": "Movement",
-                "layout": "gallery",
+                "layout": "movement",
                 "blocks": [
                     ("p", "These structures that sway and rotate rhythmically in a gentle breeze evoke a sense of awe and playfulness within the space."),
                     ("p", "Materials used:"),
                     ("p", "Aluminium wire (20 gauge), paper, thread for hanging"),
-                    ("p", "Making mobiles taught me to think at the scale of a room and design for movement, not just form. I learnt how weight, balance, and material choices work together to let a structure hold its shape while moving freely."),
+                    ("p-bold", "Making mobiles taught me to think at the scale of a room and ", "design for movement, not just form", ". I learnt how weight, balance, and material choices work together to let a structure hold its shape while moving freely."),
                 ],
                 "media": [
                     ("cols", [

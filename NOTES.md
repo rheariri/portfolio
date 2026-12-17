@@ -105,7 +105,7 @@ The 19 icons that sit beside copy in the deck are in `assets/icons/` as SVG. The
 - **Spark** jumps from "Focus Group Discussions" to "Narrative-based gamification" with no line explaining why gamification follows from the findings.
 - **Copilot review** has no outcome or impact line (shipped? metrics?). Previewer has one ("Reaching 300K monthly users…"), which reads well; consider pulling it up into the project header.
 - **Shower debate**, **Text tone tax** and **Calder mobiles** are personal or experimental. For Media Lab, a short "what I'd explore next" per project would show research intent. That needs new copy from you.
-- **Calder mobiles**: a Vimeo video is embedded below the project details; the Movement-section Video link still points to a separate Google Drive file. The Movement photo grid follows Figma frame `101:4709` with the original high-resolution images.
+- **Calder mobiles**: a Vimeo video is embedded below the project details. The Movement section follows Figma frame `101:4692`, including the original high-resolution image grid and emphasized reflection copy.
 
 ## Media that could not be carried over
 

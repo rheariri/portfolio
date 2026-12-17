@@ -418,14 +418,35 @@ def mod_units(m, prefix, alt):
 def chapter(ci, ch, prefix, alt):
     items = ch.get("media", [])
     layout = ch.get("layout", "split" if items else "wide")
-    if layout not in {"split", "wide", "gallery"}:
+    if layout not in {"split", "wide", "gallery", "movement"}:
         raise ValueError(f"Unknown chapter layout: {layout}")
     text_html = blocks(ch["blocks"], prefix) if ch.get("blocks") else ""
+    h2_class = ' class="t-h2"' if layout == "movement" else ""
+    h2 = f'<h2{h2_class}{dk(block_key("h:" + slug(e(ch["title"]))))}>{e(ch["title"])}</h2>' if ch.get("title") else ""
+    if layout == "movement":
+        if len(ch.get("blocks", [])) != 4 or len(items) != 1 or items[0][0] != "cols":
+            raise ValueError("Movement layout needs opening copy, materials, reflection copy, and a columns gallery")
+        intro, label, materials, reflection = ch["blocks"]
+        if [b[0] for b in ch["blocks"]] != ["p", "p", "p", "p-bold"]:
+            raise ValueError("Movement layout needs three paragraphs and one bold-emphasis paragraph")
+        cols_html = p_media(items, prefix, alt)
+        return f'''<section class="chapter calder-movement" id="c{ci}">
+  <div class="calder-movement-layout">
+    <div class="calder-movement-copy">{h2}
+      <div class="calder-movement-body">
+        <div class="calder-movement-opening">{blocks([intro], prefix)}
+          <div class="calder-movement-materials">{blocks([label, materials], prefix)}</div>
+        </div>
+        <div class="calder-movement-reflection">{blocks([reflection], prefix)}</div>
+      </div>
+    </div>
+    <div class="calder-movement-gallery">{cols_html}</div>
+  </div>
+</section>'''
     comp, pieces = split_items(items, prefix, alt)
     units = [compose(text_html, comp, pieces)]
     for m in ch.get("mods", []):
         units.append(mod_units(m, prefix, alt))
-    h2 = f'<h2{dk(block_key("h:" + slug(e(ch["title"]))))}>{e(ch["title"])}</h2>' if ch.get("title") else ""
     return f'<section class="chapter" id="c{ci}">{h2}{rows("".join(units))}</section>'
 
 
@@ -459,6 +480,8 @@ def blocks(bs, prefix=""):
         k = b[0]
         if k == "p":
             out.append(f"<p>{e(b[1])}</p>")
+        elif k == "p-bold":
+            out.append(f"<p>{e(b[1])}<b>{e(b[2])}</b>{e(b[3])}</p>")
         elif k == "sub":
             out.append(f'<h3>{e(b[1])}</h3>')
         elif k == "lead" and len(b) > 2:
@@ -650,11 +673,16 @@ def build_project(i, p):
     next_p = PROJECTS[i % n]
     facts = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in p["meta"])
     chapters = [chapter(ci, ch, prefix, p["full_title"]) for ci, ch in enumerate(p["chapters"], 1)]
+    demo = project_demo(p)
+    demo_header = "" if p.get("demo_after_chapters") else demo
+    demo_after_chapters = f"  {demo.strip()}" if p.get("demo_after_chapters") else ""
+    chapter_suffix = f"\n{demo_after_chapters}" if demo_after_chapters else ""
 
     gallery = ""
     if p.get("layout") == "gallery":
         note = f'<p class="note">{e(p["footnote"])}</p>' if p.get("footnote") else ""
         gallery = '<section class="gallery">' + photo_rows(p, prefix) + note + "</section>"
+    gallery_block = f"  {gallery}" if gallery else ("  " if not p.get("demo_after_chapters") else "")
     explore = rows(u("text", tx('<p class="todo">[1–2 lines: the open question this project left you with, and how you’d pursue it as research.]</p>')))
 
     page = head(f"{p['full_title']} — {SITE['name']}", prefix, p["lede"]) + f"""<body class="project {e(p['slug'])}" data-page="{e(p['slug'])}">
@@ -664,10 +692,10 @@ def build_project(i, p):
   <header class="p-head">
     <h1 data-k="title">{e(p['full_title'])}</h1>
     <p class="p-lede" data-k="lede">{e(p['lede'])}</p>
-    {'<dl class="facts" data-k="facts">' + facts + '</dl>' if facts else ''}{project_demo(p)}
+    {'<dl class="facts" data-k="facts">' + facts + '</dl>' if facts else ''}{demo_header}
   </header>
-  {gallery}
-  {''.join(chapters)}
+{gallery_block}
+  {''.join(chapters)}{chapter_suffix}
   <section class="chapter explore">
     <h2 data-k="h:explore">What I’d explore next</h2>
     {explore}

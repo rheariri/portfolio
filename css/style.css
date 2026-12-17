@@ -237,6 +237,19 @@ figcaption.split b { color: var(--ink); }
 .calder-mobiles .cols .fig + .fig { margin-top: calc(100% * 24 / 360); }
 .calder-mobiles .cols img { aspect-ratio: 360 / 240.162; object-fit: cover; }
 .calder-mobiles .cols .col:first-child img { aspect-ratio: 2 / 3; }
+.calder-movement { display: block; padding-bottom: 88px; color: #292929; }
+.calder-movement-layout { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+.calder-movement-copy { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.calder-movement-copy > h2 { width: 360px; max-width: 100%; }
+.calder-movement-body { display: flex; flex-direction: column; gap: 144px; padding-top: 28px; font-size: 15px; line-height: 1.5; }
+.calder-movement-opening { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content; }
+.calder-movement-opening > p { grid-column: 1; grid-row: 1; width: min(347px, 100%); }
+.calder-movement-materials { grid-column: 1; grid-row: 1; width: min(360px, 100%); margin-top: 69px; padding-top: 12.75px; }
+.calder-movement-reflection { width: 100%; padding-top: 12.75px; }
+.calder-movement-reflection p { width: min(265px, 100%); }
+.calder-movement-reflection b { font-weight: 700; }
+.calder-movement-gallery { width: 100%; min-width: 0; padding-left: 21px; }
+.calder-movement-gallery > .cols { width: 100%; }
 .row.native .fig img { max-width: 100%; }
 
 /* photography: equal-height rows of two or three, each on its own span, so the sizes change down the page */
@@ -281,6 +294,9 @@ figcaption.split b { color: var(--ink); }
 }
 
 @media (max-width: 900px) {
+  .calder-movement-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .calder-movement-body { gap: 64px; }
+  .calder-movement-gallery { padding-left: 0; }
   .p-head h1, .p-lede, .facts, .chapter > h2, .tx, .tx.wide, .vx, .vx.broad, .u > .pc-l, .u > .pc-r, .pn .prev, .pn .next { grid-column: 1 / -1; }
   .u > .vx[data-role="below"][style], .gallery > .g[style] { grid-column: 1 / -1 !important; }
   .pn { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
